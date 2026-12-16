@@ -6,6 +6,12 @@
   "outputDirectory": "village/dist",
   "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "laoshi.msrks.dev" }],
+      "destination": "https://laoshivillage.org/:path*",
+      "permanent": true
+    },
     { "source": "/cn/", "destination": "/", "permanent": true }
   ]
 }

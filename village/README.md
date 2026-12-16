@@ -26,6 +26,13 @@ python3 -m http.server --directory village/dist 8000
 
 `main` 中的 `village/` 是新版源代码，`gh-pages` 存放构建后的发布文件。主分支的 Vercel 配置运行新版构建与测试。发布分支不自动从主分支同步，修改源码后须重新构建并发布。保留 `.nojekyll`、`_headers` 和 `_redirects`。不要将仓库根目录、旧项目配置或原始活动资料直接上传至托管服务。
 
-Cloudflare Pages 可以直接上传构建目录的内容，或在有 Git 授权时连接 `gh-pages` 分支，以根目录作为输出，不执行构建。先验证预览网址，再在同一账户绑定 `laoshivillage.org` 和 `www.laoshivillage.org`。域名生效后检查证书、www 跳转、旧链接和移动端。若原站管理方允许，最后在原域名按路径和查询参数做永久跳转。
+生产站点为 [laoshivillage.org](https://laoshivillage.org/)，托管于 Cloudflare Pages 的 `laoshivillage` 项目。根域名与 `www` 均已绑定，后者通过 `_redirects` 保留路径并转到主域名。旧域名 `laoshi.msrks.dev` 的跳转由根目录的 `vercel.json` 管理，保留旧项目和域名绑定才能让老书签继续工作。
 
-发布有误时用托管平台的上一次成功部署回滚，或从前一版 Git 提交重新生成。域名尚未验证时保持原站运行。
+### 发布一次网站更新
+
+1. 在仓库根目录运行 `python3 village/package.py`。程序会重建、测试并打包。
+2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，使用 Create deployment，上传 `village/laoshivillage-cloudflare.zip`。先用 Preview 环境核对页面，再将同一个包发布至 Production。日常更新不必改 DNS。
+3. 检查首页、英文版、公告、自然学校、音视频与资料下载。确认 `www` 和旧域名下的原有地址指向新站对应页面。
+4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，更新前核对该分支的 HEAD，保留版本历史以便回滚。
+
+若发布有误，在 Pages 的 Deployments 中选择上一次成功部署并回滚。若新域名临时停用，应同时撤回 Vercel 对旧域名的跳转以维持访问。
