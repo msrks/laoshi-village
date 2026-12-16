@@ -1,7 +1,16 @@
-// Vercel only. Some reverse proxies pass their upstream hostname to Vercel.
-// If a browser still lands on the old public host, retain its path, search and fragment.
-import {readFileSync, writeFileSync} from 'node:fs'
-const file = new URL('./dist/site.js', import.meta.url)
+// Prepare the legacy hosts after the main build. Run only for the Vercel and
+// gh-pages releases. The Cloudflare Pages production package stays independent.
+import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+const root = fileURLToPath(new URL('./dist/',import.meta.url))
+const read = file => readFileSync(join(root,file),'utf8')
+const write = (file,data) => writeFileSync(join(root,file),data)
+const config = JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)))
+const staticConfig = JSON.parse(read('vercel.json'))
+staticConfig.redirects = config.redirects
+write('vercel.json',JSON.stringify(staticConfig,null,2)+'\n')
+// Preserve the fragment and query even when a proxy changes the Host header.
 const redirect = `if (location.hostname === 'laoshi.msrks.dev' || location.hostname === 'alan-webpage.vercel.app') {
   const next = new URL(location.href)
   next.protocol = 'https:'
@@ -9,4 +18,7 @@ const redirect = `if (location.hostname === 'laoshi.msrks.dev' || location.hostn
   location.replace(next.href)
 }
 `
-writeFileSync(file,redirect+readFileSync(file,'utf8'))
+if(!read('site.js').startsWith(redirect)) write('site.js',redirect+read('site.js'))
+for (const file of readdirSync(root,{recursive:true})) {
+  if (file.endsWith('.html')) write(file,read(file).replace('site.js"','site.js?rev=domain1"'))
+}

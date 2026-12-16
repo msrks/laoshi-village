@@ -33,6 +33,6 @@ python3 -m http.server --directory village/dist 8000
 1. 在仓库根目录运行 `python3 village/package.py`。程序会重建、测试并打包。
 2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，使用 Create deployment，上传 `village/laoshivillage-cloudflare.zip`。先用 Preview 环境核对页面，再将同一个包发布至 Production。日常更新不必改 DNS。
 3. 检查首页、英文版、公告、自然学校、音视频与资料下载。确认 `www` 和旧域名下的原有地址指向新站对应页面。
-4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，更新前核对该分支的 HEAD，保留版本历史以便回滚。
+4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，发布该副本前要在标准构建与测试之后运行 `node village/legacy.mjs` 以携带旧域名专用设置，更新前核对该分支的 HEAD，保留版本历史以便回滚。
 
 若发布有误，在 Pages 的 Deployments 中选择上一次成功部署并回滚。若新域名临时停用，应同时撤回 Vercel 对旧域名的跳转以维持访问。
