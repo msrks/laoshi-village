@@ -2,16 +2,36 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node village/build.mjs && node village/test.mjs",
+  "buildCommand": "node village/build.mjs && node village/test.mjs && node village/legacy.mjs",
   "outputDirectory": "village/dist",
   "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "laoshi.msrks.dev" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "laoshi.msrks.dev"
+        }
+      ],
       "destination": "https://laoshivillage.org/:path*",
       "permanent": true
     },
-    { "source": "/cn/", "destination": "/", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "alan-webpage.vercel.app"
+        }
+      ],
+      "destination": "https://laoshivillage.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/cn/",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
