@@ -247,4 +247,6 @@ write('_headers',`/*
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'/sitemap.xml')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>')
 write('.nojekyll','')
+// This branch already holds the complete static site. Do not invoke the legacy Next.js builder.
+write('vercel.json',JSON.stringify({framework:null,installCommand:'',buildCommand:'',outputDirectory:'.',trailingSlash:true},null,2))
 console.log(urls.length+' pages, '+notices.length+' WeChat notices.')

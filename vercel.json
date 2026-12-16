@@ -1,7 +1,11 @@
 {
-  "functions": {
-    "app/api/**/*.ts": {
-      "maxDuration": 30
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node village/build.mjs && node village/test.mjs",
+  "outputDirectory": "village/dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/cn/", "destination": "/", "permanent": true }
+  ]
 }

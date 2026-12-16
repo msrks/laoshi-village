@@ -14,7 +14,7 @@ export const notices = fs.readdirSync(path.join(base,'announcements')).filter(n=
 
 export const stories = [
   {
-    slug:'articles/240229-laoshi', image:'women', language:'zh-Hans',
+    slug:'articles/240229-laoshi', image:'welcome', language:'zh-Hans',
     title:['老市村的介绍','A village leader remembers Laoshi'],
     lead:['一位返乡的结构工程师，写下老市的老街、盐田，以及村里人如何一起商量公共事务。','A returning engineer writes about the market streets and salt fields of his childhood, and the challenge of making decisions together.'],
     label:['村庄自述','Village life'],

@@ -24,7 +24,7 @@ python3 -m http.server --directory village/dist 8000
 
 ## 发布与域名
 
-`main` 中的 `village/` 是新版源代码，`gh-pages` 存放构建后的发布文件。仓库未配置自动同步，修改源码后须重新构建并发布。保留 `.nojekyll`、`_headers` 和 `_redirects`。不要将仓库根目录、旧项目配置或原始活动资料直接上传至托管服务。
+`main` 中的 `village/` 是新版源代码，`gh-pages` 存放构建后的发布文件。主分支的 Vercel 配置运行新版构建与测试。发布分支不自动从主分支同步，修改源码后须重新构建并发布。保留 `.nojekyll`、`_headers` 和 `_redirects`。不要将仓库根目录、旧项目配置或原始活动资料直接上传至托管服务。
 
 Cloudflare Pages 可以直接上传构建目录的内容，或在有 Git 授权时连接 `gh-pages` 分支，以根目录作为输出，不执行构建。先验证预览网址，再在同一账户绑定 `laoshivillage.org` 和 `www.laoshivillage.org`。域名生效后检查证书、www 跳转、旧链接和移动端。若原站管理方允许，最后在原域名按路径和查询参数做永久跳转。
 
