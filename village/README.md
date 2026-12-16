@@ -26,7 +26,7 @@ python3 -m http.server --directory village/dist 8000
 
 `main` 中的 `village/` 是新版源代码，`gh-pages` 存放构建后的发布文件。主分支的 Vercel 配置运行新版构建与测试。发布分支不自动从主分支同步，修改源码后须重新构建并发布。保留 `.nojekyll`、`_headers` 和 `_redirects`。不要将仓库根目录、旧项目配置或原始活动资料直接上传至托管服务。
 
-生产站点为 [laoshivillage.org](https://laoshivillage.org/)，托管于 Cloudflare Pages 的 `laoshivillage` 项目。根域名与 `www` 均已绑定，后者通过 `_redirects` 保留路径并转到主域名。旧域名 `laoshi.msrks.dev` 的跳转由根目录的 `vercel.json` 管理，保留旧项目和域名绑定才能让老书签继续工作。
+生产站点为 [laoshivillage.org](https://laoshivillage.org/)，托管于 Cloudflare Pages 的 `laoshivillage` 项目。根域名与 `www` 均已绑定，后者通过 `_redirects` 保留路径并转到主域名。旧站 Vercel 项目仅作整站跳转，规则由根目录的 `vercel.json` 管理。保留旧项目和域名绑定才能让老书签继续工作。不要将新域名绑定到旧 Vercel 项目，以免产生循环。
 
 ### 发布一次网站更新
 

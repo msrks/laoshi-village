@@ -6,9 +6,11 @@ import {join} from 'node:path'
 const root = fileURLToPath(new URL('./dist/',import.meta.url))
 const read = file => readFileSync(join(root,file),'utf8')
 const write = (file,data) => writeFileSync(join(root,file),data)
-const config = JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)))
+const oldHosts = ['laoshi.msrks.dev','alan-webpage.vercel.app']
 const staticConfig = JSON.parse(read('vercel.json'))
-staticConfig.redirects = config.redirects
+staticConfig.redirects = oldHosts.map(value=>({
+  source:'/:path*',has:[{type:'host',value}],destination:'https://laoshivillage.org/:path*',permanent:true
+}))
 write('vercel.json',JSON.stringify(staticConfig,null,2)+'\n')
 // Preserve the fragment and query even when a proxy changes the Host header.
 const redirect = `if (location.hostname === 'laoshi.msrks.dev' || location.hostname === 'alan-webpage.vercel.app') {
