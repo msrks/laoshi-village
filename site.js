@@ -1,3 +1,9 @@
+if (location.hostname === 'laoshi.msrks.dev' || location.hostname === 'alan-webpage.vercel.app') {
+  const next = new URL(location.href)
+  next.protocol = 'https:'
+  next.host = 'laoshivillage.org'
+  location.replace(next.href)
+}
 // Navigation and essential content remain usable without JavaScript.
 const menu = document.querySelector('.menu')
 if (menu) {
