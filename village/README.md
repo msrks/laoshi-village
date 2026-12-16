@@ -16,6 +16,7 @@ python3 -m http.server --directory village/dist 8000
 
 ## 内容维护
 
+* 中文首页题字“海头老市”和全站标志“珠碧江”来自村里先生的手书。专用字库 `laoshi-ink.woff` 仅含这七个汉字，保留原作字形和行内间距。仅用于这两处题字，其他文字仍使用常规字体。浏览器标签图标 `mark.svg` 采用同一组“珠碧江”字形。
 * 专题、图片说明与活动分别在 `topics.mjs`、`photos.mjs` 和 `archive.mjs` 中，双语数组先中文再英文。长文保留其写作语言。
 * 公告继承根目录的 `content/announcements/*.mdx`。每份文件写日期 `date: YYYY-MM-DD` 和微信原文链接 `url: https://mp.weixin.qq.com/s/…`。可加标题字段 `title`，旧文补题可在 `notice-titles.json` 里按完整链接填写。没有标题时按日期展示，避免把未经核实的内容写成公告。
 * 本站仅列出往期活动，更新招募、联系方式、车次、收费或二维码前先与当期负责人核实。文章中的历史信息与现在的接待安排分开管理。

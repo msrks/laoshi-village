@@ -1,3 +1,4 @@
+@font-face{font-family:"Laoshi Ink";src:url("./laoshi-ink.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
 :root{--paper:#fbfaf5;--ink:#183c33;--leaf:#235c4d;--fade:#566b63;--rule:#d8ddd3;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--space:clamp(22px,6.5vw,118px)}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
@@ -18,9 +19,9 @@ header{position:relative;z-index:4;border-bottom:1px solid var(--rule)}
 .home header{position:absolute;inset:0 0 auto;color:white;border-bottom:1px solid #ffffff47}
 .top,.brand,.utilities,.top nav,.lang,.guide,.more,.action,.controls,.caption,.place,.herofoot,.section-title,.tile span,.row,.filters,.end,.end a,.crumb,.copy{display:flex;align-items:center}
 .top{justify-content:space-between;height:89px;gap:22px;white-space:nowrap}
-.brand{display:inline-flex;gap:10px;flex-shrink:0}
-.brand svg{width:60px;height:56px}
+.brand{display:inline-flex;gap:14px;flex-shrink:0}
 .brand span{font-size:25px;font-weight:700;letter-spacing:.16em;line-height:1.2}
+.brand .river{font:400 37px/1.05 "Laoshi Ink",var(--serif);letter-spacing:0;padding-right:14px;border-right:1px solid color-mix(in srgb,currentColor 45%,transparent)}
 .brand small{display:block;font:600 9px/1.4 Arial,sans-serif;letter-spacing:.145em;margin-top:5px}
 .top>nav{gap:clamp(20px,2.55vw,46px)}
 .top nav a{position:relative;font-size:15px;letter-spacing:.045em;padding:12px 0;font-weight:500}
@@ -47,7 +48,7 @@ details.menu{display:none}
 .stage :is(h1,h2){font-size:clamp(63px,7.8vw,124px);font-weight:600;line-height:1.22;letter-spacing:.12em;margin:18px 0 16px;display:flex;align-items:flex-start;text-shadow:0 3px 16px #0e251828}
 .stage h2{font-size:clamp(52px,6.2vw,92px);letter-spacing:.055em}
 .stage :is(h1,h2):lang(en){font-size:clamp(60px,7vw,104px);letter-spacing:-.03em}
-.seal{align-self:flex-start;margin: .85em 0 0 .25em;font:700 clamp(15px,1.28vw,23px)/1.1 var(--serif);background:#ae462e;color:#fff5d7;letter-spacing:0;padding:.26em .19em .32em;border-radius:3px;box-shadow:0 0 0 1.5px #ad422f,inset 0 0 0 1px #ffedc8;transform:rotate(3deg)}
+.aerial .stage h1:lang(zh){font:400 clamp(100px,11vw,clamp(135px,17svh,172px))/1.05 "Laoshi Ink",var(--serif);letter-spacing:0;margin:21px 0 24px;white-space:nowrap;text-shadow:0 3px 15px #092a2252}
 .stage p{font:500 clamp(20px,1.8vw,30px)/1.65 var(--serif);letter-spacing:.17em;text-shadow:0 1px 6px #082a24}
 .stage p:lang(en){letter-spacing:.015em}
 .action,.copy,.more{display:inline-flex}
@@ -144,11 +145,15 @@ audio{width:min(520px,100%)}
 .filters output{margin-left:auto;font-size:14px;color:var(--fade)}
 .filters button{padding:8px 17px;border:1px solid var(--rule);border-radius:30px;min-height:44px}
 .filters [aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+@media(min-width:1041px) and (max-width:1280px){
+  html:lang(en) .top{gap:14px}
+  html:lang(en) .top>nav{gap:clamp(14px,calc(5vw - 38px),24px)}
+}
 @media(max-width:1220px){
   :root{--space:5vw}
   .top>nav{gap:20px}.utilities{gap:16px}
   .top nav a{font-size:14px}
-  .brand span{font-size:22px}.brand small{font-size:8px}.brand svg{width:52px}
+  .brand span{font-size:22px}.brand small{font-size:8px}.brand .river{font-size:32px;padding-right:11px}
 }
 @media(max-width:1040px){
   .top{height:76px}.top>nav{display:none}details.menu{display:block}
@@ -167,7 +172,7 @@ audio{width:min(520px,100%)}
 }
 @media(max-width:720px){
   :root{--space:5.5vw}
-  .top{height:70px;gap:12px}.brand{gap:7px}.brand svg{width:48px;height:46px}.brand span{font-size:21px}.brand small{font-size:7.5px;letter-spacing:.14em;margin-top:4px}
+  .top{height:70px;gap:12px}.brand{gap:9px}.brand .river{font-size:clamp(23px,7.4vw,32px);padding-right:9px}.brand span{font-size:21px}.brand small{font-size:7.5px;letter-spacing:.14em;margin-top:4px}
   .utilities{gap:13px;margin-right:-8px}.utilities>.guide{display:none}.lang{font-size:13px;gap:6px}
   .hero{min-height:510px;height:clamp(510px,72svh,675px)}
   .slide>img{object-position:55% 50%}
@@ -175,7 +180,8 @@ audio{width:min(520px,100%)}
   .stage{padding-top:38px}.stage h1{font-size:clamp(59px,17vw,84px);margin:16px 0 12px}.stage h2{font-size:clamp(38px,10vw,63px)}
   .stage :is(h1,h2):lang(en){font-size:clamp(45px,12vw,65px)}
   .stage p{font-size:clamp(17px,4.6vw,21px);max-width:22em;letter-spacing:.105em}
-  .seal{font-size:13px;margin-top:.5em}.stage .action{min-height:46px;font-size:14px;margin-top:25px;padding:0 21px}
+  .aerial .stage h1:lang(zh){font-size:min(22vw,111px);margin:20px 0}
+  .stage .action{min-height:46px;font-size:14px;margin-top:25px;padding:0 21px}
   .place{font-size:12px;gap:6px}.place .icon{width:15px}
   .herofoot{bottom:25px;font-size:12px}.controls{gap:8px}.controls output{margin-left:5px}.controls button{width:44px;height:44px}
   .progress{width:53px}.caption{font-size:11px;letter-spacing:0;gap:5px}.caption .icon{width:15px}
@@ -204,6 +210,10 @@ audio{width:min(520px,100%)}
   .caption{display:none}.filters output{font-size:12px}
   .tile .icon{display:none}.top .menu nav a{font-size:14px;letter-spacing:0}
   .top .menu nav{gap:0 14px}.stage p{letter-spacing:.05em}
+}
+@media(max-width:350px){
+  .top .lang .globe{display:none}
+  .top .utilities{gap:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 @media print{.top>nav,.utilities,footer,.herofoot,.related,.filters,.copy,.action,.skip{display:none!important}.home header{position:relative;color:var(--ink)}.wrap{width:100%}figure,.row{break-inside:avoid}.prose p{font-size:12pt}}

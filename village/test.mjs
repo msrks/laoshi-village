@@ -6,6 +6,11 @@ import { notices } from './archive.mjs'
 const dist = fileURLToPath(new URL('./dist/',import.meta.url))
 const root = 'https://laoshivillage.org/'
 const read = file=>fs.readFileSync(dist+file,'utf8')
+assert.equal(fs.readFileSync(dist+'laoshi-ink.woff').toString('ascii',0,4),'wOFF')
+assert(read('site.css').includes('url("./laoshi-ink.woff")'))
+assert(read('mark.svg').includes('aria-label="珠碧江"'))
+assert(read('index.html').includes('<h1>海头老市</h1>'))
+assert(read('en/index.html').includes('<h1>Laoshi Village</h1>'))
 const pages = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]))
 const seen = new Set()
 const todo = [root]
@@ -28,6 +33,8 @@ while (todo.length) {
   seen.add(from)
   const html=read(from.slice(root.length)+'index.html')
   assert.equal((html.match(/<h1>/g)||[]).length,1,from)
+  assert.equal((html.match(/class="river">珠碧江<\/span>/g)||[]).length,2,from)
+  assert(html.includes('laoshi-ink.woff" as="font"'),from)
   assert(html.includes('rel="canonical" href="'+from+'"'))
   assert(html.includes('hreflang="zh-Hans"') && html.includes('hreflang="en"'))
   assert(!/alan-webpage|123-456-7890|hogehoge|Volunteer Form Page|SFO to Stanford|undefined|报名扫码|demo222/.test(html),from)

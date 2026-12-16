@@ -10,14 +10,13 @@ const out = path.join(dir, 'dist')
 fs.rmSync(out,{recursive:true,force:true})
 const root = 'https://laoshivillage.org'
 const sizes = JSON.parse(fs.readFileSync(path.join(dir,'sizes.json')))
-const mark = fs.readFileSync(path.join(dir,'mark.svg'),'utf8').replace('#155246','currentColor').replace('<svg ','<svg aria-hidden="true" ')
 const esc = str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const write = (name,body)=>{
   const file = path.join(out,name)
   fs.mkdirSync(path.dirname(file),{recursive:true})
   fs.writeFileSync(file,body+'\n')
 }
-for(const file of ['site.js','site.css','mark.svg','images']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
+for(const file of ['site.js','site.css','mark.svg','laoshi-ink.woff','images']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
 for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf/livelihoods-en.pdf','pdf/benthons.pdf','pdf/farm1.pdf']) {
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
 }
@@ -50,7 +49,7 @@ const docs = [
  ['farm1.pdf','海南传统制盐的历史与工艺','Traditional salt making in Hainan · Chinese','267 KB']
 ]
 const slides = [
- ['aerial','老市村','Laoshi Village','让村庄成为一所学校','A village where everyone can learn','about','珠碧江畔的老市村','Laoshi by the Zhubi River'],
+ ['aerial','海头老市','Laoshi Village','让村庄成为一所学校','A village where everyone can learn','about','珠碧江畔的老市村','Laoshi by the Zhubi River'],
  ['tree','古树下的课堂','Under the tamarinds','沿着河岸，跟村里人一起认识家乡。','Explore the riverbank with people who grew up here.','nature-school','古酸豆树下','Under the tamarinds'],
  ['women','晒盐的人','The salt makers','从一把晒过的沙，到一筐晶亮的盐。','From sun-dried sand to a basket of salt.','salt-conservation-center','老市盐田','Laoshi salt fields'],
  ['festival','老市酸豆节','Tamarind Festival','全村一起张罗，围桌吃一顿村席。','Take a seat at the village feast.','tamarind-festival','酸豆节村席','Tamarind Festival banquet']
@@ -69,7 +68,7 @@ function build(slug,en) {
   const href = target=> (base + paths(target,en)) || './'
   const link = (s,label=tr(names[s]),cls='',after='')=>`<a class="${cls}" href="${href(s)}">${label}${after}</a>`
   const tag = (s,label)=>link(s,label||tr(names[s]),'action',icon('arrow'))
-  const brand = `<a class="brand" href="${href('')}" aria-label="${t('老市村首页','Laoshi Village home')}">${mark}<span lang="zh-Hans">老市村<small lang="en">LAOSHI VILLAGE</small></span></a>`
+  const brand = `<a class="brand" href="${href('')}" aria-label="${t('老市村首页 · 珠碧江','Laoshi Village home · Zhubi River')}"><span lang="zh-Hans" class="river">珠碧江</span><span lang="zh-Hans">老市村<small lang="en">LAOSHI VILLAGE</small></span></a>`
   const img = (id,usage='small',alt=true)=>{
     const [w,h] = sizes[id]
     const priority = usage==='hero' || usage==='cover'
@@ -117,7 +116,7 @@ function build(slug,en) {
       ${slides.map(([id,cn,eng,sub,engsub,target,caption,engcaption],i)=>`<div class="slide ${id}" data-caption="${t(caption,engcaption)}"${i?' hidden':''}>
         ${img(id,i?'slide':'hero')}<div class="wrap stage">
         <div class="place">${icon('pin')} ${t('海南 · 儋州 · 海头镇','HAITOU · DANZHOU · HAINAN')}</div>
-        <${i?'h2':'h1'}>${t(cn,eng)}${!i&&!en?'<span class="seal" aria-hidden="true">海<br>头</span>':''}</${i?'h2':'h1'}>
+        <${i?'h2':'h1'}>${t(cn,eng)}</${i?'h2':'h1'}>
         <p>${t(sub,engsub)}</p>${tag(target,i===0?t('认识老市','Discover Laoshi'):tr(names[target]))}
         </div></div>`).join('')}</div>
         <div class="wrap herofoot"><div class="controls" hidden>
@@ -201,8 +200,9 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:type" content="${story?'article':'website'}"><meta property="og:locale" content="${t('zh_CN','en_US')}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(lead)}">
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
-<link rel="icon" href="${base}mark.svg" type="image/svg+xml">
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css"><script defer src="${base}site.js"></script>
+<link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
+<link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=zhubi"><script defer src="${base}site.js"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {
