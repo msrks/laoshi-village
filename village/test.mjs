@@ -93,3 +93,24 @@ for(const [i,lang] of ['cn','en'].entries()){
   }
 }
 console.log('Verified the village greeting, school vision, community records and all 11 restoration selections.')
+
+// The public site contains a reader and finding aids, never the deposited files.
+const {sources}=await import('./service/salt.mjs')
+const {chapters}=await import('./service/term-2017.mjs')
+assert.equal(sources.length,7)
+assert.equal(chapters.length,10)
+for(const [i,lang] of ['cn','en'].entries()){
+  const salt=lang+'/salt-154',term=lang+'/gongpuzhi/2017-2026'
+  phrases(lang==='cn'?'':'en',lang+'/salt-154/',lang+'/gongpuzhi/')
+  phrases(salt,'pdf/salt-154.pdf',...sources.map((s,n)=>'id="YT-0'+(n+1)+'"'),...sources.map(s=>s[0][i]))
+  phrases(term,...chapters.map(c=>'id="'+c.id+'"'),lang+'/salt-154/')
+  for(const file of [term,salt,lang+'/gongpuzhi']){
+    const text=read(file+'/index.html')
+    assert(!/1[3-9]\d{9}|\d{17}[0-9X]|\.zip|投诉——|拘留证/.test(text))
+    const ids=Array.from(text.matchAll(/ id="([^"]+)"/g),m=>m[1])
+    assert.equal(new Set(ids).size,ids.length)
+  }
+}
+assert.deepEqual(fs.readdirSync(dist+'pdf').sort(),['benthons.pdf','farm1.pdf','livelihoods-en.pdf','livelihoods.pdf','salt-154.pdf'])
+phrases('cn/salt-154','2025.12.15','2026.05.13','儋府复决〔2025〕99号','当事人的陈述与诉求','发文日')
+console.log('Verified both term records, all seven archival references, public PDF list and date labels.')

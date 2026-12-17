@@ -37,3 +37,11 @@ python3 -m http.server --directory village/dist 8000
 4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，发布该副本前要在标准构建与测试之后运行 `node village/legacy.mjs` 以携带旧域名专用设置，更新前核对该分支的 HEAD，保留版本历史以便回滚。
 
 若发布有误，在 Pages 的 Deployments 中选择上一次成功部署并回滚。若新域名临时停用，应同时撤回 Vercel 对旧域名的跳转以维持访问。
+
+## 老市公仆志与盐田专题
+
+- `service/render.mjs` 定义专栏入口、历届目录、任期大事记和盐田专题的版式。各届采用独立网址，新增一届时保留旧记录的路径和日期。
+- `service/term-2017.mjs` 存放十节中英对照内容，页码指2017至2025年展板。任期截止到2026年5月。缺少财务实收凭证时，分别表述合同、判决、实收。
+- `service/salt.mjs` 中的来源序号与内部 YT-01 至 YT-07 对应。新材料在末尾追加，保留已有编号与锚点。事件末尾的数字指向目录序号，后接可选的页码。补记时区分来信、当事人陈述、复议决定和村方公布日期。
+- `service/salt-154.pdf` 是四页公开选读本。公开仓库只收适于公开的材料。原件、含个人资料的扫描件、授权记录和内部台账分开保管，勿放入 public、images、dist 或 Git 历史。
+- `service/photographs.mjs` 保存展板照片的来源页、尺寸与中英文替代文字。照片说明不能把盐工的劳作照当作涉案地块的界址证据。

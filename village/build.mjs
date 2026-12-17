@@ -1,3 +1,4 @@
+import {recordNames,renderRecord} from './service/render.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -22,6 +23,7 @@ for(const file of ['site.js','site.css','mark.svg','laoshi-ink.woff','images']) 
 for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf/livelihoods-en.pdf','pdf/benthons.pdf','pdf/farm1.pdf']) {
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
 }
+fs.copyFileSync(path.join(dir,'service/salt-154.pdf'),path.join(out,'pdf/salt-154.pdf'))
 const glyphs = {
   arrow:'M4 12h16m-6-6 6 6-6 6',
   next:'m9 5 7 7-7 7', prev:'m15 5-7 7 7 7',
@@ -36,13 +38,14 @@ const glyphs = {
 }
 const icon = name=>`<svg class="icon ${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`
 const names = {
+  ...recordNames,
   '':['首页','Home'], about:['走进老市','Our village'], 'nature-school':['自然学校','Nature school'],
   'tamarind-festival':['酸豆节','Tamarind festival'], articles:['村庄故事','Stories'], announcements:['社区公告','Notices'],
   'travel-information':['参访指南','Plan a visit'], volunteer:['志愿参与','Volunteer'], contact:['联系我们','Contact'],
   'ecology-diversity':['湿地与生计','Wetlands'], history:['村庄历史','History'],library:['平民书馆','Village library'],
   'salt-conservation-center':['古法制盐','Salt making'], 'activities-at-nature-school':['往期课程','Past courses'],events:['活动回顾','Events']
 }
-const menu = ['', 'about','nature-school','tamarind-festival','articles','announcements']
+const menu = ['', 'about','nature-school','tamarind-festival','gongpuzhi','articles','announcements']
 const trail = ['about','history','ecology-diversity','salt-conservation-center','library']
 const docs = [
  ['livelihoods.pdf','老市村社区营造 · 生态与生计的危与机','Ecology and livelihoods in Laoshi · Chinese','4.3 MB'],
@@ -77,7 +80,7 @@ function build(slug,en) {
     const srcset = w>740?` srcset="${base}images/${id}-sm.webp 640w, ${base}images/${id}.webp ${w}w" sizes="${usage==='small'?'(max-width: 700px) 49vw, 31vw':usage==='text'?'(max-width: 800px) 94vw, 740px':'100vw'}"`:''
     return `<img src="${base}images/${id}.webp"${srcset} alt="${alt?esc(photos[id][en?2:1]):''}" width="${w}" height="${h}" loading="${priority?'eager':'lazy'}" decoding="async"${priority?' fetchpriority="high"':''}>`
   }
-  const active = trail.includes(slug)?'about':slug.startsWith('activities')?'nature-school':slug.startsWith('articles/')?'articles':slug
+  const active = recordNames[slug]?'gongpuzhi':trail.includes(slug)?'about':slug.startsWith('activities')?'nature-school':slug.startsWith('articles/')?'articles':slug
   const nav = menu.map(s=>`<a href="${href(s)}"${active===s?' aria-current="'+(active===slug?'page':'true')+'"':''}>${tr(names[s])}</a>`).join('')
   const guide = link('travel-information',tr(names['travel-information']),'guide',icon('out'))
   const lang = `<a class="lang" lang="${langName(!en)}" href="${missing?root+'/en/':(base+paths(slug,!en)||'./')}">${icon('globe')}${t('English','中文')}</a>`
@@ -89,7 +92,7 @@ function build(slug,en) {
     </div></div></header>`
   const footer = `<footer><div class="wrap"><div class="footgrid">
     <div>${brand}<p>${t('海南省儋州市海头镇老市村','Laoshi Village, Haitou, Danzhou, Hainan, China')}</p></div>
-    ${[['about','history','library','ecology-diversity','salt-conservation-center'],['nature-school','activities-at-nature-school','tamarind-festival','articles','events'],['travel-information','announcements','volunteer','contact']].map(list=>`<div>${list.map(s=>link(s)).join('')}</div>`).join('')}
+    ${[['about','history','library','ecology-diversity','salt-conservation-center'],['nature-school','activities-at-nature-school','tamarind-festival','articles','events'],['travel-information','announcements','gongpuzhi','salt-154','volunteer','contact']].map(list=>`<div>${list.map(s=>link(s)).join('')}</div>`).join('')}
     </div><div class="end"><span>© ${t('老市村　','')}Laoshi Village</span><a href="#top">${t('回到顶部','Back to top')} ${icon('up')}</a></div></div></footer>`
   const heading = (title,over,more)=>`<div class="section-title"><div><span class="kicker">${over}</span><h2>${title}</h2></div>${more||''}</div>`
   const related = (list, title=t('继续探索','Explore further'))=>`<aside class="related"><h2>${title}</h2><div>${list.filter(s=>s!==slug).map(s=>tag(s)).join('')}</div></aside>`
@@ -111,6 +114,7 @@ function build(slug,en) {
   const story=stories.find(x=>x.slug===slug)
   const activity=activities.find(x=>x.slug===slug)
   const topic=topics[slug] || activity
+  const records=()=>renderRecord({slug,t,tr,esc,base,link,href,icon,tag})
   if(home) {
     title = t('海南儋州老市村 · 海头镇','Laoshi Village · Danzhou, Hainan')
     lead = t('在海南儋州海头镇，珠碧江流过老市村。走近古酸豆树与传统盐田，认识平民书馆、老市自然学校和一起办酸豆节的乡亲。','Discover the salt fields, wetlands, library, nature school and Tamarind Festival of Laoshi Village on the Zhubi River in Hainan, China.')
@@ -129,10 +133,13 @@ function build(slug,en) {
       </section>
       <section class="wrap block explore">${heading(t('走进老市','Explore Laoshi'),t('EXPLORE LAOSHI','THE VILLAGE'),link('about',t('村庄概况','Village overview'),'more',icon('arrow')))}
       ${tiles([['ecology-diversity','women'],['nature-school','workshop'],['library','shelves'],['tamarind-festival','festival']])}</section>
+      ${records()}
       <section class="panel"><div class="wrap block">${heading(tr(names.articles),t('VILLAGE STORIES','IN THEIR OWN WORDS'),link('articles',t('全部故事','All stories'),'more',icon('arrow')))}${cards(stories)}</div></section>
       <section class="wrap block">${heading(tr(names.announcements),t('COMMUNITY NOTICES','ARCHIVE'),link('announcements',t('全部公告','All notices'),'more',icon('arrow')))}
         ${archive(3)}</section>
       <section class="invitation">${img('tree','slide',false)}<div class="wrap"><h2>${t('来老市，坐一坐','Come and visit')}</h2>${tag('travel-information')}</div></section>`
+  } else if(recordNames[slug]) {
+    ({title,lead,picture,body}=records())
   } else if(topic) {
     title=tr(topic.title); lead=tr(topic.lead); picture=topic.image
     body=intro(title,lead,activity?link('activities-at-nature-school')+' · '+tr(activity.date):'')
@@ -206,7 +213,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=${home||['about','history','library','nature-school','volunteer','tamarind-festival'].includes(slug)?'voices1':'zhubi'}"><script defer src="${base}site.js"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=records1"><script defer src="${base}site.js"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {
