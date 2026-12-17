@@ -98,13 +98,28 @@ console.log('Verified the village greeting, school vision, community records and
 const {sources}=await import('./service/salt.mjs')
 const {chapters}=await import('./service/term-2017.mjs')
 assert.equal(sources.length,7)
+const {voiceSlug,deposit}=await import('./service/voices.mjs')
+assert.equal(deposit.length,2)
+const {createHash}=await import('node:crypto')
+for(const [media,hash] of [
+  ['audio/yt-08.m4a','b97fd386b57dd22e0293a77e53cbbf965adb9566e2be68d7c29d3430c239c3bc'],
+  ['audio/yt-08.mp3','0d0ce82bf8a7d36799cec21a6e885cb64b116fced6d1e1d1de2315b5fc9f0b1d'],
+  ['images/yt-09.webp','926f7be5b6f79b33614b6df6cf031e220fd868a1faca32b1f922826d48e6ded9']
+]) assert.equal(createHash('sha256').update(fs.readFileSync(dist+media)).digest('hex'),hash,media)
+
 assert.equal(chapters.length,10)
 for(const [i,lang] of ['cn','en'].entries()){
   const salt=lang+'/salt-154',term=lang+'/gongpuzhi/2017-2026'
   phrases(lang==='cn'?'':'en',lang+'/salt-154/',lang+'/gongpuzhi/')
+  const oral=lang+'/'+voiceSlug
+  for(const page of [salt,oral]){
+    phrases(page,'id="oral-history"','<audio controls preload="none"', 'yt-08.m4a','yt-08.mp3','yt-09.webp','25:36',i?'Wu Donglian':'吴冬莲')
+    assert.equal((read(page+'/index.html').match(/<audio /g)||[]).length,1)
+  }
+  phrases(salt,'id="YT-08"','id="YT-09"','href="#oral-history"',...deposit.map(s=>s[0][i]))
   phrases(salt,'pdf/salt-154.pdf',...sources.map((s,n)=>'id="YT-0'+(n+1)+'"'),...sources.map(s=>s[0][i]))
   phrases(term,...chapters.map(c=>'id="'+c.id+'"'),lang+'/salt-154/')
-  for(const file of [term,salt,lang+'/gongpuzhi']){
+  for(const file of [term,salt,oral,lang+'/gongpuzhi']){
     const text=read(file+'/index.html')
     assert(!/1[3-9]\d{9}|\d{17}[0-9X]|\.zip|投诉——|拘留证/.test(text))
     const ids=Array.from(text.matchAll(/ id="([^"]+)"/g),m=>m[1])
@@ -113,4 +128,4 @@ for(const [i,lang] of ['cn','en'].entries()){
 }
 assert.deepEqual(fs.readdirSync(dist+'pdf').sort(),['benthons.pdf','farm1.pdf','livelihoods-en.pdf','livelihoods.pdf','salt-154.pdf'])
 phrases('cn/salt-154','2025.12.15','2026.05.13','儋府复决〔2025〕99号','当事人的陈述与诉求','发文日')
-console.log('Verified both term records, all seven archival references, public PDF list and date labels.')
+console.log('Verified both term records, all seven written sources, public PDF list and date labels.')

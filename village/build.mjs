@@ -24,6 +24,12 @@ for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
 }
 fs.copyFileSync(path.join(dir,'service/salt-154.pdf'),path.join(out,'pdf/salt-154.pdf'))
+for(const file of ['yt-08.m4a','yt-08.mp3','yt-09.webp']){
+  const dest=path.join(out,file.endsWith('.webp')?'images':'audio')
+  fs.mkdirSync(dest,{recursive:true})
+  fs.copyFileSync(path.join(dir,'service/oral',file),path.join(dest,file))
+}
+fs.copyFileSync(path.join(dir,'service/voices.css'),path.join(out,'voices.css'))
 const glyphs = {
   arrow:'M4 12h16m-6-6 6 6-6 6',
   next:'m9 5 7 7-7 7', prev:'m15 5-7 7 7 7',
@@ -213,7 +219,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=records1"><script defer src="${base}site.js"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=records1">${home||slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {
