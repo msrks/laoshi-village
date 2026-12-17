@@ -217,3 +217,60 @@ audio{width:min(520px,100%)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 @media print{.top>nav,.utilities,footer,.herofoot,.related,.filters,.copy,.action,.skip{display:none!important}.home header{position:relative;color:var(--ink)}.wrap{width:100%}figure,.row{break-inside:avoid}.prose p{font-size:12pt}}
+
+/* Keep the village greeting and full school vision legible above the controls. */
+.aerial .stage p,.tree .stage p{text-wrap:balance}
+.aerial .stage p:lang(zh){word-break:keep-all;letter-spacing:.095em}
+.tree .stage p{max-width:31em;font-size:clamp(18px,1.5vw,23px);line-height:1.85;letter-spacing:.06em;text-wrap:pretty}
+.tree .stage p:lang(en){letter-spacing:0;line-height:1.48;max-width:30em}
+.tree:after{background:linear-gradient(90deg,#05261ed1 0%,#0c281aa1 39%,#0c22131c 90%),linear-gradient(#132d25a8,transparent 32%,transparent 65%,#041f19a6)}
+.tree .stage h2:lang(en){font-size:clamp(46px,5.8vw,85px)}
+.chapters{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:-10px 0 25px}
+.chapters a,.source{color:var(--leaf);text-decoration:underline;text-decoration-color:#aa9062;text-underline-offset:.34em}
+.chapters a{padding:8px 0;line-height:1.75}
+.chapters a:hover,.source:hover{text-decoration-color:currentColor}
+.inside :is(section,h2)[id]{scroll-margin-top:22px}
+.prose h3{font-size:clamp(19px,1.55vw,24px);margin:32px 0 14px;line-height:1.55}
+.prose h2+h3{margin-top:0}
+.prose h3:lang(en){font-size:24px;line-height:1.35}
+#finance time{display:block;color:var(--fade);margin-bottom:1em}
+#finance img{max-height:440px}
+.milestone .year{flex:0 0 5em;letter-spacing:.04em;color:#805b25;font-variant-numeric:tabular-nums}
+.prose .milestone{display:flex;gap:12px;font-size:17px}
+.prose .milestone:hover{background:#235c4d07}
+.roster,.plans{padding:0;margin:0 0 28px;border-top:1px solid var(--rule)}
+.roster>div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.roster dt{font-size:18px;line-height:1.65;font-weight:600}
+.roster dd{margin:9px 0 0;color:#304c43;line-height:1.95;font-size:17px}
+.roster dd:empty{margin:0}
+.plans{list-style:none}
+.plans li,.learning{border-bottom:1px solid var(--rule)}
+.plans summary,.learning summary{display:flex;gap:18px;align-items:center;padding:14px 0;font-size:18px;line-height:1.5;font-weight:550;list-style:none}
+.plans summary::-webkit-details-marker,.learning summary::-webkit-details-marker{display:none}
+.plans summary img{width:92px;aspect-ratio:1.5;height:auto;object-fit:cover;border-radius:3px}
+.plans summary .icon,.learning summary .icon{margin-left:auto;width:18px}
+.plans [open] summary .icon,.learning[open] summary .icon{transform:rotate(90deg)}
+.plans summary:hover,.learning summary:hover{color:#12725d}
+.plans details p{margin:0 0 24px 110px;font-size:17px;line-height:1.9}
+.learning .roster,.learning .roster>div{border:none}
+.learning .roster>div{padding-block:8px}
+@media(max-width:720px){
+  .aerial .stage p:lang(zh){max-width:13em;line-height:1.82;font-size:clamp(18px,5.1vw,22px)}
+  .aerial .stage p:lang(en){max-width:19em}
+  .tree .stage{padding:80px 0 77px}
+  .tree .stage h2{font-size:clamp(32px,9.6vw,52px);margin:10px 0 13px}
+  .tree .stage h2:lang(en){font-size:clamp(29px,8.45vw,52px)}
+  .tree .stage p{font-size:clamp(16px,4.35vw,20px);letter-spacing:.025em;line-height:1.72}
+  .tree .stage p:lang(en){font-size:clamp(16px,4.5vw,20px);line-height:1.45}
+  .tree .stage .action{margin-top:20px}
+  .chapters{column-gap:20px;font-size:15px;margin-bottom:21px}
+  .prose .milestone{font-size:16px;gap:8px}
+  .milestone .year{flex-basis:4.6em}
+  .plans summary,.learning summary{font-size:17px;gap:12px}
+  .plans summary img{width:70px;aspect-ratio:1.27}
+  .plans details p{margin-left:0}
+}
+@media(max-width:360px){
+  .tree .stage .place{display:none}
+}
+@media print{.plans details:not([open])>p{display:block}.chapters{display:none}}
