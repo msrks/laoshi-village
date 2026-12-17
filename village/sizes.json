@@ -142,5 +142,57 @@
   "friends": [
     984,
     482
+  ],
+  "commons": [
+    662,
+    376
+  ],
+  "villagers": [
+    662,
+    436
+  ],
+  "bulletin": [
+    540,
+    720
+  ],
+  "courseInterns": [
+    440,
+    362
+  ],
+  "courseWorkshop": [
+    440,
+    330
+  ],
+  "courseBeach": [
+    440,
+    330
+  ],
+  "courseFire": [
+    440,
+    330
+  ],
+  "courseMeals": [
+    440,
+    244
+  ],
+  "courseSalt": [
+    440,
+    224
+  ],
+  "coursePond": [
+    440,
+    330
+  ],
+  "courseJam": [
+    440,
+    440
+  ],
+  "courseVisit": [
+    440,
+    587
+  ],
+  "courseFootball": [
+    440,
+    247
   ]
 }

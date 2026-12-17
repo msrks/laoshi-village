@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {photos} from './photos.mjs'
+import {motto,vision} from './village-voices.mjs'
+import {restored} from './restored.mjs'
 import {topics} from './topics.mjs'
 import {activities,stories,notices,festivalLinks,schoolLinks} from './archive.mjs'
 
@@ -49,8 +51,8 @@ const docs = [
  ['farm1.pdf','海南传统制盐的历史与工艺','Traditional salt making in Hainan · Chinese','267 KB']
 ]
 const slides = [
- ['aerial','海头老市','Laoshi Village','让村庄成为一所学校','A village where everyone can learn','about','珠碧江畔的老市村','Laoshi by the Zhubi River'],
- ['tree','古树下的课堂','Under the tamarinds','沿着河岸，跟村里人一起认识家乡。','Explore the riverbank with people who grew up here.','nature-school','古酸豆树下','Under the tamarinds'],
+ ['aerial','海头老市','Laoshi Village',...motto,'about','珠碧江畔的老市村','Laoshi by the Zhubi River'],
+ ['tree','老市自然学校','Laoshi Nature School',...vision,'nature-school','古树下的课堂','Under the tamarinds'],
  ['women','晒盐的人','The salt makers','从一把晒过的沙，到一筐晶亮的盐。','From sun-dried sand to a basket of salt.','salt-conservation-center','老市盐田','Laoshi salt fields'],
  ['festival','老市酸豆节','Tamarind Festival','全村一起张罗，围桌吃一顿村席。','Take a seat at the village feast.','tamarind-festival','酸豆节村席','Tamarind Festival banquet']
 ]
@@ -134,7 +136,9 @@ function build(slug,en) {
   } else if(topic) {
     title=tr(topic.title); lead=tr(topic.lead); picture=topic.image
     body=intro(title,lead,activity?link('activities-at-nature-school')+' · '+tr(activity.date):'')
-    body+=`<div class="cover ${picture}">${img(picture,'cover')}</div><div class="prose">${topic.sections.map(section).join('')}`
+    const insert=restored(slug,{t,tr,esc,link,figure,img,icon})
+    body+=insert.nav||''
+    body+=`<div class="cover ${picture}">${img(picture,'cover')}</div><div class="prose">${insert.start||''}${topic.sections.map(section).join('')}${insert.end||''}`
     if(slug==='about') body+=`<section><h2>${t('听见老市','Music from Laoshi')}</h2><audio aria-label="${t('老市村网站配乐','Village website music')}" controls preload="none" src="${base}alan.mp3"></audio></section>`
     if(slug==='ecology-diversity') body+=papers([2,0,1])
     if(slug==='salt-conservation-center') body+=papers([3])
@@ -143,7 +147,7 @@ function build(slug,en) {
       body+=`<aside class="related"><h2>${t('历届节庆图文','Festival archive in Chinese')}</h2>${collection(festivalLinks)}</aside></div>
       <h2>${t('节日影像','Festival films')}</h2><div class="films">${[[1,'salt','盐田劳作','Salt harvest'],[3,'dusk','夜幕下的老市','Laoshi at night'],[2,'festival','酸豆树下过节','Festival day']].map(([n,id,c,e])=>`<figure><video aria-label="${t(c,e)}" controls playsinline preload="none" poster="${base}images/${id}.webp" src="${base}${n}.mp4"></video><figcaption>${t(c,e)}</figcaption></figure>`).join('')}</div><div class="prose">`
     }
-    if(slug==='nature-school') body+=`</div><h2>${tr(names['activities-at-nature-school'])}</h2>${cards(activities)}<div class="prose">`
+    if(slug==='nature-school') body+=`</div><h2 id="workshops">${tr(names['activities-at-nature-school'])}</h2>${cards(activities)}<div class="prose">`
     const also={about:trail.concat('travel-information'),history:['about','articles','library'],library:['articles','volunteer','nature-school'],'nature-school':['travel-information','volunteer','contact'],'ecology-diversity':['salt-conservation-center','nature-school','contact'],'salt-conservation-center':['ecology-diversity','history','tamarind-festival'],'tamarind-festival':['events','travel-information','volunteer'],volunteer:['contact','travel-information','library']}
     body+=related(also[slug]||['nature-school','activities-at-nature-school','contact'])+'</div>'
   } else if(story) {
@@ -202,7 +206,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=zhubi"><script defer src="${base}site.js"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=${home||['about','history','library','nature-school','volunteer','tamarind-festival'].includes(slug)?'voices1':'zhubi'}"><script defer src="${base}site.js"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {

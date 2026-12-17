@@ -62,3 +62,34 @@ for (const line of read('_redirects').trim().split('\n').slice(1)) {
   }
 }
 console.log('Verified',pages.size,'pages,',refs,'local references and',redirects.size,'legacy URL rules.')
+
+// These lines and collections were chosen by Laoshi for preservation.
+// Compare rendered pages, not just the data modules.
+const phrases = (file,...parts) => {
+  const html=read(file?file+'/index.html':'index.html')
+  for (const part of parts) assert(html.includes(part),file+' missing '+part)
+}
+const message='为正义, 爱邻居, 明智生活, 做最好的自己'
+const wish='让“村”, 成为一所学校。让更多的孩子在“村”里健康快乐成长, 让更多人看见地方社区与自然的生命力, 看见自己与每一个人与生俱来的美好'
+const clinic='它类似一家“医馆”, 可以“医”人, “医”社会, “医”自然环境。'
+const slides=read('index.html').split('<div class="slide ')
+assert(slides[1].includes(message)&&slides[2].includes(wish))
+phrases('cn/about','终身学习的生态社区','社区培力','增强社区韧性','社区组织架构','社区大事记','财务报告','2023年海头镇新市居委会老市居民小组财务公示','2024-01-23','2024 年 4 月','老市防洪楼公告栏')
+phrases('cn/history','十月十庙会, 妇女的调声跳舞','88户','近400人','“军话”, 又称“官话”','113棵酸豆树','冲破壁垒, 建立连接',clinic)
+phrases('cn/library','冲破壁垒, 建立连接',clinic)
+phrases('cn/volunteer','什么是故乡永远的依靠，我们不知道，我们只知道，因为人，故乡永不凋谢。','小义工','高校义工','地方谊','成人大义工','艺文教育组','阅读写作推广组','美工编辑组','环保生态组')
+phrases('cn/tamarind-festival','我们相信，相比于过度依赖外部的资源，看见我们自己的价值，并且去挖掘、唤醒它，会给我们自身的发展带来许多可能性！')
+phrases('cn/nature-school',wish,'老市自然学校 团队','谭喜云','梁宝璜','薛冬风','阿贵','卢刚','刘艳','周丽','阿肖','吉家钦','丘慧巧','敬朴','Cody')
+const {schoolArchive}=await import('./school-content.mjs')
+assert.deepEqual([schoolArchive.team.items.length,schoolArchive.faculty.groups.flatMap(g=>g.items).length,schoolArchive.activities.items.length],[4,8,13])
+for(const [i,lang] of ['cn','en'].entries()){
+  const file=lang+'/nature-school'
+  assert.equal(read(file+'/index.html').split('<li><details>').length-1,13)
+  for (const group of [schoolArchive.team,...schoolArchive.faculty.groups,schoolArchive.activities]) {
+    for(const item of group.items) phrases(file,item.title[i],item.text?.[i]||'')
+  }
+  for(const [slug,ids] of Object.entries({about:['community','organization','timeline','finance'],history:['people','customs','library-origin'],library:['library-origin'],volunteer:['volunteer-story','groups'],'nature-school':['team','faculty','programmes','vision'],'tamarind-festival':['origins']})) {
+    phrases(lang+'/'+slug,...ids.map(id=>'id="'+id+'"'))
+  }
+}
+console.log('Verified the village greeting, school vision, community records and all 11 restoration selections.')

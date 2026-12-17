@@ -9,7 +9,7 @@ const path = require('node:path');
   const sizes = {};
   for (const [name, [file]] of Object.entries(photos)) {
     const input = sharp(path.join(__dirname, '../public',file)).rotate();
-    const max = ['aerial','tree','women','festival','plans','map'].includes(name) ? 1600 : 1160;
+    const max = name.startsWith('course') ? 440 : name === 'bulletin' ? 540 : ['aerial','tree','women','festival','plans','map'].includes(name) ? 1600 : 1160;
     const {width,height} = await input.clone().resize({width:max,withoutEnlargement:true})
       .webp({quality:name==='aerial'?82:78}).toFile(path.join(out,name+'.webp'));
     sizes[name] = [width,height];
