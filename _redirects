@@ -113,6 +113,12 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /en/tamarind-festival/schedule/2024/ /en/tamarind-festival/ 301
 /en/tamarind-festival/schedule/2025 /en/tamarind-festival/ 301
 /en/tamarind-festival/schedule/2025/ /en/tamarind-festival/ 301
+/gongpuzhi /cn/gongpuzhi/ 301
+/gongpuzhi/ /cn/gongpuzhi/ 301
+/gongpuzhi/2017-2026 /cn/gongpuzhi/2017-2026/ 301
+/gongpuzhi/2017-2026/ /cn/gongpuzhi/2017-2026/ 301
+/salt-154 /cn/salt-154/ 301
+/salt-154/ /cn/salt-154/ 301
 /about /cn/about/ 301
 /about/ /cn/about/ 301
 /nature-school /cn/nature-school/ 301
@@ -153,6 +159,9 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /tamarind-festival/schedule/2024/ /cn/tamarind-festival/ 301
 /tamarind-festival/schedule/2025 /cn/tamarind-festival/ 301
 /tamarind-festival/schedule/2025/ /cn/tamarind-festival/ 301
+/cn/gongpuzhi.html /cn/gongpuzhi/ 301
+/cn/gongpuzhi/2017-2026.html /cn/gongpuzhi/2017-2026/ 301
+/cn/salt-154.html /cn/salt-154/ 301
 /cn.html / 301
 /cn/about.html /cn/about/ 301
 /cn/nature-school.html /cn/nature-school/ 301
@@ -173,6 +182,9 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /cn/articles/240205-my-stanford-story.html /cn/articles/240205-my-stanford-story/ 301
 /cn/activities-at-nature-school/240518-theatre.html /cn/activities-at-nature-school/240518-theatre/ 301
 /cn/activities-at-nature-school/240427-village-sketching-program.html /cn/activities-at-nature-school/240427-village-sketching-program/ 301
+/en/gongpuzhi.html /en/gongpuzhi/ 301
+/en/gongpuzhi/2017-2026.html /en/gongpuzhi/2017-2026/ 301
+/en/salt-154.html /en/salt-154/ 301
 /en.html /en/ 301
 /en/about.html /en/about/ 301
 /en/nature-school.html /en/nature-school/ 301
