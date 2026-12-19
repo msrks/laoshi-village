@@ -121,6 +121,8 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /gongpuzhi/2017-2026/ /cn/gongpuzhi/2017-2026/ 301
 /salt-154 /cn/salt-154/ 301
 /salt-154/ /cn/salt-154/ 301
+/forum /cn/forum/ 301
+/forum/ /cn/forum/ 301
 /about /cn/about/ 301
 /about/ /cn/about/ 301
 /nature-school /cn/nature-school/ 301
@@ -165,6 +167,7 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /cn/gongpuzhi.html /cn/gongpuzhi/ 301
 /cn/gongpuzhi/2017-2026.html /cn/gongpuzhi/2017-2026/ 301
 /cn/salt-154.html /cn/salt-154/ 301
+/cn/forum.html /cn/forum/ 301
 /cn.html / 301
 /cn/about.html /cn/about/ 301
 /cn/nature-school.html /cn/nature-school/ 301
@@ -189,6 +192,7 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /en/gongpuzhi.html /en/gongpuzhi/ 301
 /en/gongpuzhi/2017-2026.html /en/gongpuzhi/2017-2026/ 301
 /en/salt-154.html /en/salt-154/ 301
+/en/forum.html /en/forum/ 301
 /en.html /en/ 301
 /en/about.html /en/about/ 301
 /en/nature-school.html /en/nature-school/ 301
