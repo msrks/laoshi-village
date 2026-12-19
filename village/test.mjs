@@ -126,6 +126,17 @@ for(const [i,lang] of ['cn','en'].entries()){
     assert.equal(new Set(ids).size,ids.length)
   }
 }
-assert.deepEqual(fs.readdirSync(dist+'pdf').sort(),['benthons.pdf','farm1.pdf','livelihoods-en.pdf','livelihoods.pdf','salt-154.pdf'])
+assert.deepEqual(fs.readdirSync(dist+'pdf').sort(),['benthons.pdf','council-guide.pdf','farm1.pdf','livelihoods-en.pdf','livelihoods.pdf','salt-154.pdf'])
 phrases('cn/salt-154','2025.12.15','2026.05.13','儋府复决〔2025〕99号','当事人的陈述与诉求','发文日')
 console.log('Verified both term records, all seven written sources, public PDF list and date labels.')
+
+for (const lang of ['cn','en']){
+  const forum = read(lang+'/forum/index.html')
+  assert.equal(forum.split('class="hall-card"').length-1,6)
+  for(const el of ['draft','appeal','covenant','response','privacy','topics']) assert(forum.includes('id="'+el+'"'))
+  assert(forum.includes('pdf/council-guide.pdf') && forum.includes('hall.js'))
+  assert(!/<form[ >]|<input[ >]|member\.js|\/api\//.test(forum))
+}
+assert(!/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest/.test(read('hall.js')))
+assert(!fs.existsSync(dist+'member.js')&&!fs.existsSync(dist+'council/server'))
+assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/forum/index.html').includes('私下反映给管理员'))

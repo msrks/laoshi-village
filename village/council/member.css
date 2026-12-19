@@ -1,0 +1,101 @@
+#member {
+  color:var(--ink);
+  font-size:1rem;
+  line-height:1.7;
+  border-bottom:1px solid var(--rule);
+  padding-block:clamp(1.25rem,4vw,3rem);
+  overflow-wrap:anywhere;
+}
+#member :is(.vm-login,.vm-topics,.vm-stack,.vm-thread,.vm-info,form) {
+  display:grid;
+  gap:1rem;
+  align-content:start;
+  min-width:0;
+}
+#member :is(.vm-login,.vm-topics,.vm-stack,.vm-thread,.vm-info,form,.vm-field,.vm-line)>* { min-width:0 }
+#member :is(h3,p) { margin:0;max-width:100% }
+#member h3 { font:700 clamp(1.3rem,2.5vw,1.7rem)/1.45 var(--serif) }
+#member h3:not(:first-child) { margin-top:.65rem }
+#member a { color:var(--leaf);text-decoration:underline;text-underline-offset:.24em }
+#member .vm-main { scroll-margin-top:2rem;outline:0 }
+#member .vm-main>details { margin-bottom:1rem }
+#member .vm-main>details ul { padding-inline-start:1.2rem;font-variant-numeric:tabular-nums }
+#member :is(.vm-note,small,.vm-empty) { color:var(--fade);font-size:.915rem;font-weight:400 }
+#member :is(.vm-warning,.vm-message,.vm-error,.vm-answer,.vm-empty) {
+  padding:.75rem 1rem;
+  background:#eef2eb;
+  border-inline-start:3px solid var(--leaf);
+}
+#member :is(.vm-warning,.vm-error) { background:#faf0e3;color:#763d16;border-color:#ab621d }
+#member :is(.vm-message,.vm-error):empty { display:none }
+#member :is(.vm-message,.vm-main>.vm-warning,.vm-open>.vm-warning) { margin-bottom:1rem }
+#member :is(.vm-body,.vm-answer,.vm-item p,.vm-warning) { white-space:pre-wrap }
+#member :is(button,summary,.vm-check) { min-height:2.8rem }
+#member button {
+  border-radius:.4rem;
+  padding:.55rem .75rem;
+  line-height:1.5;
+  max-width:100%;
+}
+#member :is(.vm-primary,.vm-alt) { justify-self:start;border:1px solid var(--leaf);padding-inline:1.25rem }
+#member :is(.vm-primary,.vm-tabs [aria-pressed="true"]) { background:var(--leaf);color:white }
+#member :is(button:not(:disabled),summary):hover { text-decoration:underline;text-underline-offset:.2em }
+#member button:disabled { opacity:.67;cursor:default }
+#member[aria-busy="true"] { cursor:progress }
+#member[aria-busy="true"] button { pointer-events:none;opacity:.67 }
+#member .vm-field { display:grid;gap:.35rem;font-weight:600 }
+#member :is(input:not([type=checkbox]),textarea,select) {
+  color:inherit;
+  font:400 1rem/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:white;
+  min-width:0;
+  width:100%;
+  padding:.58rem .72rem;
+  border:1px solid #84958b;
+  border-radius:.3rem;
+}
+#member textarea { resize:vertical;min-height:6rem }
+#member :is(input,textarea,select):focus-visible { outline:2px solid var(--leaf);outline-offset:2px }
+#member .vm-count { text-align:right;font-variant-numeric:tabular-nums }
+#member .vm-check { display:flex;align-items:flex-start;gap:.6rem;cursor:pointer }
+#member input[type=checkbox] { flex:none;width:1.25rem;height:1.25rem;margin:.23rem 0 0;accent-color:var(--leaf) }
+#member .vm-code { display:flex;gap:.6rem;align-items:end;flex-wrap:wrap }
+#member .vm-code .vm-field { flex:1 1 7rem;min-width:0 }
+#member .vm-code .vm-alt { min-height:3rem;padding-inline:.7rem }
+#member :is(.vm-line,.vm-account,.vm-tabs) { display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap }
+#member .vm-account { justify-content:space-between }
+#member .vm-account>.vm-line { gap:.3rem }
+#member .vm-tabs { gap:.3rem;margin:.7rem 0 1.45rem;border-block:1px solid var(--rule);padding:.55rem 0 }
+#member .vm-open>.vm-line { margin-top:1.8rem;font-size:.94rem }
+#member .vm-topics>nav { display:grid;align-content:start;min-width:0 }
+#member .vm-topics button[aria-pressed] {
+  display:flex;
+  align-items:center;
+  text-align:start;
+  gap:.5rem;
+  justify-content:space-between;
+  border-inline-start:3px solid transparent;
+  border-radius:0;
+}
+#member .vm-topics button[aria-pressed] small { flex:none;font-size:.8rem }
+#member .vm-topics button[aria-pressed=true] { font-weight:650;background:#e8eee6;border-color:var(--leaf) }
+#member :is(.vm-stack,.vm-open>.vm-thread) { max-width:50rem;margin-inline:auto }
+#member .vm-options { border-block:1px solid var(--rule) }
+#member .vm-options summary small { display:block;padding-inline-start:1.12rem }
+#member .vm-confidential { padding:1rem;margin-bottom:1rem;background:#f5f1e8 }
+#member .vm-confidential .vm-body { margin-top:.4rem }
+#member .vm-check:has(input:checked) { color:var(--leaf) }
+#member details+details { border-top:1px solid var(--rule) }
+#member summary { padding-block:.65rem;color:var(--leaf);font-weight:600 }
+#member details[open]>summary { margin-bottom:.7rem }
+#member details[open] { padding-bottom:1rem }
+#member .vm-stack>details>form { margin-top:1rem }
+#member .vm-item { padding-block:1rem .4rem;border-top:1px solid var(--rule) }
+#member .vm-item>*+* { margin-top:.55rem }
+#member .vm-empty { border-inline-start:0 }
+@media(min-width:49rem) {
+  #member .vm-login { grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(2rem,6vw,5rem) }
+  #member .vm-topics { grid-template-columns:minmax(15rem,30%) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem) }
+  #member .vm-login form { max-width:32rem }
+}
+@media print { #member { display:none!important } }

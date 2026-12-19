@@ -23,7 +23,9 @@ header{position:relative;z-index:4;border-bottom:1px solid var(--rule)}
 .brand span{font-size:25px;font-weight:700;letter-spacing:.16em;line-height:1.2}
 .brand .river{font:400 37px/1.05 "Laoshi Ink",var(--serif);letter-spacing:0;padding-right:14px;border-right:1px solid color-mix(in srgb,currentColor 45%,transparent)}
 .brand small{display:block;font:600 9px/1.4 Arial,sans-serif;letter-spacing:.145em;margin-top:5px}
-.top>nav{gap:clamp(14px,1.65vw,34px)}
+.forum-entrance{margin-top:28px}
+.forum-entrance .more{white-space:normal}
+.top>nav{gap:clamp(14px,1.38vw,32px)}
 .top nav a{position:relative;font-size:15px;letter-spacing:.045em;padding:12px 0;font-weight:500}
 :lang(en) .top nav a{letter-spacing:0;font-size:14px}
 .top>nav a:after{content:"";height:2px;position:absolute;bottom:3px;left:50%;width:0;transition:all .2s;background:currentColor}
@@ -145,7 +147,7 @@ audio{width:min(520px,100%)}
 .filters output{margin-left:auto;font-size:14px;color:var(--fade)}
 .filters button{padding:8px 17px;border:1px solid var(--rule);border-radius:30px;min-height:44px}
 .filters [aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
-@media(min-width:1181px) and (max-width:1280px){
+@media(min-width:1261px) and (max-width:1280px){
   html:lang(en) .top{gap:14px}
   html:lang(en) .top>nav{gap:clamp(14px,calc(5vw - 38px),24px)}
 }
@@ -155,7 +157,7 @@ audio{width:min(520px,100%)}
   .top nav a{font-size:14px}
   .brand span{font-size:22px}.brand small{font-size:8px}.brand .river{font-size:32px;padding-right:11px}
 }
-@media(max-width:1180px){
+@media(max-width:1260px){
   .top{height:76px}.top>nav{display:none}details.menu{display:block}
   .menu summary{display:flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;list-style:none}
   .menu summary::-webkit-details-marker{display:none}
