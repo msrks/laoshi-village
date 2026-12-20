@@ -789,3 +789,59 @@ footer{border-top:1px solid var(--rule);color:#486057}
   .pans th,.pans td{padding-inline:1px}
 }
 @media print{.pans details:not([open])>:not(summary){display:block}.pans summary svg{display:none}}
+
+/* Acknowledgements precede and remain independent of the three support links. */
+.partner-thanks{border-top:1px solid #c6d1c6;margin-top:var(--gap);padding-top:var(--gap);scroll-margin-top:24px}
+.partner-thanks>p{color:#39574d;max-width:53em;margin:14px 0 26px;font-size:17px;line-height:1.9;text-wrap:pretty}
+.partner-thanks ul{display:grid;list-style:none;margin:0;padding:0}
+.partner-thanks .partner-marks{grid-template-columns:repeat(9,minmax(0,1fr));background:white;align-items:start;gap:20px 12px;padding:24px 16px 20px;border-radius:5px}
+.partner-marks li{text-align:center;line-height:1.5;font-size:clamp(14px,1.09vw,16px);font-weight:500;min-width:0;text-wrap:balance}
+.partner-marks li:lang(en){font-size:14px;line-height:1.4}
+.partner-art{height:62px;display:flex;justify-content:center;align-items:center;margin-bottom:13px}
+.partner-art span{width:100%;max-width:140px;display:block;overflow:hidden}
+.partner-art img{width:100%;height:62px;object-fit:contain}
+.partner-art .mark-pioneers{position:relative;aspect-ratio:560/208}
+.mark-pioneers img{position:absolute;top:0;left:0;max-width:none;width:192.857143%;height:auto;transform:translate(-43.33333%,-33.69735%)}
+.partner-art .mark-huasen{aspect-ratio:2;max-width:120px}
+.mark-huasen img{height:100%;object-fit:cover}
+.partner-thanks .partner-people{grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 16px;text-align:center}
+.partner-people li{padding:1px 14px}
+.partner-people li+li{border-left:1px solid var(--rule)}
+.partner-people strong{display:block;font:600 21px/1.5 var(--serif);letter-spacing:.05em}
+.partner-people strong:lang(en){letter-spacing:0}
+.partner-people span{display:block;color:var(--fade);font-size:15px;text-wrap:balance}
+.partner-stories summary{display:flex;min-height:48px;margin-inline:auto;align-items:center;justify-content:center;gap:9px;width:fit-content;color:var(--leaf);list-style:none;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#b49765}
+.partner-stories summary::-webkit-details-marker{display:none}
+.partner-stories summary:hover,.partner-stories a:hover{color:#815418}
+.partner-stories[open] summary .icon{transform:rotate(180deg)}
+.partner-stories>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(18px,3vw,46px);margin-top:22px}
+.partner-stories section{padding-top:20px;border-top:1px solid var(--rule)}
+.partner-stories h3{font-size:21px}
+.partner-stories p{color:#39574d;line-height:1.85;margin-top:10px}
+.partner-stories a{display:inline-flex;min-height:44px;align-items:center;gap:6px;font-size:15px;color:var(--leaf)}
+@media(max-width:1210px){
+ .partner-thanks .partner-marks{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
+ .partner-marks li{font-size:16px}
+ .partner-art{margin-bottom:9px}
+ .partner-stories>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .partner-thanks>p{font-size:16px;line-height:1.84;margin-block:12px 20px}
+ .partner-thanks .partner-marks{gap:20px 12px;padding:18px 10px}
+ .partner-art,.partner-art img:not(.mark-pioneers img,.mark-huasen img){height:50px}
+ .partner-art .mark-huasen{max-width:100px}
+ .partner-marks li{font-size:14px}
+ .partner-marks li:lang(en){font-size:13px}
+ .partner-thanks .partner-people{grid-template-columns:1fr;margin:14px 0 8px;text-align:left}
+ .partner-people li{display:flex;align-items:baseline;gap:6px 16px;justify-content:space-between;padding:11px 1px}
+ .partner-people li+li{border-left:none;border-top:1px solid var(--rule)}
+ .partner-people strong{font-size:18px;flex:none}
+ .partner-people span{font-size:14px;text-align:right}
+ .partner-stories>div{grid-template-columns:1fr;margin-top:12px;gap:14px}
+}
+@media(max-width:375px){
+ .partner-thanks .partner-marks{padding-inline:6px;column-gap:8px}
+ .partner-marks li{font-size:13px}
+ .partner-people li:lang(en){display:block}
+ .partner-people span:lang(en){text-align:left}
+}
