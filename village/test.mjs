@@ -309,9 +309,13 @@ for (const name of ['index.html','en/index.html','cn/contact/index.html','en/con
   assert(html.includes('id="contact"')&&html.includes('class="v-form" method="post" hidden'))
   assert(html.includes('name="email" type="email"')&&html.includes('type="checkbox" required name="consent"'))
   assert(html.includes('name="message" rows="4" required maxlength="2000"'))
-  assert(html.includes('contact.js?rev=contact8'))
+  assert(html.includes('contact.js?rev=contact9'))
   assert(!/formsubmit[.]co|@outlook[.]com/i.test(html))
 }
-assert(!/localStorage|sessionStorage|@outlook[.]com|formsubmit[.]co/.test(read('contact.js')))
+assert(!/localStorage|sessionStorage|@outlook[.]com/.test(read('contact.js')))
 assert(!fs.existsSync(dist+'_worker.js'))
 console.log('Verified both contact forms and separation of mail configuration from the public site.')
+
+assert(read('_headers').includes("connect-src 'self' https://formsubmit.co/ajax/"))
+assert(read('contact.js').includes("fetch('https://formsubmit.co/ajax/'+formId"))
+assert(!read('contact.js').includes('LAOSHI_INBOX'))

@@ -21,7 +21,7 @@ export function messagePanel({t,href,icon},home=false) {
       <a class="source" href="https://www.laoshivillage.org/${t('','en/')}#contact">${t('前往官网留言','Open the official website')}</a></div>
       <form class="v-form" method="post" hidden>
         <label>${t('想聊什么','Topic')}
-          <select name="topic">${topics.map(([key,cn,en])=>`<option value="${key}">${t(cn,en)}</option>`).join('')}</select>
+          <select name="topic">${topics.map(([key,cn,en])=>`<option value="${key}" data-label="${cn}">${t(cn,en)}</option>`).join('')}</select>
         </label>
         <div class="v-fields">
           <label>${t('怎么称呼你（选填）','Name (optional)')}<input name="name" autocomplete="name" maxlength="80"></label>
@@ -36,7 +36,7 @@ export function messagePanel({t,href,icon},home=false) {
         </label>
         <details class="v-privacy">
           <summary>${t('留言怎样处理？','How is my message handled?')}</summary>
-          <p>${t('本站通过 Cloudflare 转发你填写的称呼、邮箱、主题和内容。FormSubmit 会保留提交记录 30 天，邮件副本由谭喜云在 Outlook 中管理。请勿填写身份证号、银行账号或孩子的个人资料。如需更正或删除，请通过公众号联系。','Cloudflare forwards your name, email, topic and message. FormSubmit retains submissions for 30 days. Tan Xiyun manages the emailed copy in Outlook. Avoid sending ID numbers, banking details or children’s personal information. Contact us via WeChat for corrections or deletion requests.')}</p>
+          <p>${t('网站由 Cloudflare 托管。你填写的称呼、邮箱、主题和内容由 FormSubmit 转发。FormSubmit 会保留提交记录 30 天，邮件副本由谭喜云在 Outlook 中管理。请勿填写身份证号、银行账号或孩子的个人资料。如需更正或删除，请通过公众号联系。','Cloudflare hosts the site. FormSubmit forwards your name, email, topic and message. FormSubmit retains submissions for 30 days. Tan Xiyun manages the emailed copy in Outlook. Avoid sending ID numbers, banking details or children’s personal information. Contact us via WeChat for corrections or deletion requests.')}</p>
         </details>
         <button type="submit" class="v-send">${t('发送留言','Send message')}${icon('arrow')}</button>
       </form>

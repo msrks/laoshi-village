@@ -46,7 +46,7 @@ python3 -m http.server --directory village/dist 8000
 ## 私人留言
 
 * 首页和“联系我们”共用 `contact.mjs`、`contact.js`、`contact.css`。对接入口通过 `data-inquiry` 或 `?inquiry=study#contact` 预选主题。留言与村民议事厅相互独立。
-* 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。只有 `/api/contact` 交给它。生产环境通过 Cloudflare Pages 的加密配置 `LAOSHI_INBOX` 指定已激活的 FormSubmit 收件目标。勿把地址、激活链接或密钥写入前端或仓库。没有配置时，线上填写入口关闭，保留微信联系。
+* 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。只有 `/api/contact` 交给它。生产环境用 `LAOSHI_PUBLIC_FORM` 指定 FormSubmit 提供的公开表单标识。网页查询标识后直接向 FormSubmit 提交，服务端没有代收接口。不要把激活链接、私人邮箱或 API 密钥当成公开标识。未配置时保留微信联系。旧的 `LAOSHI_INBOX` 不会自动用作公开标识。
 * 更新 Cloudflare 时解压发布包后部署。仅上传 `dist` 会漏掉发信接口。`gh-pages` 保持静态，访客可以点官网链接前往主站留言。更换转发服务须同时更新隐私说明。收件人变化时先验证邮箱归属并测试投递。
 * 运行 `node village/mail-test.mjs` 仅使用虚构信息和模拟邮件服务，不对外发信。生产部署后核对线上表单状态与收件结果。不要把访客信息写进测试、版本记录或日志。
 

@@ -28,15 +28,39 @@
   for (const panel of document.querySelectorAll('.join-route')) {
     panel.addEventListener('toggle',()=>{if(panel.open)choose(panel.id)})
   }
-  let busy=false, ready=false
-  const request=async(options={})=>{
+  let busy=false, ready=false, formId=null, lastSent=0
+  const request=async()=>{
     const ac=new AbortController()
     const timer=setTimeout(()=>ac.abort(),18000)
     try{
-      const response=await fetch(api,{redirect:'error',credentials:'omit',cache:'no-store',signal:ac.signal,...options})
+      const response=await fetch(api,{redirect:'error',credentials:'omit',cache:'no-store',signal:ac.signal})
       if(!response.headers.get('content-type')?.includes('application/json'))throw Error()
       return {code:response.status,ok:response.ok,body:await response.json()}
     } finally {clearTimeout(timer)}
+  }
+  async function submitPublicForm(data){
+    if(data.website||!data.consent||!data.message||!data.email||!formId)return {code:400}
+    if(Date.now()-lastSent<60000)return {code:429}
+    const abort=new AbortController()
+    const timer=setTimeout(()=>abort.abort(),18000)
+    try{
+      const label=topic.selectedOptions[0].dataset.label
+      const payload={
+        _subject:'【老市村网站留言】'+label,
+        _url:'https://www.laoshivillage.org/cn/contact/',_template:'table',
+        name:data.name||'未填写',email:data.email,message:data.message,_honey:''
+      }
+      const res=await fetch('https://formsubmit.co/ajax/'+formId,{
+        method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
+        body:JSON.stringify(payload),credentials:'omit',cache:'no-store',referrerPolicy:'strict-origin-when-cross-origin',
+        signal:abort.signal,redirect:'error'
+      })
+      if(!res.ok)return {code:res.status}
+      const report=await res.json()
+      const sent=[true,'true'].includes(report.success)&&!/activat|confirm your (email|form)|captcha/i.test(report.message||'')
+      if(sent)lastSent=Date.now()
+      return {code:res.status,ok:sent,body:{sent}}
+    }finally{clearTimeout(timer)}
   }
   async function activate(){
     if(ready)return
@@ -46,6 +70,8 @@
     try{
       const res=await request()
       if(!res.ok || res.body.available!==true)throw Error()
+      if(typeof res.body.formId!=='string'||!/^[a-f0-9]{32}$/i.test(res.body.formId))throw Error()
+      formId=res.body.formId
       form.hidden=false
       feedback('')
     }catch{
@@ -84,7 +110,7 @@
     form.setAttribute('aria-busy','true')
     feedback(t('正在发送，请稍等…','Sending…'))
     try{
-      const res=await request({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      const res=await submitPublicForm(data)
       if(res.ok && res.body.sent===true){
         form.reset()
         form.hidden=true
@@ -93,7 +119,7 @@
         again.textContent=t('再写一条','Write another message')
         again.hidden=false
       }else if(res.code===429){
-        feedback(t('发送较频繁，请等一分钟再试。','Please wait a minute before sending another message.'),true)
+        feedback(t('邮件服务正忙，文字已保留在本页。请稍后再试或通过公众号联系。','Your text is still here. Please try later or use WeChat.'),true)
       }else if([400,413].includes(res.code)){
         feedback(t('请检查邮箱、留言内容和同意选项，再试一次。','Check your email, message and consent before trying again.'),true)
       }else feedback(unavailable,true)
