@@ -1,3 +1,4 @@
+import {updates,recentRow,wechat,contactChoices} from './engage.mjs'
 import {festivalNames,festivalArchive,festivalYear} from './festival.mjs'
 import {communityPage,communityNames} from './community.mjs'
 import {navigation,homepage,participate} from './navigation.mjs'
@@ -28,7 +29,7 @@ const write = (name,body)=>{
   fs.writeFileSync(file,body+'\n')
 }
 for(const file of ['school-page.css','activity-list.css','activity-list.js','site.js','site.css','mark.svg','laoshi-ink.woff','images','field']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
-for(const css of ['support.css','festival.css','salt-fields.css','partners.css']) fs.appendFileSync(path.join(out,'site.css'),'\n'+fs.readFileSync(path.join(dir,css),'utf8'))
+for(const css of ['support.css','festival.css','salt-fields.css','partners.css','engage.css']) fs.appendFileSync(path.join(out,'site.css'),'\n'+fs.readFileSync(path.join(dir,css),'utf8'))
 fs.copyFileSync(path.join(dir,'../public/activities-at-nature-school/xiju.jpg'),path.join(out,'images/xiju.jpg'))
 for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf/livelihoods-en.pdf','pdf/benthons.pdf','pdf/farm1.pdf']) {
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
@@ -57,7 +58,7 @@ const glyphs = {
 }
 const icon = name=>`<svg class="icon ${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`
 const names = {
-  donate:['捐款支持','Donation'],appointment:['参访预约','Visiting Appointment'],
+  donate:['捐款支持咨询','Project support enquiries'],appointment:['参访预约','Visiting Appointment'],
   ...recordNames, ...communityNames, ...festivalNames, forum:hallName, 'community-garden':['社区花园计划','Community garden'],
   '':['首页','Home'], about:['走进老市','Our village'], 'nature-school':['自然学校','Nature school'],
   'tamarind-festival':['酸豆节','Tamarind festival'], articles:['村庄故事','Stories'], announcements:['社区公告','Notices'],
@@ -116,11 +117,11 @@ function build(slug,en) {
   const collection = (links)=>links.map(([date,name,url])=>ext(url,`${date?'<time>'+date+'</time>':''}<span lang="zh-Hans">${esc(name)}</span>`)).join('')
   const papers = list=>`<aside class="related"><h2>${t('资料下载','Further reading')}</h2>${list.map(i=>docs[i]).map(([file,cn,eng,size])=>`<a class="row" href="${base}pdf/${file}">${icon('file')}<span>${t(cn,eng)} <small>PDF · ${size}</small></span>${icon('down')}</a>`).join('')}</aside>`
   const cards = list=>`<div class="cards ${list.length===2?'pair':''}">${list.map(x=>`<a href="${href(x.slug)}"><div>${img(x.image,'small',false)}</div><small>${tr(x.label||x.date)}${x.language && x.language!==langName(en)?t(' · 英文原文',' · In Chinese'):''}</small><h3>${tr(x.title)} ${icon('out')}</h3><p>${tr(x.lead)}</p></a>`).join('')}</div>`
-  const archive = (limit=notices.length)=>notices.slice(0,limit).map(({date,url,title},i)=>{
+  const archivedRow = ({date,url,title},i)=>{
     const count = notices.filter(n=>n.date===date).length
     const number = count>1?' · '+(i-notices.findIndex(n=>n.date===date)+1):''
     return `<a class="row" data-year="${date.slice(0,4)}" href="${esc(url)}" rel="noopener noreferrer" target="_blank"><time>${date}</time><span>${title?'<span lang="zh-Hans">'+esc(title)+'</span>':t('老市村公众号图文','Laoshi on WeChat')+number}</span><small>${t('微信原文','WeChat · Chinese')}</small>${icon('out')}</a>`
-  }).join('')
+  }
   const section = x=>`<section><h2>${tr(x.title)}</h2><p>${tr(x.text)}</p>${x.image?figure(x.image):''}</section>`
   const figure = id=>`<figure>${img(id,'text')}<figcaption>${photos[id][en?2:1]}</figcaption></figure>`
   const intro = (title,lead,eyebrow='')=>`<div class="intro"><div class="crumb">${link('')} ${icon('next')} ${eyebrow||title}</div><h1>${title}</h1><p>${lead}</p></div>`
@@ -152,7 +153,7 @@ function build(slug,en) {
   } else if(slug==='salt-conservation-center'){
     ({lead,picture,body}=saltFields({title,t,base,href,link,icon,img,tag,papers,related}))
   } else if(slug==='community-garden'){
-    ({lead,picture,body}=gardenPage({title,intro,t,link,href,icon,base,related}))
+    ({lead,picture,body}=gardenPage({title,intro,t,link,href,icon,base,related,copy}))
   } else if(slug==='nature-school'){
     title=t('老市自然学校','Laoshi Nature School')
     lead=tr(vision)
@@ -211,9 +212,11 @@ function build(slug,en) {
     lead=t('村民和来访者写下的老市。文章保留原文，文中所述为写作时的经历与看法。','Stories in their original language, reflecting the experiences and views of their authors at the time of writing.')
     body=intro(title,lead)+cards(stories)+related(['history','library','volunteer'])
   } else if(slug==='announcements') {
-    lead=t('按发布日期查阅老市村的微信记录。点开可阅读原文，这些记录仅供回顾，请勿使用往期报名或缴费入口。','Browse the village’s WeChat archive by publication date. Articles are in Chinese and may require WeChat. Past registration details are historical.')
-    const years = [...new Set(notices.map(n=>n.date.slice(0,4)))]
-    body=intro(title,lead)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output data-unit="${t('条','items')}">${notices.length} ${t('条','items')}</output></div>${archive()}${related(['organization','finance'])}`
+    lead=t('项目简报标注事情发生的日期，公众号文章标注原刊日期。往期活动的报名和缴费信息仅供回顾。','Project news uses event dates. WeChat articles use publication dates. Old registration and payment details are historical.')
+    const entries=[...updates,...notices].sort((a,b)=>b.date.localeCompare(a.date))
+    const rows=entries.map(item=>item.url?archivedRow(item,notices.indexOf(item)):recentRow(item,{t,href,icon,esc})).join('')
+    const years=[...new Set(entries.map(n=>n.date.slice(0,4)))].sort().reverse()
+    body=intro(title,lead)+wechat({t,copy,icon},true)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output aria-live="polite" data-unit="${t('条','items')}">${entries.length} ${t('条','items')}</output></div>${rows}${related(['organization','finance'])}`
   } else if(slug==='events') {
     lead=t('这里收录已经结束的活动。想了解下一次安排，可以先与村里联系。','These events have ended. Contact the village about future dates.')
     body=intro(title,lead)+cards(activities)+festivalArchive({t,tr,href,icon,base})+collection(festivalLinks)+related(['nature-school','tamarind-festival','contact'])
@@ -221,13 +224,13 @@ function build(slug,en) {
     const visit=slug==='travel-information'
     picture=visit?'bridge':'welcome'
     const address='海南省儋州市海头镇老市村'
-    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('参访、自然教育、志愿服务和研究合作，欢迎先介绍你和同行的伙伴。','Tell us a little about your group and your interest in visiting, volunteering or research.')
-    body=intro(title,lead)+`<div class="visit"><div class="visitphoto">${img(picture,'cover')}</div><div>
-      <h2>${t('村庄地址','Address')}</h2><p lang="zh-Hans">${address}</p>${en?'<p>Laoshi Village, Haitou, Danzhou, Hainan, China</p>':''}
+    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('选一件想做的事，复制示例，按实际情况改好后发给居民小组公众号。本站不收款，请先确认需求再寄送物品。','Choose a topic, copy the sample and adapt it before messaging the residents’ group on WeChat. We do not accept payments. Please wait for confirmation before shipping anything.')
+    body=intro(title,lead)+(visit?'':contactChoices({t,href,icon,copy}))+`<div class="visit"><div class="visitphoto">${img(picture,'cover')}</div><div>
+      <h2>${visit?t('村庄地址','Address'):t('参访地址 · 不接收快递','Visitor location only · No deliveries')}</h2><p lang="zh-Hans">${address}</p>${en?'<p>Laoshi Village, Haitou, Danzhou, Hainan, China</p>':''}
       ${copy(address,t('复制地址','Copy Chinese address'))} ${ext('https://uri.amap.com/search?keyword='+encodeURIComponent(address)+'&city='+encodeURIComponent('儋州')+'&view=map',t('高德地图搜索','Find on Amap'),'more')}
       ${visit?`<h2>${t('怎样到达','Getting here')}</h2><p>${t('乘坐高铁可选海头站，出站后需另行安排到村的交通。自驾可搜索“儋州市海头镇老市村”，请提前向活动组织者确认集合地点和停车位置。','For high-speed rail, choose Haitou Station (海头站). Arrange onward travel to the village and confirm your meeting point and parking with your host.')}</p>`:''}
       <h2>${t('出发前先联系','Before you set out')}</h2><p>${t('请说明来访日期、人数、想了解的内容，以及是否需要餐宿或无障碍安排。课程、接待与住宿请在得到回复后再确定行程。','Share your preferred date, group size, interests and any accessibility, meal or lodging needs. Wait for confirmation before making plans.')}</p>
-      ${visit?tag('contact'):contactBlock(t,copy,link)}</div></div>
+      ${visit?tag('contact'):tag('announcements')}</div></div>
       ${related(visit?['nature-school','library','volunteer']:['travel-information','volunteer','announcements'])}`
   } else if(missing) {
     title='找不到这个页面 · Page not found'
@@ -251,11 +254,8 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=thanks6">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=salt5"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=garden7">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
-}
-function contactBlock(t,copy,link) {
-  return link('announcements',t('查看微信公告，进入原文联系发布方','Open WeChat notices to contact the publisher'),'action',icon('arrow'))
 }
 for (const slug of pageSlugs) for(const en of [false,true]) build(slug,en)
 build('404',false)
@@ -265,6 +265,7 @@ function alias(from,to) {
   redirects.push('/'+from+' /'+to+' 301','/'+from+'/ /'+to+' 301')
 }
 alias('cn','')
+alias('garden',paths('community-garden',false))
 const old = {
   'blog':'articles','education-hub':'library','volunteer/form':'volunteer','jobs':'contact',
   'about-old':'about','mayor-class':'nature-school','cafe':'travel-information','camping':'travel-information',
@@ -298,4 +299,4 @@ write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 write('.nojekyll','')
 // This branch already holds the complete static site. Do not invoke the legacy Next.js builder.
 write('vercel.json',JSON.stringify({framework:null,installCommand:'',buildCommand:'',outputDirectory:'.',trailingSlash:true},null,2))
-console.log(urls.length+' pages, '+notices.length+' WeChat notices.')
+console.log(urls.length+' pages, '+updates.length+' updates and '+notices.length+' WeChat originals.')

@@ -1,3 +1,4 @@
+import {latest,routeLinks} from './engage.mjs'
 import {partnerThanks} from './partners.mjs'
 import {projectMenu} from './support.mjs'
 // The first section is a short visual index. Each pictogram has a text link.
@@ -39,10 +40,12 @@ export function directory(groups,ways,{t,href,icon,img,link}){
       <div class="home-heading"><h2 id="home-village">${t(...village.title)}</h2><p>${t('终身学习的生态社区','An ecological community of lifelong learners')}</p></div>
       <div class="quick-list">${village.links.map(([key,cn,en])=>`<a href="${href(key)}">${art(key)}<span>${t(cn,en)}</span></a>`).join('')}</div>
     </section>
+    ${latest({t,href,icon})}
     <div class="home-stories">${rest.map(panel).join('')}</div>
     ${partnerThanks({t,href,icon})}
     <section class="ways" aria-labelledby="home-support">
       <h2 id="home-support">${t(...support.title)}</h2>
+      ${routeLinks({t,href,icon})}
       <div class="ways-list">${ways.map(([dest,cn,en,desc,eng])=>{
         const card=`<a href="${href(dest)}"><h3>${t(cn,en)}${icon('arrow')}</h3><p>${t(desc,eng)}</p></a>`
         return dest==='donate'?`<div class="giving-home">${card}${projectMenu({t,href,icon},true)}</div>`:card

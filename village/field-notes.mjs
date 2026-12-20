@@ -1,3 +1,4 @@
+import {gardenNow} from './engage.mjs'
 // Preserve the two sides of each printed guide in the linked PDFs.
 // The text here is bilingual, the facsimiles retain the original Chinese credits.
 const guides=[
@@ -74,19 +75,20 @@ export function localNotes({t,base,link,icon}){
 }
 
 
-export function gardenPage({title,intro,t,link,href,icon,base,related}){
+export function gardenPage({title,intro,t,link,href,icon,base,related,copy}){
   const lead=t('让村成为一所学校，人人都是花朵，也是园丁。','Let the village be a school where everyone is both a flower and a gardener.')
   const body=`<article class="garden">
-    <div class="garden-start">
+    ${intro(title,t('让村成为一所学校，<wbr><span>人人都是花朵，也是园丁。</span>',lead),link('nature-school',t('自然学校','Nature school')))}
+    ${gardenNow({t,href,icon,copy,base})}
+    <div class="garden-start" id="first-walk">
       <div>
-        ${intro(title,t('让村成为一所学校，<wbr><span>人人都是花朵，也是园丁。</span>',lead),link('nature-school',t('自然学校','Nature school')))}
         <div class="garden-date">${t('第一期 · 防洪楼','Phase one · Flood control building')}　<time datetime="2025-07-22">${t('2025 年 7 月 22 日','22 July 2025')}</time></div>
         <h2>${t('村里的花园，大家想怎么种？','What kind of garden do we want?')}</h2>
         <p>${t('社区花园计划启动那天，老市村的村民代表和华森的两位设计师在防洪楼碰面。大家先聊了聊心里想要的花园，又一起到现场走了一趟，商量第一期怎么做。','On the day the garden project began, residents’ representatives met two designers from Huasen at the village flood control building. They shared ideas for the garden, then walked the site together to discuss the first phase.')}</p>
         <p>${t('当时的村长谭喜云希望，乡亲们能在一起种花、养树的过程中学会园艺。平时各忙各的，大家有了一片要共同照看的地方，就多了见面、说话、互相学手艺的机会。','Tan Xiyun, then village head, wanted neighbours to learn gardening by growing flowers and caring for trees together. A shared place to look after would give people a reason to meet, talk and learn from each other.')}</p>
         <nav class="chapters"><a href="#tree-class">${t('听听大家怎么说','Ideas from the walk')}</a><a href="#garden-record">${t('第一期记录出处','Project record')}</a></nav>
       </div>
-      <figure><a href="${base}field/meeting.png"><img src="${base}field/meeting.png" width="1080" height="1920" alt="${t('防洪楼里，村民与华森设计师围桌交流','Residents meet with the Huasen designers around a table')}" fetchpriority="high"></a>
+      <figure><a href="${base}field/meeting.png"><img src="${base}field/meeting.png" width="1080" height="1920" alt="${t('防洪楼里，村民与华森设计师围桌交流','Residents meet with the Huasen designers around a table')}" loading="lazy"></a>
         <figcaption>${t('华森设计师第一次到老市村，摄于防洪楼。','The designers’ first visit to Laoshi.')}</figcaption></figure>
     </div>
     <div class="prose">
@@ -106,11 +108,11 @@ export function gardenPage({title,intro,t,link,href,icon,base,related}){
       </section>
       <section id="garden-record">
         <h2>${t('第一期记录','Phase one record')}</h2>
-        <p class="note">${t('据村民小谭《老市社区花园项目第一期记录》整理，座谈照片来自原文。海头镇老市居民小组公众号于 2026 年 10 月 19 日刊发，文中记载的项目启动日为 2025 年 7 月 22 日。本页记录初次座谈、现场踏勘和当时的建议。','Adapted from 村民小谭’s first project account, published by the Haitou Laoshi Residents’ Group on 19 October 2026. The photograph comes from that account. It dates the project launch to 22 July 2025 and documents the first meeting, site walk and proposals.')}</p>
+        <p class="note">${t('据村民小谭《老市社区花园项目第一期记录》整理，座谈照片来自原文。海头镇老市居民小组公众号于 2026 年 10 月 19 日刊发，文中记载的项目启动日为 2025 年 7 月 22 日。这一期记录初次座谈、现场踏勘和当时的建议。','Adapted from 村民小谭’s first project account, published by the Haitou Laoshi Residents’ Group on 19 October 2026. The photograph comes from that account. It dates the project launch to 22 July 2025 and documents the first meeting, site walk and proposals.')}</p>
         <p class="note">${t('感谢中国建科所属深圳华森建筑设计顾问有限公司，以及游健、黄工和参与踏勘的团队成员。','With thanks to Shenzhen Huasen Architectural & Engineering Design Consultants, You Jian, designer Huang and their colleagues.')}</p>
       </section>
       ${related(['library','nature-school','ecology-diversity'])}
     </div>
   </article>`
-  return {body,lead,picture:'tree'}
+  return {body,lead:t('老市姐妹花园在筹备“童乐园”。认识谭雅云、王玲和梁宝霞，了解项目缘起、进展和参与方式。','Meet the three women planning a reading and play space in Laoshi. Read the garden story and find ways to help.'),picture:'brief-sisters'}
 }

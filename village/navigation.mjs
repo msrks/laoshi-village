@@ -1,14 +1,15 @@
+import {wechat,routeLinks} from './engage.mjs'
 import {directory} from './directory.mjs'
 import {projectChoices,projectMenu} from './support.mjs'
 // Navigation follows the village's hand-drawn directory. The same links work
 // on touch screens, from the keyboard, and without client-side JavaScript.
 const ways = [
   ['volunteer','志愿者招募','Volunteers Wanted',
-    '定义你的青春, 突破自己的框架；来与我们一起社区营造吧！','Join us to build the community!'],
-  ['donate','捐款支持','Donation',
-    '爱惜乡土, 积少成多, 卷起衣袖赞助我们；改变, 让你我都看得见。','Support us with your donation!'],
+    '说说你愿意帮忙做什么，哪天有空。','Tell us how you could help and when you are free.'],
+  ['donate','捐款支持咨询','Project support enquiries',
+    '先了解项目需要。图书物资请先联系，本站不收款。','Check project needs before sending supplies. We do not take payments.'],
   ['appointment','参访预约','Visiting Appointment',
-    '预约参观, 探索老市村, 发掘这片土地上你从未接触过的感动','Make an appointment to visit and explore Laoshi Village']
+    '先商量日期、人数和想看的地方，确认后再出发。','Discuss the date, group size and interests before travelling.']
 ]
 
 const groups=[
@@ -67,9 +68,9 @@ export function participate({slug,t,link,copy,icon,img,href}) {
       '先看看村里的义工分组','Explore the volunteer groups','#groups'
     ],
     donate:[
-      '捐款支持','Donation','shelves',
-      '想支持老市的一项公共事务，请先向老市居民小组了解项目需要、接收方式和收支公示安排。本站不收款。','Ask the residents’ group about the needs of a project, its official payment arrangements and its financial reporting. This site does not collect payments.',
-      '你好，我想支持老市村的____。请问目前有哪些具体需要？捐款由谁接收，在哪里可以看到收支记录？','Hello, I would like to support ____ in Laoshi. What is needed, who receives the funds and where are the accounts published?',
+      '捐款支持咨询','Project support enquiries','shelves',
+      '这里可以咨询项目需要。图书物资请先确认清单和交接方式。机构合作涉及经费，须先书面确认接收主体、用途、预算和公示安排。本站不发起公开募捐，不收款，请勿向个人账户转账。','Ask what is needed before sending any materials. Funding partnerships require written agreement on the recipient, purpose, budget and reporting. This site does not solicit or accept payments. Do not transfer funds to individuals.',
+      '你好，我想了解老市村的____项目。请问目前有什么需要？我可以提供____。','Hello, I am interested in ____ in Laoshi. What is currently needed? I could offer ____.',
       '查看村里以往的财务公示','Read the village’s financial reports',''
     ],
     appointment:[
@@ -86,9 +87,10 @@ export function participate({slug,t,link,copy,icon,img,href}) {
     ${volunteer?'':`<div class="visitphoto">${img(photo,'cover')}</div>`}
     <div>${volunteer?`<h2>${t(cn,en)}</h2>`:`<h1>${t(cn,en)}</h1>`}
       <p>${t(lead,intro)}</p>
+      ${routeLinks({t,href,icon},volunteer?['garden-help']:slug==='donate'?['books','cooperate']:['study'])}
       ${slug==='donate'?projectChoices({t,href,icon,copy}):''}
       <div class="sample"><p>${t(sample,example)}</p>${copy(t(sample,example),t('复制咨询文字','Copy this message'))}</div>
-      <p class="method">${t('点开社区公告中的微信原文，进入文章顶部的公众号主页，再发消息。','Open a WeChat article from the notices, tap the publisher at the top and message the account.')}</p>
+      ${wechat({t,icon,copy})}
       ${link('announcements',t('查看社区公告','Community notices'),'action',icon('arrow'))}
       <a class="more" href="${volunteer?'':href(destination)}${anchor}">${t(label,enLabel)}${icon('arrow')}</a>
     </div>

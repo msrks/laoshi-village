@@ -136,8 +136,8 @@ document.querySelectorAll('video, audio').forEach(el => el.addEventListener('pla
   document.querySelectorAll('video, audio').forEach(other => { if (el!==other) other.pause() })
 }))
 
-// Open the exact guide or donation project, even when reusing an existing fragment.
-const deepLinks = 'details.field-book,details.giving-project'
+// Open the requested guide, support project or enquiry, even when reusing an existing fragment.
+const deepLinks = 'details.field-book,details.giving-project,details.join-route'
 if (document.querySelector(deepLinks)) {
   const reveal = () => {
     const panel = document.getElementById(location.hash.slice(1))

@@ -1,3 +1,4 @@
+import {updates} from './engage.mjs'
 // Run after build.mjs. No network or external dependencies required.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -280,3 +281,25 @@ for (const [lang,home] of [['cn','index.html'],['en','en/index.html']]){
   assert.equal((block.match(/class="partner-stories"/g)||[]).length,1)
 }
 console.log('Verified the bilingual acknowledgements, the people and the original local marks above Support us.')
+
+for(const [lang,home] of [['cn','index.html'],['en','en/index.html']]) {
+  const contact=read(lang+'/contact/index.html'),news=read(lang+'/announcements/index.html')
+  const garden=read(lang+'/community-garden/index.html')
+  const dates=[...news.matchAll(/<time(?: datetime="([^"]+)">|>([0-9-]+)<)/g)].map(m=>m[1]||m[2])
+  assert.deepEqual(dates,[...notices,...updates].map(i=>i.date).sort().reverse())
+  assert.equal((news.match(/data-year="/g)||[]).length,notices.length+updates.length)
+  assert(read(home).includes(lang+'/'+updates[0].page+'/#'+updates[0].anchor))
+  for(const html of [news,contact,garden]) {
+    assert(html.includes('data-copy="海头镇老市居民小组"'))
+    assert(html.includes('profile_ext?action=home&amp;__biz=Mzg3MDg5ODQ1Mw=='))
+  }
+  for(const id of ['garden-help','study','books','cooperate']){
+    assert(read(home).includes(lang+'/contact/#'+id))
+    assert(contact.includes('name="choose-route" id="'+id+'"'))
+  }
+  for(const id of ['team','garden-news','join-garden','first-walk','tree-class','garden-record']) assert(garden.includes('id="'+id+'"'))
+}
+phrases('cn/community-garden','谭雅云','王玲','梁宝霞','2026-12-12','2025-07-22','还在筹备','本站不收款')
+phrases('cn/announcements','公众号摘编','项目简报','2026-10-19','2026-05-13','2026-01-23')
+assert(read('_redirects').includes('/garden /cn/community-garden/ 301'))
+console.log('Verified garden sources, dated community updates, WeChat profile and four contact options.')

@@ -3,10 +3,10 @@
 const projects = [
   {
     id:'garden', title:['社区花园','Community garden'],
-    page:'community-garden', more:['看社区花园第一期记录','Read the first garden account'],
-    body:['村民想把常走的路、常歇脚的树荫变成邻里能一起照料的花园。想出一份力，可以先问问，第一期哪些地方需要添种植物？往后由谁照看？',
-      'Neighbours want to tend a garden together along the paths and under the trees where they rest. Ask where planting would help and who will look after it.'],
-    ask:['请问现在有哪些种植或日常养护的需要？','What planting or upkeep is needed now?']
+    page:'community-garden', more:['看花园近况和第一期记录','See garden news and the first site walk'],
+    body:['从村路边的树荫到防洪楼一楼，乡亲们想多些见面、读书和照看花草的地方。姐妹花园的“童乐园”还在筹备，可以先推荐书目或了解志愿分工。',
+      'Neighbours want more places to meet, read and tend plants. The children’s space is still being planned. Suggest a book or ask how to volunteer.'],
+    ask:['现在需要哪些人手？可以一起拟书单吗？','Are volunteers needed? Could I help suggest books?']
   },
   {
     id:'ecology', title:['社区生态调查','Community ecology survey'],
@@ -25,11 +25,11 @@ const projects = [
 ]
 
 export function projectMenu({t,href,icon},home=false) {
-  const label=home?t('选择支持项目','Choose a project'):t('捐款支持','Donation')
+  const label=home?t('选择支持项目','Choose a project'):t('捐款支持咨询','Project support enquiries')
   return `<details class="giving-menu">
     <summary>${label}${icon('expand')}</summary>
     <div class="giving-links">${projects.map(({id,title})=>`<a href="${href('donate')}#${id}">${t(...title)}</a>`).join('')}</div>
-    ${home?'':`<a class="giving-intro" href="${href('donate')}">${t('捐款说明与咨询','Donation enquiries')}${icon('arrow')}</a>`}
+    ${home?'':`<a class="giving-intro" href="${href('donate')}">${t('支持方式与说明','How to help')}${icon('arrow')}</a>`}
   </details>`
 }
 
@@ -38,8 +38,8 @@ export function projectChoices({t,href,icon,copy}) {
     <h2>${t('想支持哪个项目？','Which project would you like to support?')}</h2>
     ${projects.map(({id,title,page,hash='',more,body,ask})=>{
       const message=t(
-        `你好，我想支持老市村的${title[0]}。${ask[0]}捐款由谁接收，在哪里能查到这个项目的收支？`,
-        `Hello, I’m interested in supporting the ${title[1].toLowerCase()} in Laoshi. ${ask[1]} Who receives donations and where can I see this project’s accounts?`
+        `你好，我想支持老市村的${title[0]}。${ask[0]}请问可以和谁商量？`,
+        `Hello, I’m interested in supporting the ${title[1].toLowerCase()} in Laoshi. ${ask[1]} Who should I speak with?`
       )
       return `<details class="giving-project" name="giving-project" id="${id}">
         <summary>${t(...title)}${icon('expand')}</summary>
