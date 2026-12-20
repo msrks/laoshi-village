@@ -4,6 +4,16 @@ if (location.hostname === 'laoshi.msrks.dev' || location.hostname === 'alan-webp
   next.host = 'laoshivillage.org'
   location.replace(next.href)
 }
+// Older bookmarks opened these two sections on the village overview.
+function followMovedSection() {
+  const section=document.getElementById(location.hash.slice(1))
+  const target=section?.matches('[data-moved]') && section.querySelector('a')
+  if(target) location.replace(target.href)
+}
+if (document.querySelector('[data-moved]')) {
+  followMovedSection()
+  window.addEventListener('hashchange',followMovedSection)
+}
 // Native disclosures stay usable when JavaScript is unavailable.
 const menu = document.querySelector('details.menu')
 const groups = [...document.querySelectorAll('header .navgroup')]
