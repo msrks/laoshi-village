@@ -321,3 +321,38 @@ console.log('Verified both contact forms and separation of mail configuration fr
 assert(read('_headers').includes("connect-src 'self' https://formsubmit.co/ajax/"))
 assert(read('contact.js').includes("fetch('https://formsubmit.co/ajax/'+formId"))
 assert(!read('contact.js').includes('LAOSHI_INBOX'))
+
+import {indexNowKey} from './seo.mjs'
+const titles=new Set(),descriptions=new Set()
+for (const url of pages){
+  const html=read(url.slice(root.length)+'index.html')
+  const json=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)
+  assert(json,url)
+  const graph=JSON.parse(json[1])['@graph']
+  const page=graph.find(x=>x['@id']===url+'#webpage')
+  const en=url.startsWith(root+'en/')
+  assert.equal(page.inLanguage,en?'en':'zh-Hans')
+  assert.equal(page.url,url)
+  assert(page.name?.trim() && !titles.has(page.name),page.name)
+  assert(page.description?.trim() && !descriptions.has(page.description),page.description)
+  titles.add(page.name)
+  descriptions.add(page.description)
+  assert.equal(page.isPartOf['@id'],root+'#website')
+  assert(!/name="robots" content="noindex/.test(html))
+  assert.equal(page.primaryImageOfPage.url,html.match(/property="og:image" content="([^"]+)"/)[1])
+  check(page.primaryImageOfPage.url,url)
+  if(url===root||url===root+'en/'){
+    assert.equal(graph.find(x=>x['@type']==='WebSite').name,'老市村')
+    assert.equal(page.about.address.addressLocality,'儋州市')
+  }else{
+    const crumb=graph.find(x=>x['@id']===page.breadcrumb['@id']).itemListElement
+    assert.equal(crumb[0].item,en?root+'en/':root)
+    assert.equal(crumb.at(-1).item,url)
+    crumb.forEach((e,i)=>assert(e.position===i+1 && e.name && pages.has(e.item)))
+  }
+}
+assert.equal((read('sitemap.xml').match(/<image:loc>/g)||[]).length,pages.size)
+assert.deepEqual(read('chinese-pages.txt').trim().split('\n'),[...pages].filter(u=>!u.startsWith(root+'en/')).sort())
+assert.equal(read(indexNowKey+'.txt').trim(),indexNowKey)
+assert(read('robots.txt').includes('Disallow: /api/'))
+console.log('Verified unique search titles, descriptions, image references and bilingual structured data for '+pages.size+' pages.')

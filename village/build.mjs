@@ -1,3 +1,4 @@
+import {searchMeta,searchFiles,indexNowKey} from './seo.mjs'
 import {messagePanel} from './contact.mjs'
 import {updates,recentRow,wechat,contactChoices} from './engage.mjs'
 import {festivalNames,festivalArchive,festivalYear} from './festival.mjs'
@@ -82,6 +83,7 @@ const slides = [
 ]
 const paths = (slug,en)=>slug?(en?'en/':'cn/')+slug+'/':(en?'en/':'')
 const urls = []
+const images = new Map()
 const redirects = ['https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301']
 const langName = en=>en?'en':'zh-Hans'
 const pageSlugs = [...Object.keys(names),...stories.map(x=>x.slug),...activities.map(x=>x.slug)]
@@ -240,19 +242,23 @@ function build(slug,en) {
     body=`<div class="intro"><p>404</p><h1>${title}</h1><p>${lead}</p>${tag('','返回首页')} <a class="action" href="${root}/en/">English</a></div>`
   } else throw Error(slug)
   if(!home&&slug!=='nature-school'&&slug!=='activities-at-nature-school') body=`<div class="wrap inside">${body}</div>`
-  const full = title+(home?'':t(' · 老市村',' · Laoshi Village'))
   const url=root+'/'+here
   if(!missing) urls.push(url)
   const share=root+'/images/'+(picture==='aerial'?'share.jpg':picture+'.webp')
+  const {full,description,schema}=searchMeta({slug,en,title,lead,root,url,share,names,paths,lang:langName(en)})
+  if(!missing)images.set(url,share)
   write(missing?'404.html':here+'index.html',`<!doctype html>
 <html lang="${langName(en)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(full)}</title><meta name="description" content="${esc(lead)}">
+<title>${esc(full)}</title><meta name="description" content="${esc(description)}">
 ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hans" href="${root}/${paths(slug,false)}"><link rel="alternate" hreflang="en" href="${root}/${paths(slug,true)}">
 <link rel="alternate" hreflang="x-default" href="${root}/${paths(slug,false)}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="${t('老市村','Laoshi Village')}">
+<script type="application/ld+json">${schema}</script>
 <meta property="og:type" content="${story?'article':'website'}"><meta property="og:locale" content="${t('zh_CN','en_US')}">
-<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(lead)}">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
@@ -293,11 +299,14 @@ write('_headers',`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; connect-src 'self' https://formsubmit.co/ajax/; img-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' https://formsubmit.co/ajax/; img-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+/chinese-pages.txt
+  X-Robots-Tag: noindex
+/${indexNowKey}.txt
+  X-Robots-Tag: noindex
 /images/*
   Cache-Control: public, max-age=604800`)
-write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'/sitemap.xml')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>')
+searchFiles({root,urls,images,write})
 write('.nojekyll','')
 // This branch already holds the complete static site. Do not invoke the legacy Next.js builder.
 write('vercel.json',JSON.stringify({framework:null,installCommand:'',buildCommand:'',outputDirectory:'.',trailingSlash:true},null,2))

@@ -98,3 +98,10 @@ python3 -m http.server --directory village/dist 8000
 ### 通过已授权的 Cloudflare Pages 直接部署
 
 生产分支是 `main`。使用官方 Wrangler 时，先用 `python3 village/package.py` 测试构建，并将生成的 Cloudflare 压缩包解压至独立空目录。先部署到 `village-review` 预览分支进行核对，再将同一目录部署至项目 `laoshivillage` 的生产分支。生产网站不依赖 GitHub Pages。请勿将部署凭证、日志或工具目录放进网站。
+
+### 留言与站内搜索设置
+
+* 留言可选邮箱或手机号。手机号码用 phone 字段发送，邮箱用 email 字段发送。两种方式都由网站联系邮箱收件，网站不自动发短信。请用模拟服务测试表单，避免把测试人员的联系方式发给第三方。
+* 搜索摘要和栏目层级在 `seo.mjs` 中维护。新增页面时核对中英文栏目、主要图片和正文。网页正文不依赖搜索摘要。运行 `python3 village/package.py` 会检查各页的规范网址、语言版本、结构化数据和站内链接。
+* 正式站规范域名为 https://laoshivillage.org/ 。站点地图位于 /sitemap.xml ，中文公开网页清单位于 /chinese-pages.txt 。验证 Google 和百度站点后可分别提交。IndexNow 的根目录文本文件是公开的站点证明。正式发布后只通知新增、改动或删除的公开网址，预览站不提交。
+* Cloudflare Pages 的 Web Analytics 由项目管理员在后台启用。网页策略允许加载指定的统计脚本。代码不自行加入追踪器。
