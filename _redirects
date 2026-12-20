@@ -123,6 +123,8 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /finance/ /cn/finance/ 301
 /forum /cn/forum/ 301
 /forum/ /cn/forum/ 301
+/community-garden /cn/community-garden/ 301
+/community-garden/ /cn/community-garden/ 301
 /about /cn/about/ 301
 /about/ /cn/about/ 301
 /nature-school /cn/nature-school/ 301
@@ -168,6 +170,7 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /cn/organization.html /cn/organization/ 301
 /cn/finance.html /cn/finance/ 301
 /cn/forum.html /cn/forum/ 301
+/cn/community-garden.html /cn/community-garden/ 301
 /cn.html / 301
 /cn/about.html /cn/about/ 301
 /cn/nature-school.html /cn/nature-school/ 301
@@ -197,6 +200,7 @@ https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /en/organization.html /en/organization/ 301
 /en/finance.html /en/finance/ 301
 /en/forum.html /en/forum/ 301
+/en/community-garden.html /en/community-garden/ 301
 /en.html /en/ 301
 /en/about.html /en/about/ 301
 /en/nature-school.html /en/nature-school/ 301
