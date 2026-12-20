@@ -1,15 +1,66 @@
-// Navigation and essential content remain usable without JavaScript.
-const menu = document.querySelector('.menu')
-if (menu) {
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) menu.open = false
+// Native disclosures stay usable when JavaScript is unavailable.
+const menu = document.querySelector('details.menu')
+const groups = [...document.querySelectorAll('header .navgroup')]
+const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+let opening, leaving, hovered
+function closeGroups(except) {
+  clearTimeout(opening)
+  clearTimeout(leaving)
+  for(const item of groups) if(item!==except) item.open=false
+  if(hovered!==except) hovered=null
+}
+for(const group of groups) {
+  const summary=group.querySelector('summary')
+  summary.addEventListener('click',event=>{
+    closeGroups(group)
+    // A first click on a menu just opened by a mouse keeps it open.
+    if(event.detail && hovered===group && group.open) event.preventDefault()
+    hovered=null
   })
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.open) {
-      menu.open = false
-      menu.querySelector('summary').focus()
-    }
+  summary.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowDown')return
+    event.preventDefault()
+    closeGroups(group)
+    group.open=true
+    group.querySelector('a').focus()
   })
+  if(!menu.contains(group)){
+    group.addEventListener('pointerenter',event=>{
+      if(!pointer.matches||event.pointerType!=='mouse')return
+      clearTimeout(leaving)
+      clearTimeout(opening)
+      if(!group.open)opening=setTimeout(()=>{
+        closeGroups(group)
+        group.open=true
+        hovered=group
+      },120)
+    })
+    group.addEventListener('pointerleave',()=>{
+      clearTimeout(opening)
+      if(hovered===group && !group.contains(document.activeElement))
+        leaving=setTimeout(()=>closeGroups(),230)
+    })
+  }
+}
+if(menu){
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.navgroup') || e.target.closest('a'))closeGroups()
+    if(!menu.contains(e.target) || e.target.closest('a'))menu.open=false
+  })
+  document.addEventListener('focusin',e=>{
+    if(!menu.contains(e.target))menu.open=false
+    if(groups.some(g=>g.open&&!g.contains(e.target)))closeGroups()
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return
+    const shown=groups.find(g=>g.open)
+    if(shown){closeGroups();shown.querySelector('summary').focus()}
+    else if(menu.open){menu.open=false;menu.querySelector('summary').focus()}
+  })
+  menu.addEventListener('toggle',()=>{if(!menu.open)for(const g of menu.querySelectorAll('.navgroup'))g.open=false})
+  for(const query of ['(min-width:1060px)','(min-width:1261px)']){
+    window.matchMedia(query).addEventListener?.('change',()=>{closeGroups();menu.open=false})
+  }
 }
 const hero = document.querySelector('.hero')
 if (hero) {

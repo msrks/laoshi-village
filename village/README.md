@@ -15,6 +15,7 @@ python3 -m http.server --directory village/dist 8000
 访问 http://localhost:8000/ 。只发布 `village/dist` 内的文件。该目录由构建脚本重新生成，请勿直接编辑。
 
 ## 内容维护
+* 桌面和手机共用 `navigation.mjs` 的栏目与首页三项参与入口。自然学校原版图文由 `school-page.mjs` 和同名样式生成。活动列表、原始课表和日期筛选由 `activity-list.mjs`、`activity-list.css` 和 `activity-list.js` 维护。
 
 * 中文首页题字“海头老市”和全站标志“珠碧江”来自村里先生的手书。专用字库 `laoshi-ink.woff` 仅含这七个汉字，保留原作字形和行内间距。仅用于这两处题字，其他文字仍使用常规字体。浏览器标签图标 `mark.svg` 采用同一组“珠碧江”字形。
 * 专题、图片说明与活动分别在 `topics.mjs`、`photos.mjs` 和 `archive.mjs` 中，双语数组先中文再英文。长文保留其写作语言。

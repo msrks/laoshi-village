@@ -1,0 +1,44 @@
+/* Scoped recreation of the original Nature School page and breakpoints. */
+.original-school{background:#fff;color:#09090b;font:1rem/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.original-school .school-banner,.original-school .school-content{max-width:1400px;margin-inline:auto}
+.original-school .school-banner{aspect-ratio:1;background:#e4e4e7}
+.original-school img{width:100%;height:100%;object-fit:cover}
+.original-school .school-content{padding:0 .5rem 1.5rem}
+.original-school section[id]{scroll-margin-top:6rem}
+.original-school ul{padding:0;margin:0;list-style:none}
+.original-school :is(h1,h2,h3){font-family:inherit;line-height:1.25;letter-spacing:-.035em;font-weight:700}
+.original-school :is(h1,h2){font-size:1.5rem}
+.original-school h3{font-size:1.25rem;line-height:1.4;letter-spacing:normal;font-weight:600}
+.original-school .school-intro{display:grid;gap:1rem;margin-block:1.5rem}
+.original-school .school-intro a{display:inline-block;padding:.45rem 0;color:#18181b;text-decoration:underline;text-underline-offset:.23em;text-decoration-thickness:1px}
+.original-school .school-intro a:hover{color:#52525b}
+.original-school .school-reading{display:flex;flex-direction:column;align-items:flex-start}
+.original-school .school-date,.original-school .school-columns span,.original-school #workshops span{color:#63636d}
+.original-school .school-date{font-size:.92rem}
+.original-school .school-columns{display:grid;gap:1rem;margin-block:1.5rem}
+.original-school .school-columns h2{font-size:1.875rem;letter-spacing:normal;font-weight:600}
+.original-school .school-columns :is(h2,h3){margin-bottom:.5rem}
+.original-school .school-columns section section{margin-top:1.5rem}
+.original-school .school-columns li+li{margin-top:.2rem}
+.original-school .school-all{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem 1rem;min-height:44px;border-radius:.3rem;background:#18181b;color:#fafafa;font-weight:500}
+.original-school .school-all:hover{background:#3f3f46}
+.original-school :is(#programmes,#workshops){margin-top:1rem;border-top:1px solid #e4e4e7;padding-top:1.5rem}
+.original-school #programmes h2{text-align:center;margin-bottom:1.5rem}
+.original-school .school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.original-school .school-grid li>div{display:grid;aspect-ratio:16/13;position:relative;background:#52525b}
+.original-school .school-grid img{position:absolute;inset:0}
+.original-school .school-grid h3{position:relative;display:grid;place-items:center;padding:.5rem;background:rgb(0 0 0/.3);color:white;text-align:center;text-shadow:0 1px 4px rgb(0 0 0/.7);font-weight:700;font-size:clamp(1rem,4.7vw,1.25rem)}
+.original-school .school-grid p{padding:.5rem}
+.original-school #workshops span{display:inline-block;font-size:.9rem}
+@media(min-width:640px){
+  .original-school .school-banner{aspect-ratio:16/6}
+  .original-school .school-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:768px){
+  .original-school :is(h1,h2){font-size:1.875rem}
+  .original-school .school-intro,.original-school .school-all{font-size:1.125rem;line-height:1.55}
+  .original-school .school-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+  .original-school .school-intro{grid-template-columns:280px minmax(0,1fr);gap:1.5rem}
+}

@@ -1,0 +1,88 @@
+// Navigation follows the village's hand-drawn directory. The same links work
+// on touch screens, from the keyboard, and without client-side JavaScript.
+const ways = [
+  ['volunteer','志愿者招募','Volunteers Wanted',
+    '定义你的青春, 突破自己的框架；来与我们一起社区营造吧！','Join us to build the community!'],
+  ['donate','捐款支持','Donation',
+    '爱惜乡土, 积少成多, 卷起衣袖赞助我们；改变, 让你我都看得见。','Support us with your donation!'],
+  ['appointment','参访预约','Visiting Appointment',
+    '预约参观, 探索老市村, 发掘这片土地上你从未接触过的感动','Make an appointment to visit and explore Laoshi Village']
+]
+
+export function navigation({slug,t,href,icon}) {
+  const current=(dest)=>slug===dest?' aria-current="page"':''
+  const item=([dest,cn,en,hash='',sub=false])=>`<a href="${href(dest)}${hash}"${hash?'':current(dest)}${sub?' class="subitem"':''}>${t(cn,en)}</a>`
+  const group=(cn,en,links,matching=[])=>{
+    const isActive=[...links.map(row=>row[0]),...matching].some(path=>slug===path||slug.startsWith(path+'/'))
+    return `<details class="navgroup${isActive?' here':''}"><summary>${t(cn,en)}${icon('expand')}</summary><div class="navpanel">${links.map(item).join('')}</div></details>`
+  }
+  return [
+    item(['','首页','Home']),
+    group('走进老市','Our village',[
+      ['about','老市村介绍','About Laoshi'],
+      ['about','社区组织架构','Community organisation','#organization'],
+      ['announcements','社区公告','Community notices'],
+      ['articles','村庄故事','Village stories'],
+      ['ecology-diversity','自然生态','Natural environment']
+    ],['history','library','salt-conservation-center']),
+    group('自然学校','Nature school',[
+      ['nature-school','自然学校介绍','About the school'],
+      ['activities-at-nature-school','全部活动','All activities'],
+      ['activities-at-nature-school','正在招募的活动','Open for registration','#recruiting',true],
+      ['activities-at-nature-school','往期活动','Past activities','#past',true]
+    ]),
+    group('酸豆节','Tamarind festival',[
+      ['tamarind-festival','酸豆节介绍','About the festival'],
+      ['tamarind-festival','往届回顾','Past festivals','#festival-archive']
+    ]),
+    group('老市公仆志','Village service',[
+      ['gongpuzhi','历届小组记录','Residents’ groups by term'],
+      ['salt-154','154亩盐田，近三十年的抗争','The 154 mu of salt fields']
+    ]),
+    item(['forum','村民议事厅','Village forum']),
+    group('支持我们','Support us',ways.map(row=>row.slice(0,3)))
+  ].join('')
+}
+
+export function invitations({t,href,icon}) {
+  return `<section class="ways" aria-label="${t('支持我们与参访','Support and visits')}"><div class="wrap">
+  ${ways.map(([dest,cn,en,desc,eng])=>`<a href="${href(dest)}"><h2>${t(cn,en)}${icon('arrow')}</h2><p>${t(desc,eng)}</p></a>`).join('')}
+  </div></section>`
+}
+
+// Keep transactions and personal data off this public, static website.
+export function participate({slug,t,link,copy,icon,img,href}) {
+  const content={
+    volunteer:[
+      '志愿者招募','Volunteers Wanted','reading',
+      '愿意来帮忙？请通过老市居民小组公众号联系村里，告诉我们你想做的事和可以参与的时间。','Contact the residents’ group on WeChat with your interests and availability.',
+      '你好，我想在老市村做志愿者。我愿意帮忙做____，可以参加的时间是____。请问村里近期有什么需要？','Hello, I would like to volunteer in Laoshi. I can help with ____ and am available ____. What does the village need?',
+      '先看看村里的义工分组','Explore the volunteer groups','#groups'
+    ],
+    donate:[
+      '捐款支持','Donation','shelves',
+      '想支持老市的一项公共事务，请先向老市居民小组了解项目需要、接收方式和收支公示安排。本站不收款。','Ask the residents’ group about the needs of a project, its official payment arrangements and its financial reporting. This site does not collect payments.',
+      '你好，我想支持老市村的____。请问目前有哪些具体需要？捐款由谁接收，在哪里可以看到收支记录？','Hello, I would like to support ____ in Laoshi. What is needed, who receives the funds and where are the accounts published?',
+      '查看村里以往的财务公示','Read the village’s financial reports','#finance'
+    ],
+    appointment:[
+      '参访预约','Visiting Appointment','bridge',
+      '想来村里走走、参观平民书馆或参加自然学校的活动？请先通过公众号和村里商量日期、人数与接待安排，收到回复确认后再出发。','To visit the village, the library or the school, contact your hosts on WeChat with a date and group size. Please wait for confirmation before travelling.',
+      '你好，我们想在____月____日来老市村，一共____人。想参访____，请问当天方便接待吗？在哪里集合？','Hello, our group of ____ would like to visit Laoshi on ____ to see ____. Can you host us, and where should we meet?',
+      '查看地址与交通指南','Directions to Laoshi',''
+    ]
+  }[slug]
+  const [cn,en,photo,lead,intro,sample,example,label,enLabel,anchor]=content
+  const volunteer=slug==='volunteer'
+  const destination=volunteer?'volunteer':slug==='donate'?'about':'travel-information'
+  return `<section class="participate" id="join">
+    ${volunteer?'':`<div class="visitphoto">${img(photo,'cover')}</div>`}
+    <div>${volunteer?`<h2>${t(cn,en)}</h2>`:`<h1>${t(cn,en)}</h1>`}
+      <p>${t(lead,intro)}</p>
+      <div class="sample"><p>${t(sample,example)}</p>${copy(t(sample,example),t('复制咨询文字','Copy this message'))}</div>
+      <p class="method">${t('点开社区公告中的微信原文，进入文章顶部的公众号主页，再发消息。','Open a WeChat article from the notices, tap the publisher at the top and message the account.')}</p>
+      ${link('announcements',t('查看社区公告','Community notices'),'action',icon('arrow'))}
+      <a class="more" href="${volunteer?'':href(destination)}${anchor}">${t(label,enLabel)}${icon('arrow')}</a>
+    </div>
+  </section>`
+}

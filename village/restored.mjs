@@ -1,8 +1,6 @@
 // Sections from the village's earlier site. Text is kept apart from layout.
-import {about, community, customs, language, library, people, records, trees, vision} from './village-voices.mjs'
-import {schoolArchive as school} from './school-content.mjs'
+import {about, community, customs, language, library, people, records, trees} from './village-voices.mjs'
 import {festivalMotto, festivalStory, volunteerGroups, volunteerStory} from './people-content.mjs'
-import {photos} from './photos.mjs'
 
 export function restored(slug,{t,tr,esc,link,figure,img,icon}) {
   const local = pair=>esc(tr(pair))
@@ -35,24 +33,6 @@ export function restored(slug,{t,tr,esc,link,figure,img,icon}) {
         end:`<section id="customs"><h2>${t('我们拥有什么？','What have we inherited?')}</h2>${p(customs[0])}${p(customs[1])}${figure('villagers')}${p(customs[2])}</section>${origin}`
       }
     case 'library': return {start:origin}
-    case 'nature-school': {
-      const plans = school.activities.items.map(({image,title,text})=>{
-        const key=Object.keys(photos).find(id=>photos[id][0]===image)
-        if(!key) throw Error('Missing school image: '+image)
-        return `<li><details><summary>${img(key,'small',false)}<span>${local(title)}</span>${icon('next')}</summary>${p(text)}</details></li>`
-      }).join('')
-      return {
-        nav:jump([['vision','学校愿景','Vision'],['team','团队','Team'],['faculty','合作师资','Guest teachers'],['programmes','13 项活动','13 activities'],['workshops','往期课程','Past courses']]),
-        start:`<section id="vision"><h2>${t('让村庄成为一所学校','A village where everyone can learn')}</h2>${quote(vision)}</section>`,
-        end:`<section id="team"><h2>${local(school.team.title)}</h2><p class="note">${local(school.note)}</p>${roster(school.team.items)}</section>
-          <section id="faculty"><h2>${local(school.faculty.title)}</h2>
-          ${school.faculty.groups.map(group=>`<h3>${local(group.title)}</h3>${roster(group.items)}`).join('')}</section>
-          <section id="programmes"><h2>${local(school.activities.title)}</h2>
-          <p class="note">${t('以下 13 项为往期活动方案。点开名称可阅读当时的介绍，近期安排请先与学校确认。','Open any of these 13 past programme descriptions to read more. Check with the school for current arrangements.')}</p>
-          <ol class="plans">${plans}</ol>
-          ${school.setting.map(group=>`<details class="learning"><summary>${local(group.title)}${icon('next')}</summary>${roster(group.items)}</details>`).join('')}</section>`
-      }
-    }
     case 'volunteer':
       return {start:`<section id="volunteer-story"><h2>${t('义工理念与传承','Passing on a tradition of service')}</h2>
         ${quote(volunteerStory[0])}<p class="note">${t('以下是老市村义工团最初的设想和分组。','The original vision and working groups of Laoshi’s volunteer corps.')}</p>

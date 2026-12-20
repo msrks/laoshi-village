@@ -367,3 +367,68 @@ audio{width:min(520px,100%)}
   .r-article>section{padding-bottom:18px}.r-article>section+section{padding-top:18px}
 }
 .r-place{display:inline-block;white-space:nowrap}
+
+/* Main directory and the three invitations from the original footer. */
+.top>nav {gap:clamp(16px,1.55vw,32px)}
+.top>nav>a,.top>nav summary{display:flex;position:relative;align-items:center;min-height:48px;font-weight:500;font-size:15px;letter-spacing:.04em}
+.navgroup{position:relative}
+.navgroup summary{display:flex;align-items:center;gap:.32em;list-style:none}
+.navgroup summary::-webkit-details-marker{display:none}
+.navgroup summary .expand{width:15px;height:15px;transition:transform .15s}
+.navgroup[open]>summary .expand{transform:rotate(180deg)}
+.top>nav summary:after{content:"";height:2px;position:absolute;bottom:3px;left:13%;width:74%;background:currentColor;opacity:0}
+.home .top>nav summary:after{background:#f4c379}
+.top>nav .navgroup:is(.here,[open]) summary:after{opacity:1}
+.top>nav .navpanel{position:absolute;inset:100% auto auto -20px;min-width:185px;padding:8px;width:max-content;max-width:min(300px,80vw);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:9px;box-shadow:0 15px 36px #09282130}
+.top>nav .navgroup:nth-last-child(-n+3) .navpanel{left:auto;right:-16px}
+.top>nav .navpanel a{display:block;min-height:44px;padding:10px 15px;border-radius:5px;white-space:normal;line-height:1.6;font-weight:450}
+.top>nav .navpanel a:after{display:none}
+.top nav .navpanel a:is([aria-current],:hover,:focus-visible){background:#e4ede3;color:#124d3b}
+.top nav .navpanel a.subitem{display:flex;align-items:center;gap:10px;font-size:14px;padding-left:22px;color:#406158}
+.top nav .navpanel .subitem:before{content:"";width:10px;height:1px;background:currentColor}
+html:lang(en) .top>nav{gap:clamp(13px,1.2vw,24px)}
+html:lang(en) .top>nav summary{font-size:14px;letter-spacing:0}
+.ways{background:#eef1e9}
+.ways .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:clamp(34px,4vw,62px)}
+.ways a{display:block;padding-inline:clamp(20px,3vw,55px)}
+.ways a:first-child{padding-left:0}
+.ways a:last-child{padding-right:0}
+.ways a+a{border-left:1px solid #bdcbbf}
+.ways h2{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(22px,1.75vw,30px);font-weight:600}
+.ways h2 .icon{width:22px;color:var(--leaf);transition:transform .2s}
+.ways a:hover h2 .icon{transform:translateX(5px)}
+.ways p{font-size:16px;color:#405b50;margin-top:12px;text-wrap:pretty}
+.participate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,85px);align-items:center}
+.prose .participate{display:block;border-bottom:1px solid var(--rule);padding-bottom:36px}
+.participate h1{font-size:clamp(34px,4vw,54px);margin-bottom:24px}
+.participate p{font:17px/1.85 system-ui,sans-serif;margin:0}
+.participate .sample{background:#eef1e9;padding:20px 24px;margin-block:20px;border-left:3px solid var(--leaf)}
+.participate .method{color:var(--fade);font-size:15px;margin-bottom:8px}
+.participate .more{margin-top:14px}
+#festival-archive{scroll-margin-top:24px}
+@media(min-width:1060px) and (max-width:1260px){
+  html:lang(zh) .top>nav{display:flex;gap:clamp(12px,1.4vw,22px)}
+  html:lang(zh) details.menu{display:none}
+  .top>nav summary{font-size:14px}
+}
+@media(max-width:1260px){
+  .menu[open]>summary .icon.menu{display:none}
+  .top .menu nav{display:block;overscroll-behavior:contain;max-height:calc(100svh - 83px);width:min(470px,100%);left:auto;right:0;padding:10px clamp(20px,4vw,40px) 24px;white-space:normal}
+  .top .menu nav>a,.top .menu .navgroup>summary{display:flex;align-items:center;justify-content:space-between;min-height:51px;font-size:17px;line-height:1.4;padding:11px 0;border-bottom:1px solid var(--rule);font-weight:550}
+  .top .menu .navgroup>summary .expand{width:20px;height:20px}
+  .top .menu nav .navpanel{background:#edf2e9;padding:3px 8px}
+  .top .menu nav .navpanel a{display:flex;align-items:center;min-height:46px;border:0;padding:9px 12px;font-size:16px;line-height:1.5}
+  .top .menu nav .navpanel .subitem{padding-left:28px;font-size:15px}
+  .top .menu nav [aria-current],.top .menu .here>summary{color:#17664c}
+  .top .menu nav a:focus-visible,.top .menu summary:focus-visible{outline-offset:-2px}
+}
+@media(max-width:790px){
+  .ways .wrap,.participate{grid-template-columns:1fr}
+  .ways .wrap{padding-block:12px}
+  .ways a{padding:23px 0}
+  .ways a+a{border:0;border-top:1px solid #bdcbbf}
+  .ways p{margin-top:6px}
+  .participate .visitphoto{aspect-ratio:1.9}
+}
+@media print{.top>nav,.ways{display:none!important}}
+

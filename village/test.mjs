@@ -84,7 +84,10 @@ const {schoolArchive}=await import('./school-content.mjs')
 assert.deepEqual([schoolArchive.team.items.length,schoolArchive.faculty.groups.flatMap(g=>g.items).length,schoolArchive.activities.items.length],[4,8,13])
 for(const [i,lang] of ['cn','en'].entries()){
   const file=lang+'/nature-school'
-  assert.equal(read(file+'/index.html').split('<li><details>').length-1,13)
+  const school=read(file+'/index.html')
+  assert.equal(school.split('<ul class="school-grid">')[1].split('</ul>')[0].split('<li>').length-1,13)
+  assert.equal((school.match(/href="https:\/\/mp\.weixin\.qq\.com\//g)||[]).length,3)
+  assert(school.includes('class="school-banner"')&&school.includes('images/crab.webp'))
   for (const group of [schoolArchive.team,...schoolArchive.faculty.groups,schoolArchive.activities]) {
     for(const item of group.items) phrases(file,item.title[i],item.text?.[i]||'')
   }
@@ -140,3 +143,18 @@ for (const lang of ['cn','en']){
 assert(!/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest/.test(read('hall.js')))
 assert(!fs.existsSync(dist+'member.js')&&!fs.existsSync(dist+'council/server'))
 assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/forum/index.html').includes('私下反映给管理员'))
+
+for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
+  const html=read(path)
+  assert.equal((html.match(/<details class="navgroup/g)||[]).length,10,'Five menu groups on desktop and mobile')
+  const section=html.split('<section class="ways"')[1].split('</section>')[0]
+  assert.equal(section.split('<a href=').length-1,3)
+  for (const key of ['volunteer','donate','appointment']) {
+    assert(section.includes(lang+'/'+key+'/'))
+    phrases(lang+'/'+key,'data-copy=')
+  }
+  for(const section of ['#organization','#festival-archive','#recruiting','#past'])
+    assert.equal(html.split(section+'"').length-1,2)
+  phrases(lang+'/activities-at-nature-school','id="recruiting"','id="past"','2024-04-27','2024-05-18')
+}
+console.log('Verified drop-down menus, activity archives and three homepage invitations in both languages.')
