@@ -941,3 +941,42 @@ footer{border-top:1px solid var(--rule);color:#486057}
  .village-wechat>div:last-child,.village-wechat>div:last-child>*{width:100%}
  .garden>.intro p span{display:inline}
 }
+
+.v-message{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.35fr);gap:clamp(30px,6vw,100px);border-top:1px solid #c6d1c6;scroll-margin-top:14px;padding-block:clamp(36px,5vw,70px);margin-inline:auto;max-width:1220px}
+.v-message .v-intro h2{font-size:clamp(27px,2.3vw,38px);margin:0 0 15px}
+.v-intro p{font-size:17px;color:#456057;line-height:1.85;margin-bottom:14px;max-width:30em}
+.v-intro .source,.v-again,.v-wait .source,.v-privacy summary{display:inline-flex;align-items:center;min-height:44px;gap:7px}
+.v-form,.v-form label,.v-fields{display:grid;gap:6px;min-width:0;position:relative}
+.v-form{row-gap:17px}
+.v-fields{grid-template-columns:1fr 1.35fr;gap:16px}
+.v-form label{font-size:16px;font-weight:550;align-content:start}
+.v-form :is(input:not([type=checkbox]),textarea,select){appearance:auto;min-width:0;width:100%;max-width:100%;font:400 16px/1.55 system-ui,sans-serif;color:var(--ink);background:#fffef9;border:1px solid #9caea3;border-radius:5px;padding:11px 13px;min-height:49px}
+.v-form textarea{resize:vertical;min-height:117px}
+.v-form :is(input:not([type=checkbox]),textarea,select):focus{outline:2px solid var(--leaf);outline-offset:1px}
+.v-form :is(input,textarea)::placeholder{color:#62776d}
+.v-form .v-consent{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:400;line-height:1.65;cursor:pointer}
+.v-consent input{width:19px;height:19px;flex:none;accent-color:var(--leaf);margin:3px 0}
+.v-form .v-trap{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
+.v-privacy{margin:-18px 0 -9px 29px;font-size:15px;color:var(--fade)}
+.v-privacy summary{display:list-item;line-height:1.6;min-height:44px;padding:10px 0;color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.v-privacy p{line-height:1.8;padding:0 0 12px}
+.v-send{display:inline-flex;align-items:center;justify-content:center;gap:20px;justify-self:start;background:var(--leaf);color:white;font-size:17px;font-weight:550;border-radius:25px;padding:11px 27px;min-height:50px}
+.v-send:hover{background:var(--ink)}
+.v-send:disabled{cursor:wait;background:#526e64}
+.v-status:not(:empty),.v-wait{color:var(--ink);background:#e7eee4;border-left:3px solid var(--leaf);padding:14px 18px}
+.v-status:not(:empty){margin-top:14px}
+.v-status[data-error]{color:#813710;background:#f8efdf;border-color:#ab6920}
+.v-top{margin-bottom:24px}
+.join-route .v-topic{margin:10px 22px 8px 0}
+.join-list+.village-wechat{margin-bottom:36px}
+@media(max-width:850px){
+  .v-message{grid-template-columns:minmax(0,1fr);gap:20px}
+  .v-intro p{max-width:unset;font-size:16px;margin-bottom:4px}
+  .v-intro .source{font-size:15px}
+  .v-message .v-intro h2{margin-bottom:9px}
+}
+@media(max-width:560px){
+  .v-fields{grid-template-columns:minmax(0,1fr)}
+  .v-send{width:100%}
+}
+@media print{.v-message,.v-topic,.v-top{display:none!important}}
