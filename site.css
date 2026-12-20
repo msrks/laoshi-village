@@ -193,12 +193,12 @@ audio{width:min(520px,100%)}
 @media print{.top>nav,.utilities,footer,.herofoot,.related,.filters,.copy,.action,.skip{display:none!important}.home header{position:relative;color:var(--ink)}.wrap{width:100%}figure,.row{break-inside:avoid}.prose p{font-size:12pt}}
 
 /* Keep the village greeting and full school vision legible above the controls. */
-.aerial .stage p,.tree .stage p{text-wrap:balance}
+.aerial .stage p,.slide.crab .stage p{text-wrap:balance}
 .aerial .stage p:lang(zh){word-break:keep-all;letter-spacing:.095em}
-.tree .stage p{max-width:31em;font-size:clamp(18px,1.5vw,23px);line-height:1.85;letter-spacing:.06em;text-wrap:pretty}
-.tree .stage p:lang(en){letter-spacing:0;line-height:1.48;max-width:30em}
-.tree:after{background:linear-gradient(90deg,#05261ed1 0%,#0c281aa1 39%,#0c22131c 90%),linear-gradient(#132d25a8,transparent 32%,transparent 65%,#041f19a6)}
-.tree .stage h2:lang(en){font-size:clamp(46px,5.8vw,85px)}
+.slide.crab .stage p{max-width:31em;font-size:clamp(18px,1.5vw,23px);line-height:1.85;letter-spacing:.06em;text-wrap:pretty}
+.slide.crab .stage p:lang(en){letter-spacing:0;line-height:1.48;max-width:30em}
+.slide.crab:after{background:linear-gradient(90deg,#05261ed1 0%,#0c281aa1 39%,#0c22131c 90%),linear-gradient(#132d25a8,transparent 32%,transparent 65%,#041f19a6)}
+.slide.crab .stage h2:lang(en){font-size:clamp(46px,5.8vw,85px)}
 .chapters{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:-10px 0 25px}
 .chapters a,.source{color:var(--leaf);text-decoration:underline;text-decoration-color:#aa9062;text-underline-offset:.34em}
 .chapters a{padding:8px 0;line-height:1.75}
@@ -229,12 +229,12 @@ audio{width:min(520px,100%)}
 @media(max-width:720px){
   .aerial .stage p:lang(zh){max-width:13em;line-height:1.82;font-size:clamp(18px,5.1vw,22px)}
   .aerial .stage p:lang(en){max-width:19em}
-  .tree .stage{padding:80px 0 77px}
-  .tree .stage h2{font-size:clamp(32px,9.6vw,52px);margin:10px 0 13px}
-  .tree .stage h2:lang(en){font-size:clamp(29px,8.45vw,52px)}
-  .tree .stage p{font-size:clamp(16px,4.35vw,20px);letter-spacing:.025em;line-height:1.72}
-  .tree .stage p:lang(en){font-size:clamp(16px,4.5vw,20px);line-height:1.45}
-  .tree .stage .action{margin-top:20px}
+  .slide.crab .stage{padding:80px 0 77px}
+  .slide.crab .stage h2{font-size:clamp(32px,9.6vw,52px);margin:10px 0 13px}
+  .slide.crab .stage h2:lang(en){font-size:clamp(29px,8.45vw,52px)}
+  .slide.crab .stage p{font-size:clamp(16px,4.35vw,20px);letter-spacing:.025em;line-height:1.72}
+  .slide.crab .stage p:lang(en){font-size:clamp(16px,4.5vw,20px);line-height:1.45}
+  .slide.crab .stage .action{margin-top:20px}
   .chapters{column-gap:20px;font-size:15px;margin-bottom:21px}
   .prose .milestone{font-size:16px;gap:8px}
   .milestone .year{flex-basis:4.6em}
@@ -243,7 +243,7 @@ audio{width:min(520px,100%)}
   .plans details p{margin-left:0}
 }
 @media(max-width:360px){
-  .tree .stage .place{display:none}
+  .slide.crab .stage .place{display:none}
 }
 @media print{.plans details:not([open])>p{display:block}.chapters{display:none}}
 
@@ -266,6 +266,7 @@ audio{width:min(520px,100%)}
 .r-feature:hover .icon,.r-terms>a:hover .icon{transform:translateX(5px)}
 .r-terms>a:first-of-type,.r-years a{display:grid;grid-template-columns:1.05fr 2.45fr auto;gap:20px;align-items:center;border-block:1px solid var(--rule);padding:26px 0}
 .r-terms>a:first-of-type>span,.r-years b,.r-event>span:first-child,.r-source>span{font-weight:600;color:var(--bronze);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.r-terms+.r-feature{margin-top:38px}
 .r-terms h3{font-size:23px;margin-bottom:8px}
 .r-terms>p{margin:32px 0 4px;max-width:42em}
 .r-columns{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(164px,23%) minmax(0,756px);gap:clamp(40px,6vw,94px);align-items:start;padding-top:45px}
@@ -404,7 +405,7 @@ html:lang(en) .top>nav summary{font-size:14px;letter-spacing:0}
 .home-picture{display:block;position:relative}
 .home-picture>div{aspect-ratio:2.25;overflow:hidden;border-radius:4px;background:#e4e6d7}
 .home-picture img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
-[aria-labelledby="home-school"] img{object-position:50% 10%}
+[aria-labelledby="home-school"] img{object-position:53% 64%}
 [aria-labelledby="home-festival"] img{object-position:50% 28%}
 [aria-labelledby="home-service"] img{object-position:50% 35%}
 .home-picture:hover img{transform:scale(1.04)}
@@ -574,3 +575,112 @@ footer{border-top:1px solid var(--rule);color:#486057}
   .school-places{gap:0 16px}
 }
 .garden-start .intro p span{display:inline-block}
+
+/* Keep the photographed crab clear of the school text on wide screens. */
+@media(min-width:900px){
+ .slide.crab{background:#10372e}
+ .slide.crab>img{left:auto;width:79%;object-position:50% 61%}
+ .slide.crab:after{background:linear-gradient(90deg,#10372e 0 21%,#10372ec9 34%,#10372e24 66%,transparent 85%),linear-gradient(#0e302baa,transparent 32%,transparent 68%,#061f1ba8)}
+ .slide.crab .stage p{max-width:min(46vw,31em)}
+ .slide.crab .stage h2:lang(en){font-size:clamp(48px,5vw,77px)}
+}
+@media(max-width:899px){
+ .slide.crab:after{background:linear-gradient(90deg,#062d24bf,#15241159),linear-gradient(#0d342cad,transparent 26%,#0b2c2140 58%,#061c18c2)}
+ .slide.crab .stage p{text-shadow:0 1px 5px #0b251f,0 1px 10px #0b251f}
+}
+.r-article .term-note{border-left:3px solid #ad9165;margin:24px 0;padding:2px 0 2px 22px}
+.term-note p:last-child{margin:0}
+.r-article .term-note p{font-size:.95em;line-height:1.86}
+.r-article .term-note h3{font-size:1.1em}
+.r-article .r-links a{padding:8px 0;font-size:15px}
+@media(max-width:620px){
+ .r-article .term-note{padding-left:15px}
+ .r-article .r-links a{padding:9px 0}
+}
+
+
+/* Donating remains an enquiry to the residents' group. All three disclosures
+   use native details elements, including on touch-only phones. */
+.giving-menu>summary,.giving-project>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;min-height:44px}
+.giving-menu>summary::-webkit-details-marker,.giving-project>summary::-webkit-details-marker{display:none}
+.giving-menu[open]>summary .expand,.giving-project[open]>summary .expand{transform:rotate(180deg)}
+.top>nav .giving-menu>summary:after{display:none}
+.top>nav .giving-menu>summary{padding:10px 15px;min-height:44px;line-height:1.6;border-radius:5px;font-weight:450}
+.top .menu .giving-menu>summary{padding:9px 12px;min-height:46px;font-size:16px}
+.top .menu .giving-menu>summary .expand{width:18px;height:18px}
+.top .giving-menu>summary:is(:hover,:focus-visible),.top .giving-menu[open]>summary{color:#124d3b;background:#e4ede3}
+.top nav .navpanel .giving-links a{display:flex;align-items:center;gap:9px;padding-left:23px;font-size:15px;color:var(--leaf)}
+.top nav .navpanel .giving-links a:before{content:"";height:1px;width:9px;flex-shrink:0;background:#6f897d}
+.top nav .navpanel .giving-intro{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--fade);border-bottom:1px solid var(--rule)}
+.ways-list .giving-home{padding-inline:clamp(18px,3.2vw,54px);border-inline:1px solid #bdcbbf}
+.ways-list .giving-home a{padding:0;border:none}
+.giving-home .giving-menu{margin-top:6px;color:var(--leaf)}
+.giving-home .giving-menu>summary{width:fit-content;font-weight:550}
+.giving-home .giving-menu .icon{width:17px}
+.giving-home .giving-links a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--rule)}
+.giving-home .giving-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.participate.giving{align-items:start}
+.inside .giving-choices h2{font-size:21px;margin:24px 0 12px}
+.giving-project{scroll-margin-top:30px;border-top:1px solid #becdbf}
+.giving-project:last-of-type{border-bottom:1px solid #becdbf}
+.giving-project>summary{min-height:54px;padding:10px 0;font-size:18px;color:var(--leaf);font-weight:550}
+.giving-project>summary:hover{text-decoration:underline;text-underline-offset:6px}
+.giving-body .source{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.giving-body .sample{margin-top:8px}
+.giving-choices:has(.giving-project[open])+.sample{display:none}
+.giving-choices:has(.giving-project[open]){margin-bottom:20px}
+@media(max-width:790px){
+  .ways-list .giving-home{border-inline:0;border-block:1px solid var(--rule);padding:21px 0 12px}
+  .giving .sample{padding:15px 17px}
+}
+
+/* Festival archive. Keep the complete historical posters visible. */
+.past-years{max-width:1120px;margin:66px auto 30px;border-top:1px solid var(--rule)}
+.past-shelf{display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:clamp(16px,2.6vw,36px)}
+.past-cover{height:clamp(292px,33vw,435px);overflow:hidden;display:grid;border-radius:4px;background:#f3e7d5;gap:4px}
+.past-cover img{width:100%;height:100%;min-height:0;object-fit:contain}
+.year-2025 .past-cover{grid-template-rows:1fr 1fr;background:transparent}
+.year-2025 .past-cover img{object-fit:cover}
+.year-2023 .past-cover{background:#f7d8cc}
+.past-card span{display:block;margin:16px 0 6px;font-size:15px;font-weight:600;color:#815828}
+.past-card h3{font-size:clamp(19px,1.75vw,25px);letter-spacing:.03em;line-height:1.5}
+.past-card .icon{width:.95em;height:.95em}
+.past-card:hover h3{text-decoration:underline;text-underline-offset:6px}
+.fest-edition{max-width:1160px;margin:auto}
+.fest-lead{display:grid;grid-template-columns:1fr 43%;align-items:center;gap:7%;margin-top:28px}
+.fest-album{grid-template-columns:1fr 1.16fr;gap:5%}
+.fest-lead .kicker{font-size:15px;letter-spacing:.06em;margin-bottom:20px}
+.fest-lead h1{font-size:clamp(31px,3.6vw,53px);line-height:1.38}
+.fest-lead p{font-size:clamp(17px,1.4vw,21px);line-height:1.92}
+.fest-lead .fest-theme{font:600 clamp(21px,2.1vw,30px)/1.5 var(--serif);color:var(--leaf);margin:13px 0 20px}
+.fest-lead small{display:block;font-size:15px;color:var(--fade);margin-top:20px}
+.fest-lead figure img{max-height:490px;object-fit:contain}
+.fest-lead figure a,.fest-photos a{display:block}
+.fest-facts{display:flex;flex-wrap:wrap;gap:6px 21px;color:#805221;margin-top:23px;padding-top:18px;border-top:1px solid var(--rule);font-size:16px;font-weight:600}
+.fest-edition .prose{margin-top:48px;padding-top:2px;border-top:1px solid var(--rule)}
+.fest-edition .fest-photos{margin:21px auto 26px}
+.fest-photos>div{display:flex;align-items:center;justify-content:center;gap:10px}
+.fest-photos a{flex:1;min-width:0}
+.fest-source{padding:22px clamp(18px,2.6vw,30px);margin-top:48px;background:#f1eee4;border-left:3px solid #ac8446}
+.fest-source h2{font-size:20px;margin:0 0 14px}
+.fest-edition .fest-source p{font:normal 16px/1.85 system-ui,sans-serif;margin-bottom:.45em}
+.fest-other{display:flex;flex-wrap:wrap;gap:6px 25px;margin-top:28px;align-items:center}
+.fest-other a{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.fest-other a:first-child{font-weight:600}
+@media(max-width:820px){
+ .past-shelf{grid-template-columns:1fr;gap:0}
+ .past-card{display:grid;grid-template-columns:clamp(88px,26vw,144px) 1fr;align-items:center;gap:20px;padding-block:17px;border-bottom:1px solid var(--rule)}
+ .past-card span{margin:0 0 6px;font-size:14px}
+ .past-cover{height:auto;aspect-ratio:3/4}
+ .past-years{margin-top:32px}
+ .past-years h2{margin:26px 0 4px}
+ .fest-lead{display:block}
+ .fest-lead figure{margin:24px auto 0}
+ .fest-lead .kicker{margin-bottom:12px;font-size:14px}
+ .fest-lead .fest-theme{margin:8px 0 14px}
+ .fest-edition .prose{margin-top:26px}
+ .fest-lead figure img{max-height:440px}
+ .fest-photos>div{gap:5px}
+ .fest-facts{margin-top:15px;padding-top:12px;gap:6px 15px;font-size:15px}
+}
+@media print{.fest-other{display:none}.fest-source,.fest-lead,.fest-photos,.past-card{break-inside:avoid}}

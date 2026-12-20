@@ -69,6 +69,12 @@ if(menu){
   })
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return
+    const submenu=e.target.closest('.giving-menu[open]')
+    if (submenu) {
+      submenu.open=false
+      submenu.querySelector('summary').focus()
+      return
+    }
     const shown=groups.find(g=>g.open)
     if(shown){closeGroups();shown.querySelector('summary').focus()}
     else if(menu.open){menu.open=false;menu.querySelector('summary').focus()}
@@ -136,14 +142,19 @@ document.querySelectorAll('video, audio').forEach(el => el.addEventListener('pla
   document.querySelectorAll('video, audio').forEach(other => { if (el!==other) other.pause() })
 }))
 
-// A saved link to one booklet opens its inside illustration.
-if (document.querySelector('.field-book')) {
-  const openBook = () => {
-    const book = document.getElementById(location.hash.slice(1))
-    if (!book?.classList.contains('field-book')) return
-    book.open = true
-    book.scrollIntoView({block:'start'})
+// Open the exact guide or donation project, even when reusing an existing fragment.
+const deepLinks = 'details.field-book,details.giving-project'
+if (document.querySelector(deepLinks)) {
+  const reveal = () => {
+    const panel = document.getElementById(location.hash.slice(1))
+    if (!panel?.matches(deepLinks)) return
+    panel.open = true
+    panel.scrollIntoView({block:'start'})
   }
-  openBook()
-  window.addEventListener('hashchange',openBook)
+  reveal()
+  window.addEventListener('hashchange',reveal)
+  document.addEventListener('click',event=>{
+    const dest=event.target.closest('a')
+    if(dest?.hash && dest.href===location.href) requestAnimationFrame(reveal)
+  })
 }
