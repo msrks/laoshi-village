@@ -15,6 +15,7 @@ python3 -m http.server --directory village/dist 8000
 访问 http://localhost:8000/ 。只发布 `village/dist` 内的文件。该目录由构建脚本重新生成，请勿直接编辑。
 
 ## 内容维护
+
 * 桌面和手机共用 `navigation.mjs` 的栏目与首页三项参与入口。自然学校原版图文由 `school-page.mjs` 和同名样式生成。活动列表、原始课表和日期筛选由 `activity-list.mjs`、`activity-list.css` 和 `activity-list.js` 维护。
 
 * 中文首页题字“海头老市”和全站标志“珠碧江”来自村里先生的手书。专用字库 `laoshi-ink.woff` 仅含这七个汉字，保留原作字形和行内间距。仅用于这两处题字，其他文字仍使用常规字体。浏览器标签图标 `mark.svg` 采用同一组“珠碧江”字形。
@@ -33,7 +34,7 @@ python3 -m http.server --directory village/dist 8000
 ### 发布一次网站更新
 
 1. 在仓库根目录运行 `python3 village/package.py`。程序会重建、测试并打包。
-2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，使用 Create deployment，上传 `village/laoshivillage-cloudflare.zip`。先用 Preview 环境核对页面，再将同一个包发布至 Production。日常更新不必改 DNS。
+2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，点击 Create deployment。把 `village/laoshivillage-cloudflare.zip` 解压到空文件夹，确认打开文件夹就能看到 `index.html`、`_headers`、`_redirects` 和 `cn/`。点击 **folder**，选择这个文件夹。选择 **file** 时面板可能把压缩包当成一个超过 25 MiB 的文件而拒收。先在 Preview 检查首页、下拉菜单、自然学校、三个参与入口和口述录音，再用同一文件夹部署到 Production。日常更新不必改 DNS。
 3. 检查首页、英文版、公告、自然学校、音视频与资料下载。确认 `www` 和旧域名下的原有地址指向新站对应页面。
 4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，发布该副本前要在标准构建与测试之后运行 `node village/legacy.mjs` 以携带旧域名专用设置，更新前核对该分支的 HEAD，保留版本历史以便回滚。
 
