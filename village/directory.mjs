@@ -1,3 +1,4 @@
+import {partnerThanks} from './partners.mjs'
 import {projectMenu} from './support.mjs'
 // The first section is a short visual index. Each pictogram has a text link.
 const motifs={
@@ -39,6 +40,7 @@ export function directory(groups,ways,{t,href,icon,img,link}){
       <div class="quick-list">${village.links.map(([key,cn,en])=>`<a href="${href(key)}">${art(key)}<span>${t(cn,en)}</span></a>`).join('')}</div>
     </section>
     <div class="home-stories">${rest.map(panel).join('')}</div>
+    ${partnerThanks({t,href,icon})}
     <section class="ways" aria-labelledby="home-support">
       <h2 id="home-support">${t(...support.title)}</h2>
       <div class="ways-list">${ways.map(([dest,cn,en,desc,eng])=>{

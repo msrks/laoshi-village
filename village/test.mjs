@@ -261,3 +261,22 @@ for(const lang of ['cn','en']){
 }
 phrases('cn/salt-conservation-center','引水入田','暴晒盐泥','收沙过滤','试卤结晶','没有标明老市盐田的引水口','化学需氧量有 2 组、无机氮有 4 组','只适用于这份盐样','梁宝娥、梁宝凤、梁焕祥','32 户','20 亩')
 console.log('Verified salt field photographs, educational links and separate scopes of the two studies.')
+
+const {marks}=await import('./partners.mjs')
+for (const [lang,home] of [['cn','index.html'],['en','en/index.html']]){
+  const html=read(home)
+  const block=html.split('<section id="partners"')[1].split('<section class="ways"')[0]
+  assert(html.indexOf('id="partners"')>html.indexOf('id="home-forum"') && html.indexOf('id="partners"')<html.indexOf('id="home-support"'))
+  assert.equal((block.match(/<img /g)||[]).length,marks.length)
+  assert.equal((block.match(/<strong>/g)||[]).length,3)
+  for(const [id,ext,w,h,cn,en] of marks){
+    assert(block.includes(lang==='cn'?cn:en))
+    const path='images/partner-'+id+'.'+ext
+    assert(block.includes(path+'" width="'+w+'" height="'+h+'"'))
+    assert(fs.readFileSync(dist+path).equals(fs.readFileSync(new URL('./'+path,import.meta.url))))
+  }
+  for(const name of lang==='cn'?['致谢老市外部伙伴','镜湖芬芳书院','吉家钦老师','厦门大学环境科学博士','刘毅博士','海南外经律师事务所','贾迪律师','松鼠学堂','小行星万事屋']:['Jinghu Fenfang Academy','Ji Jiaqin','Jia Di','Dr Liu Yi','Asteroid Club','Squirrel School'])assert(block.includes(name))
+  assert(!/src="https?:/.test(block))
+  assert.equal((block.match(/class="partner-stories"/g)||[]).length,1)
+}
+console.log('Verified the bilingual acknowledgements, the people and the original local marks above Support us.')

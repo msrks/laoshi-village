@@ -67,3 +67,23 @@ python3 -m http.server --directory village/dist 8000
 `/cn/salt-154/wu-donglian/` 是独立收听页，`/cn/salt-154/#oral-history` 是村史中的同一口述。英文入口位于相同的 /en/ 路径。姓名按提供者最终确认的“吴冬莲”发布。1999年8月20日是事件日期，录音和照片的采集日期未核定。
 
 `service/voices.mjs` 统一呈现题名、人物介绍、档号及播放器。目录 YT-08 与 YT-09 依次存录音和照片。网站 M4A 使用完整原 AAC 音轨，去除设备标识并将索引移至文件头。MP3 仅供兼容播放。WebP 照片为收到的完整图像。原始 M4A 与 WebP 在另行保存的内部档案 V1.1 中。发布前运行 `node village/test.mjs` 核验三个公开文件的 SHA-256。保留以上路径及既有档号，以便旧链接长期可用。
+
+## 首页伙伴致谢
+
+首页在“支持我们”之前呈现 `#partners`。中英名单、身份及合作记录见 `partners.mjs`，样式见 `partners.css`。个人学历按人物身份列示。书院和老师的名字一起列出。村里第一、二届酸豆节邀请函、履职手记、自然观察折页及社区花园踏勘记录可供核对。原标志保存在 `images/partner-*`，页面不依赖第三方图片加载。
+
+| 标志 | 图源 |
+| --- | --- |
+| 海口畓榃湿地研究所 | [湿地教育中心行动计划成员名录](https://cwc.mcf.org.cn/about/group-detail/i-126.html) |
+| 海南智渔 | [机构官网](https://www.chinablue.org.cn/about) |
+| 蓝丝带 | [协会官网](https://www.broc.org.cn/index.php?id=823) |
+| 青岛市海洋生态研究会 | [研究会报告封面](https://www.qmcs.org.cn/uploads/pdf/20240402/f8a432ee5b49b38597adb352b6d39d32.pdf) |
+| 蓝色先锋 | [银泰集团项目图版](https://www.china-yintai.com/zh-CN/news/detail/769)，页面只显示右侧项目标志 |
+| 深圳华森设计院 | [广州大学就业网华森企业资料](https://jy.gzhu.edu.cn/web/index/company-info?id=60480) |
+| 海南外经律师事务所 | [律所网站](https://waijinglaw.cn/index/cms/lawyershow/id/6) |
+| 小行星万事屋 | [海南新浪潮影展合作伙伴署名](https://k.sina.com.cn/article_6508626106_183f1c0ba01901u6d8.html) |
+| 松鼠学堂 | [《中国海洋环保组织名录》2018 年版，第 69 页](https://ypkj.oss-cn-hangzhou.aliyuncs.com/community/2022-02-21/135263ab112d4f5d9dc1950047edee3f/.pdf_20220221165545480.pdf#page=96) |
+
+### 通过已授权的 Cloudflare Pages 直接部署
+
+生产分支是 `main`。使用官方 Wrangler 时，先用 `python3 village/package.py` 测试构建，并将生成的 Cloudflare 压缩包解压至独立空目录。先部署到 `village-review` 预览分支进行核对，再将同一目录部署至项目 `laoshivillage` 的生产分支。生产网站不依赖 GitHub Pages。请勿将部署凭证、日志或工具目录放进网站。
