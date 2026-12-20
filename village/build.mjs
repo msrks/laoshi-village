@@ -226,7 +226,7 @@ function build(slug,en) {
     const visit=slug==='travel-information'
     picture=visit?'bridge':'welcome'
     const address='海南省儋州市海头镇老市村'
-    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('可以直接给谭喜云留言，也可以通过居民小组公众号联系。寄送物资前请先确认需求，本站不收款。','Write to Tan Xiyun here or reach the residents’ group on WeChat. Please confirm what is needed before sending items. The site takes no payments.')
+    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('欢迎在线留言，或通过老市居民小组微信公众号联系我们。寄送物资前请先确认需求，本站不收款。','Leave a message here or reach the residents’ group on WeChat. Please confirm what is needed before sending items. The site takes no payments.')
     body=intro(title,lead)+(visit?'':contactChoices({t,href,icon,copy})+messagePanel({t,href,icon}))+`<div class="visit"><div class="visitphoto">${img(picture,'cover')}</div><div>
       <h2>${visit?t('村庄地址','Address'):t('参访地址 · 不接收快递','Visitor location only · No deliveries')}</h2><p lang="zh-Hans">${address}</p>${en?'<p>Laoshi Village, Haitou, Danzhou, Hainan, China</p>':''}
       ${copy(address,t('复制地址','Copy Chinese address'))} ${ext('https://uri.amap.com/search?keyword='+encodeURIComponent(address)+'&city='+encodeURIComponent('儋州')+'&view=map',t('高德地图搜索','Find on Amap'),'more')}
@@ -256,7 +256,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=contact8">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=contact9"></script>`:''}
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=contact10">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=contact10"></script>`:''}
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 for (const slug of pageSlugs) for(const en of [false,true]) build(slug,en)

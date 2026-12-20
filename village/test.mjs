@@ -307,9 +307,11 @@ console.log('Verified garden sources, dated community updates, WeChat profile an
 for (const name of ['index.html','en/index.html','cn/contact/index.html','en/contact/index.html']) {
   const html=read(name)
   assert(html.includes('id="contact"')&&html.includes('class="v-form" method="post" hidden'))
-  assert(html.includes('name="email" type="email"')&&html.includes('type="checkbox" required name="consent"'))
+  assert(html.includes('name="reply" type="text"')&&html.includes('type="checkbox" required name="consent"'))
   assert(html.includes('name="message" rows="4" required maxlength="2000"'))
-  assert(html.includes('contact.js?rev=contact9'))
+  assert(html.includes('contact.js?rev=contact10'))
+  assert(html.includes('id="v-terms"') && html.includes('aria-labelledby="v-accept v-terms"'))
+  assert(!/给谭喜云留言|转交谭喜云|写给谭喜云|发到他的邮箱|Write to Tan Xiyun/i.test(html))
   assert(!/formsubmit[.]co|@outlook[.]com/i.test(html))
 }
 assert(!/localStorage|sessionStorage|@outlook[.]com/.test(read('contact.js')))
