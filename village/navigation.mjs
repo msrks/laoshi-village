@@ -90,6 +90,7 @@ export function participate({slug,t,link,copy,icon,img,href}) {
       ${routeLinks({t,href,icon},volunteer?['garden-help']:slug==='donate'?['books','cooperate']:['study'])}
       ${slug==='donate'?projectChoices({t,href,icon,copy}):''}
       <div class="sample"><p>${t(sample,example)}</p>${copy(t(sample,example),t('复制咨询文字','Copy this message'))}</div>
+      <a class="action" href="${href('contact')}?inquiry=${volunteer?'volunteer':slug==='donate'?'cooperate':'visit'}#contact">${t('给老市留言','Write to Laoshi')}${icon('arrow')}</a>
       ${wechat({t,icon,copy})}
       ${link('announcements',t('查看社区公告','Community notices'),'action',icon('arrow'))}
       <a class="more" href="${volunteer?'':href(destination)}${anchor}">${t(label,enLabel)}${icon('arrow')}</a>

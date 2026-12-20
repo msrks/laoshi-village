@@ -90,10 +90,12 @@ export function routeLinks({t,href,icon},ids=routes.map(x=>x.id)){
   return `<nav class="join-links" aria-label="${t('按需要联系','Choose a topic')}">${routes.filter(x=>ids.includes(x.id)).map(r=>`<a class="join-link" href="${href('contact')}#${r.id}">${t(...r.label)}${icon('arrow')}</a>`).join('')}</nav>`
 }
 export function contactChoices({t,href,icon,copy}){
-  return `<div class="join-list">${routes.map(r=>`<details class="join-route" name="choose-route" id="${r.id}">
+  return `<div class="v-top"><a class="action" href="#contact">${t('直接留言','Write a message')}${icon('arrow')}</a></div>
+  <div class="join-list">${routes.map(r=>`<details class="join-route" name="choose-route" id="${r.id}">
     <summary>${t(...r.label)}${icon('expand')}</summary>
     <p>${t(...r.text)}</p>
     <div class="join-example"><p>${t(...r.template)}</p>${copy(t(...r.template),t('复制咨询文字','Copy this message'))}</div>
+    <a class="action v-topic" href="#contact" data-inquiry="${r.id}">${t('就此留言','Write about this')}${icon('arrow')}</a>
     <a class="more" href="${href(r.page)}">${t(...r.link)}${icon('arrow')}</a>
   </details>`).join('')}</div>
   ${wechat({t,icon,copy})}`

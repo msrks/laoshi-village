@@ -43,6 +43,13 @@ python3 -m http.server --directory village/dist 8000
 * 照片源自仓库 `public`。如替换照片，在当前子目录单独安装 sharp 后运行 `node prepare.cjs`，审核并提交生成的 `images` 和 `sizes.json`。常规文字更新无需此步骤。
 * 编辑完成后重新构建和运行检查。测试覆盖站内页面可达性、语言切换链接、站点地图、图片、影音、PDF 和旧地址。微信和地图等外部服务需另行抽查。
 
+## 私人留言
+
+* 首页和“联系我们”共用 `contact.mjs`、`contact.js`、`contact.css`。对接入口通过 `data-inquiry` 或 `?inquiry=study#contact` 预选主题。留言与村民议事厅相互独立。
+* 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。只有 `/api/contact` 交给它。生产环境通过 Cloudflare Pages 的加密配置 `LAOSHI_INBOX` 指定已激活的 FormSubmit 收件目标。勿把地址、激活链接或密钥写入前端或仓库。没有配置时，线上填写入口关闭，保留微信联系。
+* 更新 Cloudflare 时解压发布包后部署。仅上传 `dist` 会漏掉发信接口。`gh-pages` 保持静态，访客可以点官网链接前往主站留言。更换转发服务须同时更新隐私说明。收件人变化时先验证邮箱归属并测试投递。
+* 运行 `node village/mail-test.mjs` 仅使用虚构信息和模拟邮件服务，不对外发信。生产部署后核对线上表单状态与收件结果。不要把访客信息写进测试、版本记录或日志。
+
 ## 发布与域名
 
 `main` 中的 `village/` 是新版源代码，`gh-pages` 存放构建后的发布文件。主分支的 Vercel 配置运行新版构建与测试。发布分支不自动从主分支同步，修改源码后须重新构建并发布。保留 `.nojekyll`、`_headers` 和 `_redirects`。不要将仓库根目录、旧项目配置或原始活动资料直接上传至托管服务。

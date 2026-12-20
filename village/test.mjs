@@ -303,3 +303,15 @@ phrases('cn/community-garden','谭雅云','王玲','梁宝霞','2026-12-12','202
 phrases('cn/announcements','公众号摘编','项目简报','2026-10-19','2026-05-13','2026-01-23')
 assert(read('_redirects').includes('/garden /cn/community-garden/ 301'))
 console.log('Verified garden sources, dated community updates, WeChat profile and four contact options.')
+
+for (const name of ['index.html','en/index.html','cn/contact/index.html','en/contact/index.html']) {
+  const html=read(name)
+  assert(html.includes('id="contact"')&&html.includes('class="v-form" method="post" hidden'))
+  assert(html.includes('name="email" type="email"')&&html.includes('type="checkbox" required name="consent"'))
+  assert(html.includes('name="message" rows="4" required maxlength="2000"'))
+  assert(html.includes('contact.js?rev=contact8'))
+  assert(!/formsubmit[.]co|@outlook[.]com/i.test(html))
+}
+assert(!/localStorage|sessionStorage|@outlook[.]com|formsubmit[.]co/.test(read('contact.js')))
+assert(!fs.existsSync(dist+'_worker.js'))
+console.log('Verified both contact forms and separation of mail configuration from the public site.')

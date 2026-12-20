@@ -1,3 +1,4 @@
+import {messagePanel} from './contact.mjs'
 import {updates,recentRow,wechat,contactChoices} from './engage.mjs'
 import {festivalNames,festivalArchive,festivalYear} from './festival.mjs'
 import {communityPage,communityNames} from './community.mjs'
@@ -28,8 +29,8 @@ const write = (name,body)=>{
   fs.mkdirSync(path.dirname(file),{recursive:true})
   fs.writeFileSync(file,body+'\n')
 }
-for(const file of ['school-page.css','activity-list.css','activity-list.js','site.js','site.css','mark.svg','laoshi-ink.woff','images','field']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
-for(const css of ['support.css','festival.css','salt-fields.css','partners.css','engage.css']) fs.appendFileSync(path.join(out,'site.css'),'\n'+fs.readFileSync(path.join(dir,css),'utf8'))
+for(const file of ['school-page.css','activity-list.css','activity-list.js','site.js','site.css','contact.js','mark.svg','laoshi-ink.woff','images','field']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
+for(const css of ['support.css','festival.css','salt-fields.css','partners.css','engage.css','contact.css']) fs.appendFileSync(path.join(out,'site.css'),'\n'+fs.readFileSync(path.join(dir,css),'utf8'))
 fs.copyFileSync(path.join(dir,'../public/activities-at-nature-school/xiju.jpg'),path.join(out,'images/xiju.jpg'))
 for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf/livelihoods-en.pdf','pdf/benthons.pdf','pdf/farm1.pdf']) {
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
@@ -147,7 +148,8 @@ function build(slug,en) {
         <output>01</output><span class="progress"><i></i></span><span>04</span></div>
         <div class="caption">${icon('camera')}<span>${t(slides[0][6],slides[0][7])}</span></div></div>
       </section>
-      ${homepage({t,href,icon,img,link})}`
+      ${homepage({t,href,icon,img,link})}
+      ${messagePanel({t,href,icon},true)}`
   } else if(communityNames[slug]){
     ({title,lead,picture,body}=communityPage({slug,t,tr,esc,link,icon,base,img,notices,ext}))
   } else if(slug==='salt-conservation-center'){
@@ -224,8 +226,8 @@ function build(slug,en) {
     const visit=slug==='travel-information'
     picture=visit?'bridge':'welcome'
     const address='海南省儋州市海头镇老市村'
-    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('选一件想做的事，复制示例，按实际情况改好后发给居民小组公众号。本站不收款，请先确认需求再寄送物品。','Choose a topic, copy the sample and adapt it before messaging the residents’ group on WeChat. We do not accept payments. Please wait for confirmation before shipping anything.')
-    body=intro(title,lead)+(visit?'':contactChoices({t,href,icon,copy}))+`<div class="visit"><div class="visitphoto">${img(picture,'cover')}</div><div>
+    lead=visit?t('老市村在海南岛西岸，珠碧江入海的地方。来村里走走、参加自然学校活动或组织团队参访，都可以从这里开始。','Laoshi is on the west coast of Hainan, near the mouth of the Zhubi River. Plan your visit, school outing or group field trip here.'):t('可以直接给谭喜云留言，也可以通过居民小组公众号联系。寄送物资前请先确认需求，本站不收款。','Write to Tan Xiyun here or reach the residents’ group on WeChat. Please confirm what is needed before sending items. The site takes no payments.')
+    body=intro(title,lead)+(visit?'':contactChoices({t,href,icon,copy})+messagePanel({t,href,icon}))+`<div class="visit"><div class="visitphoto">${img(picture,'cover')}</div><div>
       <h2>${visit?t('村庄地址','Address'):t('参访地址 · 不接收快递','Visitor location only · No deliveries')}</h2><p lang="zh-Hans">${address}</p>${en?'<p>Laoshi Village, Haitou, Danzhou, Hainan, China</p>':''}
       ${copy(address,t('复制地址','Copy Chinese address'))} ${ext('https://uri.amap.com/search?keyword='+encodeURIComponent(address)+'&city='+encodeURIComponent('儋州')+'&view=map',t('高德地图搜索','Find on Amap'),'more')}
       ${visit?`<h2>${t('怎样到达','Getting here')}</h2><p>${t('乘坐高铁可选海头站，出站后需另行安排到村的交通。自驾可搜索“儋州市海头镇老市村”，请提前向活动组织者确认集合地点和停车位置。','For high-speed rail, choose Haitou Station (海头站). Arrange onward travel to the village and confirm your meeting point and parking with your host.')}</p>`:''}
@@ -254,7 +256,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=garden7">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=contact8">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=contact8"></script>`:''}
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 for (const slug of pageSlugs) for(const en of [false,true]) build(slug,en)
