@@ -13,16 +13,15 @@ export function restored(slug,{t,tr,esc,link,figure,img,icon}) {
   switch(slug) {
     case 'about':
       return {
-        nav:jump([['community','社区定位','Our aims'],['organization','社区组织架构','Organisation'],['timeline','社区大事记','Milestones'],['finance','财务报告','Finances']]),
+        nav:`<nav class="chapters" aria-label="${t('走进老市','Our village')}">
+          <a href="#community">${t('社区定位','Our aims')}</a>
+          <a href="#timeline">${t('社区大事记','Milestones')}</a>
+          <span id="organization" data-moved>${link('organization')}</span>
+          <span id="finance" data-moved>${link('finance')}</span>
+        </nav>`,
         start:`<section id="community"><h2>${local(community)}</h2>${p(about)}</section>`,
-        end:`<section id="organization"><h2>${t('社区组织架构','How the village makes decisions')}</h2>
-          ${p(records.decision)}<h3>${t('当时试行的议事原则','The procedure at the time')}</h3>${quote(records.procedure)}
-          <p class="note">${t('摘自新市居委会老市居民小组 2024 年 4 月的表决公示。','From the Laoshi Residents’ Group notice of April 2024.')}</p></section>
-          <section id="timeline"><h2>${t('社区大事记','Community milestones')}</h2>
-          ${records.milestones.map(([date,page,cn,en])=>link(page,`<span class="year">${date}</span><span>${t(cn,en)}</span>`,'row milestone',icon('next'))).join('')}</section>
-          <section id="finance"><h2>${t('财务报告','Financial reports')}</h2><h3>${local(records.financeTitle)}</h3>
-          <time datetime="2024-01-23">${t('公示日期　2024 年 1 月 23 日','Notice dated 23 January 2024')}</time>
-          ${p(records.finance)}${figure('bulletin')}</section>`
+        end:`<section id="timeline"><h2>${t('社区大事记','Community milestones')}</h2>
+          ${records.milestones.map(([date,page,cn,en])=>link(page,`<span class="year">${date}</span><span>${t(cn,en)}</span>`,'row milestone',icon('next'))).join('')}</section>`
       }
     case 'history':
       return {

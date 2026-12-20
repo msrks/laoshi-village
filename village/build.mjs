@@ -1,4 +1,5 @@
-import {navigation,invitations,participate} from './navigation.mjs'
+import {communityPage,communityNames} from './community.mjs'
+import {navigation,homepage,participate} from './navigation.mjs'
 import {schoolPage} from './school-page.mjs'
 import {activityList,lesson} from './activity-list.mjs'
 import {hall,hallName} from './council/page.mjs'
@@ -53,7 +54,7 @@ const glyphs = {
 const icon = name=>`<svg class="icon ${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`
 const names = {
   donate:['捐款支持','Donation'],appointment:['参访预约','Visiting Appointment'],
-  ...recordNames, forum:hallName,
+  ...recordNames, ...communityNames, forum:hallName,
   '':['首页','Home'], about:['走进老市','Our village'], 'nature-school':['自然学校','Nature school'],
   'tamarind-festival':['酸豆节','Tamarind festival'], articles:['村庄故事','Stories'], announcements:['社区公告','Notices'],
   'travel-information':['参访指南','Plan a visit'], volunteer:['志愿参与','Volunteer'], contact:['联系我们','Contact'],
@@ -102,16 +103,14 @@ function build(slug,en) {
       <details class="menu"><summary aria-label="${t('导航菜单','Menu')}">${icon('menu')}${icon('close')}</summary>
       <nav aria-label="${t('移动导航','Mobile navigation')}">${nav}</nav></details>
     </div></div></header>`
-  const footer = `<footer><div class="wrap"><div class="footgrid">
-    <div>${brand}<p>${t('海南省儋州市海头镇老市村','Laoshi Village, Haitou, Danzhou, Hainan, China')}</p></div>
-    ${[['about','history','library','ecology-diversity','salt-conservation-center'],['nature-school','activities-at-nature-school','tamarind-festival','articles','events'],['travel-information','announcements','forum','gongpuzhi','salt-154','volunteer','contact']].map(list=>`<div>${list.map(s=>link(s)).join('')}</div>`).join('')}
-    </div><div class="end"><span>© ${t('老市村　','')}Laoshi Village</span><a href="#top">${t('回到顶部','Back to top')} ${icon('up')}</a></div></div></footer>`
-  const heading = (title,over,more)=>`<div class="section-title"><div><span class="kicker">${over}</span><h2>${title}</h2></div>${more||''}</div>`
+  const footer = `<footer><div class="wrap village-foot">
+    <span>© ${t('海南省儋州市海头镇老市村','Laoshi Village, Haitou, Danzhou, Hainan')}</span>
+    <nav aria-label="${t('页尾','Footer')}">${link('contact')}${link('travel-information')}<a href="#top">${t('回到顶部','Back to top')} ${icon('up')}</a></nav>
+  </div></footer>`
   const related = (list, title=t('继续探索','Explore further'))=>`<aside class="related"><h2>${title}</h2><div>${list.filter(s=>s!==slug).map(s=>tag(s)).join('')}</div></aside>`
   const ext = (url,label,klass='row')=>`<a class="${klass}" href="${esc(url)}" rel="noopener noreferrer" target="_blank">${label}${icon('out')}</a>`
   const collection = (links)=>links.map(([date,name,url])=>ext(url,`${date?'<time>'+date+'</time>':''}<span lang="zh-Hans">${esc(name)}</span>`)).join('')
   const papers = list=>`<aside class="related"><h2>${t('资料下载','Further reading')}</h2>${list.map(i=>docs[i]).map(([file,cn,eng,size])=>`<a class="row" href="${base}pdf/${file}">${icon('file')}<span>${t(cn,eng)} <small>PDF · ${size}</small></span>${icon('down')}</a>`).join('')}</aside>`
-  const tiles = list=>`<div class="tiles">${list.map(([s,id])=>`<a class="tile" href="${href(s)}">${img(id,'small',false)}<span>${tr(names[s])}${icon('out')}</span></a>`).join('')}</div>`
   const cards = list=>`<div class="cards ${list.length===2?'pair':''}">${list.map(x=>`<a href="${href(x.slug)}"><div>${img(x.image,'small',false)}</div><small>${tr(x.label||x.date)}${x.language && x.language!==langName(en)?t(' · 英文原文',' · In Chinese'):''}</small><h3>${tr(x.title)} ${icon('out')}</h3><p>${tr(x.lead)}</p></a>`).join('')}</div>`
   const archive = (limit=notices.length)=>notices.slice(0,limit).map(({date,url,title},i)=>{
     const count = notices.filter(n=>n.date===date).length
@@ -143,14 +142,9 @@ function build(slug,en) {
         <output>01</output><span class="progress"><i></i></span><span>04</span></div>
         <div class="caption">${icon('camera')}<span>${t(slides[0][6],slides[0][7])}</span></div></div>
       </section>
-      <section class="wrap block explore">${heading(t('走进老市','Explore Laoshi'),t('EXPLORE LAOSHI','THE VILLAGE'),link('about',t('村庄概况','Village overview'),'more',icon('arrow')))}
-      ${tiles([['ecology-diversity','women'],['nature-school','workshop'],['library','shelves'],['tamarind-festival','festival']])}</section>
-      ${records()}
-      <section class="panel"><div class="wrap block">${heading(tr(names.articles),t('VILLAGE STORIES','IN THEIR OWN WORDS'),link('articles',t('全部故事','All stories'),'more',icon('arrow')))}${cards(stories)}</div></section>
-      <section class="wrap block">${heading(tr(names.announcements),t('COMMUNITY NOTICES','ARCHIVE'),link('announcements',t('全部公告','All notices'),'more',icon('arrow')))}
-        ${archive(3)}<p class="forum-entrance">${link('forum',t('老市议事厅 · 宅基地议题与发言公约草案','Village forum · Homesteads and draft discussion rules'),'more',icon('arrow'))}</p></section>
-      <section class="invitation">${img('tree','slide',false)}<div class="wrap"><h2>${t('来老市，坐一坐','Come and visit')}</h2>${tag('travel-information')}</div></section>
-      ${invitations({t,href,icon})}`
+      ${homepage({t,href,icon,img,link})}`
+  } else if(communityNames[slug]){
+    ({title,lead,picture,body}=communityPage({slug,t,tr,esc,link,icon,base,img,notices,ext}))
   } else if(slug==='nature-school'){
     title=t('老市自然学校','Laoshi Nature School')
     lead=tr(vision)
@@ -205,7 +199,7 @@ function build(slug,en) {
   } else if(slug==='announcements') {
     lead=t('按发布日期查阅老市村的微信记录。点开可阅读原文，这些记录仅供回顾，请勿使用往期报名或缴费入口。','Browse the village’s WeChat archive by publication date. Articles are in Chinese and may require WeChat. Past registration details are historical.')
     const years = [...new Set(notices.map(n=>n.date.slice(0,4)))]
-    body=intro(title,lead)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output data-unit="${t('条','items')}">${notices.length} ${t('条','items')}</output></div>${archive()}`
+    body=intro(title,lead)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output data-unit="${t('条','items')}">${notices.length} ${t('条','items')}</output></div>${archive()}${related(['organization','finance'])}`
   } else if(slug==='events') {
     lead=t('这里收录已经结束的活动。想了解下一次安排，可以先与村里联系。','These events have ended. Contact the village about future dates.')
     body=intro(title,lead)+cards(activities)+(slug==='events'?'<h2>'+tr(names['tamarind-festival'])+'</h2>'+collection(festivalLinks):'')+related(['nature-school','tamarind-festival','contact'])
@@ -243,7 +237,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=directory1">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css"><script defer src="${base}hall.js"></script>`:''}${home||slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=directory1"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=village2">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css"><script defer src="${base}hall.js"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=village2"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {
@@ -262,7 +256,7 @@ const old = {
   'about-old':'about','mayor-class':'nature-school','cafe':'travel-information','camping':'travel-information',
   'farm':'salt-conservation-center','three-bridge-farm':'ecology-diversity','ecological-investigation-and-academic-comperation':'ecology-diversity',
   'events/230401-mayor-class':'tamarind-festival','events/240402-tamarin-festival':'tamarind-festival',
-  'announcements/231127-fishing-pond':'announcements','announcements/240123-financial-report':'announcements','announcements/240413-represents-vote':'announcements'
+  'announcements/231127-fishing-pond':'announcements','announcements/240123-financial-report':'finance','announcements/240413-represents-vote':'organization'
 }
 for(const page of ['salt-history','seasalt-making-process','health-benefit','salt-conservation-center']) for(const end of ['','-cn']) {
   if(page+end!=='salt-conservation-center') old[page+end]='salt-conservation-center'

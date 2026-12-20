@@ -1,3 +1,4 @@
+import {directory} from './directory.mjs'
 // Navigation follows the village's hand-drawn directory. The same links work
 // on touch screens, from the keyboard, and without client-side JavaScript.
 const ways = [
@@ -9,6 +10,35 @@ const ways = [
     '预约参观, 探索老市村, 发掘这片土地上你从未接触过的感动','Make an appointment to visit and explore Laoshi Village']
 ]
 
+const groups=[
+  {id:'village',title:['走进老市','Our village'],links:[
+    ['about','老市村介绍','About Laoshi'],
+    ['organization','社区组织架构','Community organisation'],
+    ['finance','财务公示','Financial disclosures'],
+    ['announcements','社区公告','Community notices'],
+    ['articles','村庄故事','Village stories'],
+    ['ecology-diversity','自然生态','Natural environment']
+  ],matching:['history','library','salt-conservation-center']},
+  {id:'school',title:['自然学校','Nature school'],links:[
+    ['nature-school','自然学校介绍','About the school'],
+    ['activities-at-nature-school','全部活动','All activities'],
+    ['activities-at-nature-school','正在招募的活动','Open for registration','#recruiting',true],
+    ['activities-at-nature-school','往期活动','Past activities','#past',true]
+  ]},
+  {id:'festival',title:['酸豆节','Tamarind festival'],links:[
+    ['tamarind-festival','酸豆节介绍','About the festival'],
+    ['tamarind-festival','往届回顾','Past festivals','#festival-archive']
+  ],matching:['events']},
+  {id:'service',title:['老市公仆志','Village service'],links:[
+    ['gongpuzhi','历届小组记录','Residents’ groups by term'],
+    ['salt-154','154亩盐田，近三十年的抗争','The 154 mu of salt fields']
+  ]},
+  {id:'forum',title:['村民议事厅','Village forum'],direct:'forum'},
+  {id:'support',title:['支持我们','Support us'],links:ways.map(row=>row.slice(0,3))}
+]
+
+export const homepage=ctx=>directory(groups,ways,ctx)
+
 export function navigation({slug,t,href,icon}) {
   const current=(dest)=>slug===dest?' aria-current="page"':''
   const item=([dest,cn,en,hash='',sub=false])=>`<a href="${href(dest)}${hash}"${hash?'':current(dest)}${sub?' class="subitem"':''}>${t(cn,en)}</a>`
@@ -16,38 +46,9 @@ export function navigation({slug,t,href,icon}) {
     const isActive=[...links.map(row=>row[0]),...matching].some(path=>slug===path||slug.startsWith(path+'/'))
     return `<details class="navgroup${isActive?' here':''}"><summary>${t(cn,en)}${icon('expand')}</summary><div class="navpanel">${links.map(item).join('')}</div></details>`
   }
-  return [
-    item(['','首页','Home']),
-    group('走进老市','Our village',[
-      ['about','老市村介绍','About Laoshi'],
-      ['about','社区组织架构','Community organisation','#organization'],
-      ['announcements','社区公告','Community notices'],
-      ['articles','村庄故事','Village stories'],
-      ['ecology-diversity','自然生态','Natural environment']
-    ],['history','library','salt-conservation-center']),
-    group('自然学校','Nature school',[
-      ['nature-school','自然学校介绍','About the school'],
-      ['activities-at-nature-school','全部活动','All activities'],
-      ['activities-at-nature-school','正在招募的活动','Open for registration','#recruiting',true],
-      ['activities-at-nature-school','往期活动','Past activities','#past',true]
-    ]),
-    group('酸豆节','Tamarind festival',[
-      ['tamarind-festival','酸豆节介绍','About the festival'],
-      ['tamarind-festival','往届回顾','Past festivals','#festival-archive']
-    ]),
-    group('老市公仆志','Village service',[
-      ['gongpuzhi','历届小组记录','Residents’ groups by term'],
-      ['salt-154','154亩盐田，近三十年的抗争','The 154 mu of salt fields']
-    ]),
-    item(['forum','村民议事厅','Village forum']),
-    group('支持我们','Support us',ways.map(row=>row.slice(0,3)))
-  ].join('')
-}
-
-export function invitations({t,href,icon}) {
-  return `<section class="ways" aria-label="${t('支持我们与参访','Support and visits')}"><div class="wrap">
-  ${ways.map(([dest,cn,en,desc,eng])=>`<a href="${href(dest)}"><h2>${t(cn,en)}${icon('arrow')}</h2><p>${t(desc,eng)}</p></a>`).join('')}
-  </div></section>`
+  return item(['','首页','Home'])+groups.map(({title,links,direct,matching})=>
+    direct ? item([direct,...title]) : group(...title,links,matching)
+  ).join('')
 }
 
 // Keep transactions and personal data off this public, static website.
@@ -63,7 +64,7 @@ export function participate({slug,t,link,copy,icon,img,href}) {
       '捐款支持','Donation','shelves',
       '想支持老市的一项公共事务，请先向老市居民小组了解项目需要、接收方式和收支公示安排。本站不收款。','Ask the residents’ group about the needs of a project, its official payment arrangements and its financial reporting. This site does not collect payments.',
       '你好，我想支持老市村的____。请问目前有哪些具体需要？捐款由谁接收，在哪里可以看到收支记录？','Hello, I would like to support ____ in Laoshi. What is needed, who receives the funds and where are the accounts published?',
-      '查看村里以往的财务公示','Read the village’s financial reports','#finance'
+      '查看村里以往的财务公示','Read the village’s financial reports',''
     ],
     appointment:[
       '参访预约','Visiting Appointment','bridge',
@@ -74,7 +75,7 @@ export function participate({slug,t,link,copy,icon,img,href}) {
   }[slug]
   const [cn,en,photo,lead,intro,sample,example,label,enLabel,anchor]=content
   const volunteer=slug==='volunteer'
-  const destination=volunteer?'volunteer':slug==='donate'?'about':'travel-information'
+  const destination=volunteer?'volunteer':slug==='donate'?'finance':'travel-information'
   return `<section class="participate" id="join">
     ${volunteer?'':`<div class="visitphoto">${img(photo,'cover')}</div>`}
     <div>${volunteer?`<h2>${t(cn,en)}</h2>`:`<h1>${t(cn,en)}</h1>`}

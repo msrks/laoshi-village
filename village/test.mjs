@@ -33,7 +33,7 @@ while (todo.length) {
   seen.add(from)
   const html=read(from.slice(root.length)+'index.html')
   assert.equal((html.match(/<h1>/g)||[]).length,1,from)
-  assert.equal((html.match(/class="river">珠碧江<\/span>/g)||[]).length,2,from)
+  assert.equal((html.match(/class="river">珠碧江<\/span>/g)||[]).length,1,from)
   assert(html.includes('laoshi-ink.woff" as="font"'),from)
   assert(html.includes('rel="canonical" href="'+from+'"'))
   assert(html.includes('hreflang="zh-Hans"') && html.includes('hreflang="en"'))
@@ -74,7 +74,9 @@ const wish='让“村”, 成为一所学校。让更多的孩子在“村”里
 const clinic='它类似一家“医馆”, 可以“医”人, “医”社会, “医”自然环境。'
 const slides=read('index.html').split('<div class="slide ')
 assert(slides[1].includes(message)&&slides[2].includes(wish))
-phrases('cn/about','终身学习的生态社区','社区培力','增强社区韧性','社区组织架构','社区大事记','财务报告','2023年海头镇新市居委会老市居民小组财务公示','2024-01-23','2024 年 4 月','老市防洪楼公告栏')
+phrases('cn/about','终身学习的生态社区','社区培力','增强社区韧性','社区组织架构','社区大事记','财务公示')
+phrases('cn/organization','老市居民小组','副组长（财务）','村民代表','2024 年 4 月','当时试行的议事原则')
+phrases('cn/finance','2023年海头镇新市居委会老市居民小组财务公示','2024-01-11','2024-01-23','老市防洪楼公告栏','images/bulletin.webp')
 phrases('cn/history','十月十庙会, 妇女的调声跳舞','88户','近400人','“军话”, 又称“官话”','113棵酸豆树','冲破壁垒, 建立连接',clinic)
 phrases('cn/library','冲破壁垒, 建立连接',clinic)
 phrases('cn/volunteer','什么是故乡永远的依靠，我们不知道，我们只知道，因为人，故乡永不凋谢。','小义工','高校义工','地方谊','成人大义工','艺文教育组','阅读写作推广组','美工编辑组','环保生态组')
@@ -147,14 +149,36 @@ assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/foru
 for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
   const html=read(path)
   assert.equal((html.match(/<details class="navgroup/g)||[]).length,10,'Five menu groups on desktop and mobile')
-  const section=html.split('<section class="ways"')[1].split('</section>')[0]
+  const nav=html.split('<nav aria-label="')[1].split('</nav>')[0]
+  const home=html.split('<div class="wrap directory">')[1].split('</main>')[0]
+  const headings=[...home.matchAll(/<h2 id="home-[^"]+">([^<]+)<\/h2>/g)].map(m=>m[1])
+  assert.deepEqual(headings,lang==='cn'?['走进老市','自然学校','酸豆节','老市公仆志','村民议事厅','支持我们']:['Our village','Nature school','Tamarind festival','Village service','Village forum','Support us'])
+  // Every destination available in the top menu must also appear on the homepage.
+  for (const [,url] of [...nav.matchAll(/href="([^"]+)"/g)].slice(1))
+    assert(home.includes('href="'+url+'"'),url+' missing from home')
+  assert(!html.includes('footgrid'))
+  const section=home.split('<section class="ways"')[1].split('</section>')[0]
   assert.equal(section.split('<a href=').length-1,3)
   for (const key of ['volunteer','donate','appointment']) {
     assert(section.includes(lang+'/'+key+'/'))
     phrases(lang+'/'+key,'data-copy=')
   }
-  for(const section of ['#organization','#festival-archive','#recruiting','#past'])
-    assert.equal(html.split(section+'"').length-1,2)
+  for(const key of ['organization','finance']){
+    const path=lang+'/'+key+'/'
+    assert(nav.includes(path+'"') && home.includes(path+'"'))
+    phrases(lang+'/about','id="'+key+'" data-moved','href="../../'+path+'"')
+    assert(pages.has(root+path))
+  }
+  const org=read(lang+'/organization/index.html')
+  const names=part=>Array.from(part.matchAll(/<span lang="zh-Hans">([^<]+)<\/span>/g),m=>m[1])
+  const leaders=org.split('<dl class="officers">')[1].split('</dl>')[0]
+  assert.deepEqual(names(leaders),['黄茂琼','梁耀驹','程海华'])
+  assert(leaders.includes((lang==='cn'?'副组长（财务）':'Deputy leader (finance)')+'</dt><dd><span lang="zh-Hans">梁耀驹'))
+  assert.deepEqual(names(org.split('<ul class="representatives"')[1].split('</ul>')[0]),
+    ['梁宝璜','吴玉成','梁宝翰','张耀龙','谢国恒','陈爱花','谭喜云','李旭','邱春华'])
+  assert(!read(lang+'/about/index.html').includes('images/bulletin.webp'))
+  assert(read(lang+'/donate/index.html').split('<main id="main">')[1].split('</main>')[0].includes(lang+'/finance/'))
+  for(const anchor of ['#festival-archive','#recruiting','#past'])assert(nav.includes(anchor+'"')&&home.includes(anchor+'"'))
   phrases(lang+'/activities-at-nature-school','id="recruiting"','id="past"','2024-04-27','2024-05-18')
 }
 console.log('Verified drop-down menus, activity archives and three homepage invitations in both languages.')
