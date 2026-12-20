@@ -11,6 +11,7 @@ let upstream={success:'true',message:'Thanks for your submission!'}
 globalThis.caches={default:{match:k=>cache.get(k),put:(k,v)=>cache.set(k,v)}}
 globalThis.fetch=async (url,opts)=>{
   calls.push([url,opts])
+  if(upstream==='moved')return Response.redirect('https://example.org/elsewhere',307)
   if(upstream==='offline')throw Error('Simulated disconnection')
   if(upstream==='html')return new Response('<html>Unavailable</html>')
   if(upstream==='limited')return new Response('busy',{status:429})
@@ -39,6 +40,7 @@ for(const [topic,cn] of topics){
   assert.deepEqual(await res.json(),{sent:true})
   const [url,args]=calls.at(-1), data=JSON.parse(args.body)
   assert.equal(url,'https://formsubmit.co/ajax/'+env.LAOSHI_INBOX)
+  assert.equal(args.redirect,'manual')
   assert.equal(data.email,valid.email)
   assert.equal(data['留言'],valid.message)
   assert.equal(data._subject,'【老市村网站留言】'+cn)
@@ -48,7 +50,7 @@ for(const [topic,cn] of topics){
   assert.equal(v.headers.get('cache-control'),'public, max-age=60')
   assert.equal((await post()).status,429)
 }
-for(const val of [{success:'false'},{success:true,message:'Please activate your form'},'html','offline','limited']){
+for(const val of [{success:'false'},{success:true,message:'Please activate your form'},'html','offline','limited','moved']){
   cache.clear()
   upstream=val
   const res=await post()

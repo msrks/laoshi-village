@@ -54,7 +54,8 @@ async function forward(data,receiver){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12500)
   try{
     const result=await fetch('https://formsubmit.co/ajax/'+receiver,{
-      method:'POST',redirect:'error',signal:controller.signal,
+      // Pages supports manual mode. Reject redirects below without forwarding any fields.
+      method:'POST',redirect:'manual',signal:controller.signal,
       headers:{'Content-Type':'application/json','Accept':'application/json',
         'Referer':'https://www.laoshivillage.org/cn/contact/','Origin':'https://www.laoshivillage.org'},
       body:JSON.stringify(data)
