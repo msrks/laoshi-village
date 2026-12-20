@@ -38,8 +38,23 @@
       return {code:response.status,ok:response.ok,body:await response.json()}
     } finally {clearTimeout(timer)}
   }
+  // A phone number must never be sent as an email Reply-To.
+  function replyAddress(value){
+    const raw=value.trim()
+    if(raw.includes('@')){
+      const probe=document.createElement('input')
+      probe.type='email'
+      probe.value=raw
+      if(probe.validity.valid && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(raw))return {email:raw}
+      return null
+    }
+    const phone=raw.normalize('NFKC').replace(/[\s()\-]/g,'')
+    if(/^(?:\+?86)?1[3-9]\d{9}$/.test(phone))return {phone}
+    if(/^\+(?!86)[1-9]\d{7,14}$/.test(phone))return {phone}
+    return null
+  }
   async function submitPublicForm(data){
-    if(data.website||!data.consent||!data.message||!data.email||!formId)return {code:400}
+    if(data.website||!data.consent||!data.message||!data.reply||!formId)return {code:400}
     if(Date.now()-lastSent<60000)return {code:429}
     const abort=new AbortController()
     const timer=setTimeout(()=>abort.abort(),18000)
@@ -48,7 +63,7 @@
       const payload={
         _subject:'【老市村网站留言】'+label,
         _url:'https://www.laoshivillage.org/cn/contact/',_template:'table',
-        name:data.name||'未填写',email:data.email,message:data.message,_honey:''
+        name:data.name||'未填写',...data.reply,message:data.message,_honey:''
       }
       const res=await fetch('https://formsubmit.co/ajax/'+formId,{
         method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
@@ -95,12 +110,14 @@
     form.hidden=false
     topic.focus()
   })
+  field('reply').addEventListener('input',()=>field('reply').setCustomValidity(''))
   field('message').addEventListener('input',()=>field('message').setCustomValidity(''))
   form.addEventListener('submit',async e=>{
     e.preventDefault()
     if(busy||form.hidden)return
-    const data={topic:topic.value,name:field('name').value.trim(),email:field('email').value.trim(),
+    const data={topic:topic.value,name:field('name').value.trim(),reply:replyAddress(field('reply').value),
       message:field('message').value.trim(),website:field('website').value,consent:field('consent').checked}
+    if(!data.reply){field('reply').setCustomValidity(t('请填写有效的邮箱或手机号。境外手机号请加国家或地区区号，如 +1。','Enter an email or mobile number. Include the country code (e.g. +1) for numbers outside mainland China.'));form.reportValidity();return}
     if(!data.message){field('message').setCustomValidity(t('请填写留言内容。','Please enter a message.'));form.reportValidity();return}
     if(!form.reportValidity())return
     busy=true
@@ -115,13 +132,13 @@
         form.reset()
         form.hidden=true
         form.querySelector('details').open=false
-        feedback(t('留言已交给邮件服务发送。谢谢你！如有回复，请留意你的邮箱。','Thank you! Your message has been accepted for sending. Check your inbox for a reply.'))
+        feedback(t('留言已交给邮件服务发送。谢谢你！请留意我们通过邮箱或手机给你的回复。','Thank you! Your message has been accepted for sending. We’ll use the contact details you provided to reply.'))
         again.textContent=t('再写一条','Write another message')
         again.hidden=false
       }else if(res.code===429){
         feedback(t('邮件服务正忙，文字已保留在本页。请稍后再试或通过公众号联系。','Your text is still here. Please try later or use WeChat.'),true)
       }else if([400,413].includes(res.code)){
-        feedback(t('请检查邮箱、留言内容和同意选项，再试一次。','Check your email, message and consent before trying again.'),true)
+        feedback(t('请检查联系方式、留言内容和同意选项，再试一次。','Check your contact details, message and consent before trying again.'),true)
       }else feedback(unavailable,true)
     }catch{
       feedback(t('暂时无法确认是否发送成功。文字还在，请稍后再试或通过公众号联系。','We could not confirm delivery. Your text is still here. Try later or use WeChat.'),true)

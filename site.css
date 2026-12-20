@@ -954,12 +954,16 @@ footer{border-top:1px solid var(--rule);color:#486057}
 .v-form textarea{resize:vertical;min-height:117px}
 .v-form :is(input:not([type=checkbox]),textarea,select):focus{outline:2px solid var(--leaf);outline-offset:1px}
 .v-form :is(input,textarea)::placeholder{color:#62776d}
-.v-form .v-consent{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:400;line-height:1.65;cursor:pointer}
-.v-consent input{width:19px;height:19px;flex:none;accent-color:var(--leaf);margin:3px 0}
+.v-agreement{margin:-8px 0;font-size:15px;line-height:1.65}
+.v-form .v-consent{float:left;display:flex;align-items:center;min-height:44px;gap:9px;font-size:inherit;font-weight:400;cursor:pointer}
+html[lang=en] .v-consent{margin-right:.35em}
+.v-consent input{width:19px;height:19px;flex:none;accent-color:var(--leaf);margin:0}
 .v-form .v-trap{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
-.v-privacy{margin:-18px 0 -9px 29px;font-size:15px;color:var(--fade)}
-.v-privacy summary{display:list-item;line-height:1.6;min-height:44px;padding:10px 0;color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
-.v-privacy p{line-height:1.8;padding:0 0 12px}
+.v-privacy{color:var(--fade)}
+.v-privacy summary,.v-privacy a{color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.v-privacy summary{display:flex;align-items:center;min-height:44px;width:fit-content;cursor:pointer;list-style:none}
+.v-privacy summary::-webkit-details-marker{display:none}
+.v-privacy p{clear:both;line-height:1.8;padding:0 0 10px;margin:0}
 .v-send{display:inline-flex;align-items:center;justify-content:center;gap:20px;justify-self:start;background:var(--leaf);color:white;font-size:17px;font-weight:550;border-radius:25px;padding:11px 27px;min-height:50px}
 .v-send:hover{background:var(--ink)}
 .v-send:disabled{cursor:wait;background:#526e64}

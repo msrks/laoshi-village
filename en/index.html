@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://laoshivillage.org/images/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://laoshivillage.org/en/">
 <link rel="icon" href="../mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="../laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="../site.css?rev=contact8"><script defer src="../site.js?rev=garden7"></script><script defer src="../contact.js?rev=contact9"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="../site.css?rev=contact10"><script defer src="../site.js?rev=garden7"></script><script defer src="../contact.js?rev=contact10"></script>
 </head><body class="home"><a class="skip" href="#main">Skip to content</a>
   <header id="top"><div class="wrap top"><a class="brand" href="../en/" aria-label="Laoshi Village home · Zhubi River"><span lang="zh-Hans" class="river">珠碧江</span><span lang="zh-Hans">老市村<small lang="en">LAOSHI VILLAGE</small></span></a><nav aria-label="Main navigation"><a href="../en/" aria-current="page">Home</a><details class="navgroup"><summary>Our village<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navpanel"><a href="../en/about/">About Laoshi</a><a href="../en/organization/">Community organisation</a><a href="../en/finance/">Financial disclosures</a><a href="../en/announcements/">Community notices</a><a href="../en/articles/">Village stories</a><a href="../en/ecology-diversity/">Natural environment</a></div></details><details class="navgroup"><summary>Nature school<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navpanel"><a href="../en/nature-school/">About the school</a><a href="../en/library/">Pingmin Library</a><a href="../en/community-garden/">Community garden</a><a href="../en/salt-conservation-center/">Laoshi salt fields</a><a href="../en/activities-at-nature-school/">All activities</a><a href="../en/activities-at-nature-school/#recruiting" class="subitem">Open for registration</a><a href="../en/activities-at-nature-school/#past" class="subitem">Past activities</a></div></details><details class="navgroup"><summary>Tamarind festival<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navpanel"><a href="../en/tamarind-festival/">About the festival</a><a href="../en/tamarind-festival/#festival-archive">Past festivals</a></div></details><details class="navgroup"><summary>Village service<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navpanel"><a href="../en/gongpuzhi/">Terms in office</a><a href="../en/salt-154/">The 154 mu of salt fields</a></div></details><a href="../en/forum/">Village forum</a><details class="navgroup"><summary>Support us<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="navpanel"><a href="../en/volunteer/">Volunteers Wanted</a><details class="giving-menu">
     <summary>Project support enquiries<svg class="icon expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -147,7 +147,7 @@
       <section id="contact" class="v-message wrap" aria-labelledby="v-title">
     <div class="v-intro">
       <h2 id="v-title">Write to Laoshi</h2>
-      <p>Planning a visit or have an idea to share? Write to Tan Xiyun. Your message goes to his inbox and stays off the public website.</p>
+      <p>Planning a visit or have an idea to share?</p>
       <a class="source" href="../en/announcements/">You can also reach us on WeChat <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </div>
     <div class="v-panel">
@@ -159,19 +159,22 @@
         </label>
         <div class="v-fields">
           <label>Name (optional)<input name="name" autocomplete="name" maxlength="80"></label>
-          <label>Email for replies<input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required maxlength="254" placeholder="name@example.com"></label>
+          <label>Email or mobile number for replies<input name="reply" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" required maxlength="254" placeholder="Enter either one"></label>
         </div>
         <label>Message
           <textarea name="message" rows="4" required maxlength="2000" placeholder="Share your question or suggestion in up to 2,000 characters."></textarea>
         </label>
         <label class="v-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="v-consent"><input type="checkbox" required name="consent">
-          <span>I agree to have my information processed outside mainland China and sent to Tan Xiyun to respond to my enquiry.</span>
-        </label>
-        <details class="v-privacy">
-          <summary>How is my message handled?</summary>
-          <p>Cloudflare hosts the site. FormSubmit forwards your name, email, topic and message. FormSubmit retains submissions for 30 days. Tan Xiyun manages the emailed copy in Outlook. Avoid sending ID numbers, banking details or children’s personal information. Contact us via WeChat for corrections or deletion requests.</p>
-        </details>
+        <div class="v-agreement">
+          <label class="v-consent"><input type="checkbox" required name="consent" aria-labelledby="v-accept v-terms">
+            <span id="v-accept">I have read and agree to the</span>
+          </label>
+          <details class="v-privacy">
+            <summary id="v-terms">message terms</summary>
+            <p>Your contact details are used only to reply to this message. FormSubmit processes your name, contact details, topic and message outside mainland China and forwards them to the village website’s inbox. It keeps submissions for 30 days. Tan Xiyun manages the email copy in Outlook.</p>
+            <p>Please leave out ID numbers, bank details and children’s personal information. To correct or delete a message, or to contact us another way, use <a href="../en/announcements/">the residents’ WeChat account</a>.</p>
+          </details>
+        </div>
         <button type="submit" class="v-send">Send message<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       </form>
       <p class="v-status" role="status" tabindex="-1"></p>
