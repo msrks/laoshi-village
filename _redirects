@@ -1,6 +1,8 @@
 https://www.laoshivillage.org/* https://laoshivillage.org/:splat 301
 /cn / 301
 /cn/ / 301
+/garden /cn/community-garden/ 301
+/garden/ /cn/community-garden/ 301
 /cn/blog /cn/articles/ 301
 /cn/blog/ /cn/articles/ 301
 /cn/education-hub /cn/library/ 301
