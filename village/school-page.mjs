@@ -42,6 +42,7 @@ export function schoolPage({t,tr,esc,link,href,img,activities,schoolLinks}) {
       <nav class="school-places" aria-label="${t('在村里学习','Learn in the village')}">
         ${link('library',t('平民书馆','Pingmin Library'))}
         ${link('community-garden',t('社区花园计划','Community garden'))}
+        ${link('salt-conservation-center',t('老市盐田','Laoshi salt fields'))}
         <a href="${href('ecology-diversity')}#field-guides">${t('自然观察折页','Field guides')}</a>
       </nav>
       <section class="school-intro" id="feedback">

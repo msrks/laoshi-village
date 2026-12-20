@@ -199,7 +199,7 @@ for (const lang of ['cn','en']){
   const page = path=>read(lang+'/'+path+'/index.html')
   const home = read((lang==='cn'?'':'en/')+'index.html')
   const schoolNav = home.split('class="navpanel">')[2].split('</div>')[0]
-  for(const name of ['library','community-garden']){
+  for(const name of ['library','community-garden','salt-conservation-center']){
     assert(schoolNav.includes(lang+'/'+name+'/'))
     assert(page(name).includes('class="navgroup here"><summary>'+(lang==='cn'?'自然学校':'Nature school')))
     assert(page('nature-school').split('<main')[1].includes(lang+'/'+name+'/'))
@@ -245,3 +245,19 @@ phrases('cn/tamarind-festival/2023','海头小学','招潮市集','2023 年 3 �
 phrases('cn/tamarind-festival/2024','晒盐','阿肖','2024 年 4 月 2 日')
 phrases('cn/tamarind-festival/2025','19 场活动','谭庆云','罗馥妮','顾秋、松子、EGO行','2025 年 6 月 24 日')
 console.log('Verified dated first-person account, festival credits, historic links and three donation enquiries.')
+
+for(const lang of ['cn','en']){
+  const saltPage=lang+'/salt-conservation-center'
+  const body=read(saltPage+'/index.html').split('<main')[1].split('</main>')[0]
+  phrases(saltPage,'id="making"','id="testing"','id="memory"','id="water"','id="salt-test"',
+    '2020-06-23','2023-08-03','EB2307F40301','HY062301-1','0.16–4.76','0.008–0.465',
+    'GB 3097','pdf/farm1.pdf',lang+'/tamarind-festival/2025/',lang+'/gongpuzhi/2017-2026/#livelihoods')
+  assert(body.includes(lang+'/salt-154/'))
+  for(const image of ['guide','tide','rake','filter','brine']){
+    assert(body.includes('images/pans-'+image+'.webp'))
+    assert(fs.readFileSync(dist+'images/pans-'+image+'.webp').equals(fs.readFileSync(new URL('./images/pans-'+image+'.webp',import.meta.url))))
+  }
+  assert(!/零污染|无污染|增强免疫力|pollution.free|\.docx|\.doc["?]/i.test(body))
+}
+phrases('cn/salt-conservation-center','引水入田','暴晒盐泥','收沙过滤','试卤结晶','没有标明老市盐田的引水口','化学需氧量有 2 组、无机氮有 4 组','只适用于这份盐样','梁宝娥、梁宝凤、梁焕祥','32 户','20 亩')
+console.log('Verified salt field photographs, educational links and separate scopes of the two studies.')

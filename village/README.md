@@ -16,6 +16,9 @@ python3 -m http.server --directory village/dist 8000
 
 ## 内容维护
 
+* 自然学校下的老市盐田沿用 `/cn/salt-conservation-center/`，由 `salt-fields.mjs` 和 `salt-fields.css` 渲染。五张工艺图使用 `images/pans-*.webp` 原件。154 亩盐田地的历史材料和吴冬莲口述仍在 `/cn/salt-154/`。
+* 2020 年珠碧江入海口调查按高潮及低潮各 13 组汇总，第二类数值只供对照。更新时核对采样日期、具体进水口、单位与报告用途。2023 年海盐送检结果仅限那一份样品。公开目录只保留整理后的文字和出处。
+
 * `festival.mjs` 为三届酸豆节建立独立页面，`festival.css` 控制图文显示。2023、2024 年按当时邀请函的活动安排整理，2025 年按居民小组现场回顾整理，发布日期与举办时间分开。海报和现场照片按年份保留在 `images/festival-2*.webp`。补充时保留来源、署名和已有链接。
 
 * 捐款项目名称、项目说明和咨询文字在 `support.mjs` 统一维护。首页、导航和项目页共用同一份清单，`support.css` 在构建时并入主样式。常用地址为 `/cn/donate/#garden`、`#ecology` 和 `#reading`。

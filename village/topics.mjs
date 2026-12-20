@@ -95,38 +95,6 @@ export const topics = {
       }
     ]
   },
-  'salt-conservation-center': {
-    title: ['老市盐田', 'The salt fields of Laoshi'],
-    lead: [
-      '“一筐盐，一筐粮。”老人用这句话说起从前的日子。在老市晒盐，先要学会晒沙。',
-      '“A basket of salt, a basket of grain.” That is how elders recall making a living from salt. In Laoshi, the first thing a salt maker learns is how to dry sand.'
-    ],
-    image: 'salt',
-    sections: [
-      {
-        title: ['三十多户人家的营生', 'A living for over thirty families'],
-        text: [
-          '过去，老市人把盐送到白沙、昌江和当时的儋县。村里做盐最兴旺的时候，有三十多户人家靠这门手艺谋生。后来盐田改成鱼塘。到 2022 年，村里借着生态修复的机会，恢复了其中二十亩盐田。',
-          'Laoshi once supplied salt to Baisha, Changjiang and what was then Dan County. At its peak, the trade supported more than thirty households. Fish ponds later took the place of the salt fields. In 2022, the village restored twenty mu, about 1.3 hectares, as part of a wetland restoration project.'
-        ]
-      },
-      {
-        title: ['用木耙把沙翻开', 'Turning the sand with a wooden rake'],
-        text: [
-          '涨潮时，海水顺着沟渠进田，浸透盐沙。等潮水退去，盐农拿木耙把湿沙一遍遍翻开，让风和太阳带走水分，盐便留在沙里。当地盐农说，光是晒沙这一道工序，往往就要花上两三天。',
-          'At high tide, channels carry seawater into the fields and soak the sand. As the tide recedes, salt makers turn the damp sand over and over with wooden rakes. Wind and sun draw off the water, leaving the salt behind. Local salt makers say this stage alone often takes two or three days.'
-        ],
-        image: 'women'
-      },
-      {
-        title: ['一只小螺试卤水', 'Testing the brine with a snail'],
-        text: [
-          '把晒好的盐沙铺在草垫上压实，再淋上海水，滤下来的就是卤水。卤水够不够浓？老盐农有个办法，把一种叫“长豆”的小螺放进去。等螺能浮起来，就把卤水送进结晶池，接着晒出盐来。',
-          'Salt makers pack the dried sand onto straw mats and pour seawater over it. The liquid that filters through is brine. To test its strength, they put in a small snail known as changdou. When it floats, the brine is ready for the shallow pans where the sun draws out the salt crystals.'
-        ]
-      }
-    ]
-  },
   'library': {
     title: ['平民书馆', 'Pingmin Library'],
     lead: [
