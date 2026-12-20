@@ -1,0 +1,73 @@
+.activity-list{background:white;color:#1c2926;line-height:1.55}
+.al-flower,.al-inner{max-width:1400px;margin-inline:auto}
+.al-flower img{display:block;aspect-ratio:8/1;object-fit:cover;width:100%}
+.al-inner{padding:24px clamp(12px,2.4vw,32px) 56px}
+.activity-list :is(h1,h2,h3){font-family:inherit;font-weight:600;line-height:1.42;letter-spacing:0}
+.activity-list h1{font-size:30px}
+.activity-list h2{font-size:21px;margin-bottom:8px}
+.activity-list section{margin-top:24px;scroll-margin-top:24px}
+.activity-list #recruiting{border-block:1px solid var(--rule);padding-block:16px}
+.al-link{color:var(--leaf);text-decoration:underline;text-underline-offset:4px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:6px 0}
+.al-link:hover{text-decoration-thickness:2px}
+.al-layout,.al-cards{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.al-layout{margin-top:16px;gap:16px}
+.al-cards{flex:1 1 320px;min-width:0;align-items:stretch}
+.al-card{border-radius:12px;overflow:hidden;background:white;box-shadow:0 3px 8px #132e2012;border:1px solid #dbe3dd;flex:0 1 350px;max-width:100%;min-width:0}
+.al-photo{overflow:hidden}
+.al-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s ease}
+.al-card:hover img{transform:scale(1.05)}
+.al-card:is(:focus-visible,:hover) h3{color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.al-info{padding:20px 22px}
+.al-info h3{font-size:18px;margin-bottom:12px}
+.al-info p{display:flex;align-items:flex-start;gap:8px;margin-top:5px;color:#546560;font-size:14px}
+.al-info .icon{width:16px;height:16px;margin-top:3px}
+.al-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.al-tags span{background:#f0f4f1;border-radius:6px;font-size:12px;padding:3px 9px}
+.al-sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+.al-calendar{width:min(100%,304px);padding:12px;border:1px solid #d9e1db;border-radius:8px}
+.al-toolbar,.al-status{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.al-calendar button{min-height:38px;display:grid;place-items:center;border-radius:6px;color:var(--leaf)}
+.al-calendar button:focus-visible{outline-offset:0}
+.al-toolbar button{width:38px;border:1px solid var(--rule)}
+.al-toolbar button[aria-disabled=true]{color:#b4beba;cursor:default}
+.al-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:8px 0 12px;line-height:1.2;text-align:center;font-size:15px}
+.al-days span{display:grid;place-items:center;min-height:35px;color:#75827c}
+.al-days span:nth-child(-n+7){font-size:13px;min-height:28px;color:#51615c}
+.al-days button{background:#e4f2eb;box-shadow:inset 0 0 0 1px #9bbbac;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.al-days button[aria-pressed=true]{background:var(--leaf);color:white;box-shadow:none}
+.al-calendar small,.al-status{font-size:14px;color:#53635d}
+.al-status button{font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.al-calendar button:not([aria-disabled=true]):hover{background:#183c33;color:white}
+@media(max-width:1119px) and (min-width:700px){
+  .al-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr));max-width:714px}
+  .al-card{width:100%;max-width:400px}
+}
+@media(max-width:699px){
+  .al-card,.al-calendar{width:100%}
+  .al-card{flex-basis:100%}
+  .al-calendar{max-width:390px;margin-inline:auto}
+  .al-cards{flex-basis:100%}
+  .al-days button{min-height:40px}
+  .al-toolbar button{width:44px;height:44px}
+  .al-info{padding:18px}
+}
+@media(max-width:639px){
+  .al-flower img{aspect-ratio:2/1}
+  .activity-list h1{font-size:24px}
+  .activity-list h2{font-size:19px}
+}
+@media print{.al-calendar{display:none}.al-card{break-inside:avoid}}
+
+.old-lesson{max-width:760px;margin-inline:auto;font-size:17px;line-height:1.85}
+.old-lesson :is(h1,h2){font:700 clamp(25px,3.2vw,36px)/1.42 system-ui,sans-serif;letter-spacing:0;margin:20px 0 12px}
+.old-lesson h2{font-size:23px;margin-top:32px}
+.old-lesson .lesson-info{display:flex;gap:8px 20px;flex-wrap:wrap;margin:16px 0 6px;font-size:15px;color:var(--fade)}
+.old-lesson small{color:#84561e}
+.old-lesson img{margin:22px auto;width:100%;border-radius:7px}
+.old-lesson p{margin-bottom:1em}
+.old-lesson ul,.old-lesson ol{padding-left:1.4em}
+.old-lesson dl{font-size:16px;padding:1rem;background:#eff1ec}
+.old-lesson dl div{display:grid;grid-template-columns:6em 1fr;gap:.5rem}
+.old-lesson dd{margin:0}
+.old-lesson dt{font-weight:600}
+
