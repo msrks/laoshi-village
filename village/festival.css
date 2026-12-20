@@ -1,0 +1,50 @@
+/* Festival archive. Keep the complete historical posters visible. */
+.past-years{max-width:1120px;margin:66px auto 30px;border-top:1px solid var(--rule)}
+.past-shelf{display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:clamp(16px,2.6vw,36px)}
+.past-cover{height:clamp(292px,33vw,435px);overflow:hidden;display:grid;border-radius:4px;background:#f3e7d5;gap:4px}
+.past-cover img{width:100%;height:100%;min-height:0;object-fit:contain}
+.year-2025 .past-cover{grid-template-rows:1fr 1fr;background:transparent}
+.year-2025 .past-cover img{object-fit:cover}
+.year-2023 .past-cover{background:#f7d8cc}
+.past-card span{display:block;margin:16px 0 6px;font-size:15px;font-weight:600;color:#815828}
+.past-card h3{font-size:clamp(19px,1.75vw,25px);letter-spacing:.03em;line-height:1.5}
+.past-card .icon{width:.95em;height:.95em}
+.past-card:hover h3{text-decoration:underline;text-underline-offset:6px}
+.fest-edition{max-width:1160px;margin:auto}
+.fest-lead{display:grid;grid-template-columns:1fr 43%;align-items:center;gap:7%;margin-top:28px}
+.fest-album{grid-template-columns:1fr 1.16fr;gap:5%}
+.fest-lead .kicker{font-size:15px;letter-spacing:.06em;margin-bottom:20px}
+.fest-lead h1{font-size:clamp(31px,3.6vw,53px);line-height:1.38}
+.fest-lead p{font-size:clamp(17px,1.4vw,21px);line-height:1.92}
+.fest-lead .fest-theme{font:600 clamp(21px,2.1vw,30px)/1.5 var(--serif);color:var(--leaf);margin:13px 0 20px}
+.fest-lead small{display:block;font-size:15px;color:var(--fade);margin-top:20px}
+.fest-lead figure img{max-height:490px;object-fit:contain}
+.fest-lead figure a,.fest-photos a{display:block}
+.fest-facts{display:flex;flex-wrap:wrap;gap:6px 21px;color:#805221;margin-top:23px;padding-top:18px;border-top:1px solid var(--rule);font-size:16px;font-weight:600}
+.fest-edition .prose{margin-top:48px;padding-top:2px;border-top:1px solid var(--rule)}
+.fest-edition .fest-photos{margin:21px auto 26px}
+.fest-photos>div{display:flex;align-items:center;justify-content:center;gap:10px}
+.fest-photos a{flex:1;min-width:0}
+.fest-source{padding:22px clamp(18px,2.6vw,30px);margin-top:48px;background:#f1eee4;border-left:3px solid #ac8446}
+.fest-source h2{font-size:20px;margin:0 0 14px}
+.fest-edition .fest-source p{font:normal 16px/1.85 system-ui,sans-serif;margin-bottom:.45em}
+.fest-other{display:flex;flex-wrap:wrap;gap:6px 25px;margin-top:28px;align-items:center}
+.fest-other a{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.fest-other a:first-child{font-weight:600}
+@media(max-width:820px){
+ .past-shelf{grid-template-columns:1fr;gap:0}
+ .past-card{display:grid;grid-template-columns:clamp(88px,26vw,144px) 1fr;align-items:center;gap:20px;padding-block:17px;border-bottom:1px solid var(--rule)}
+ .past-card span{margin:0 0 6px;font-size:14px}
+ .past-cover{height:auto;aspect-ratio:3/4}
+ .past-years{margin-top:32px}
+ .past-years h2{margin:26px 0 4px}
+ .fest-lead{display:block}
+ .fest-lead figure{margin:24px auto 0}
+ .fest-lead .kicker{margin-bottom:12px;font-size:14px}
+ .fest-lead .fest-theme{margin:8px 0 14px}
+ .fest-edition .prose{margin-top:26px}
+ .fest-lead figure img{max-height:440px}
+ .fest-photos>div{gap:5px}
+ .fest-facts{margin-top:15px;padding-top:12px;gap:6px 15px;font-size:15px}
+}
+@media print{.fest-other{display:none}.fest-source,.fest-lead,.fest-photos,.past-card{break-inside:avoid}}

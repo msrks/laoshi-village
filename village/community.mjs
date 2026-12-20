@@ -34,7 +34,7 @@ export function communityPage({slug,t,tr,esc,link,icon,base,img,notices,ext}) {
           <p class="note">${t('摘自新市居委会老市居民小组 2024 年 4 月的表决公示。','From the Laoshi Residents’ Group notice of April 2024.')}</p>
         </div>
       </details>
-      <div class="community-next">${link('gongpuzhi',t('历届小组记录','Residents’ groups by term'),'more',icon('arrow'))}${link('forum',t('村民议事厅','Village forum'),'more',icon('arrow'))}</div>
+      <div class="community-next">${link('gongpuzhi',t('历届履职纪实','Terms in office'),'more',icon('arrow'))}${link('forum',t('村民议事厅','Village forum'),'more',icon('arrow'))}</div>
     </div>`
     return {title,lead,picture:'meeting',body}
   }

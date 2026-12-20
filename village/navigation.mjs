@@ -1,4 +1,5 @@
 import {directory} from './directory.mjs'
+import {projectChoices,projectMenu} from './support.mjs'
 // Navigation follows the village's hand-drawn directory. The same links work
 // on touch screens, from the keyboard, and without client-side JavaScript.
 const ways = [
@@ -32,7 +33,7 @@ const groups=[
     ['tamarind-festival','往届回顾','Past festivals','#festival-archive']
   ],matching:['events']},
   {id:'service',title:['老市公仆志','Village service'],links:[
-    ['gongpuzhi','历届小组记录','Residents’ groups by term'],
+    ['gongpuzhi','历届履职纪实','Terms in office'],
     ['salt-154','154亩盐田，近三十年的抗争','The 154 mu of salt fields']
   ]},
   {id:'forum',title:['村民议事厅','Village forum'],direct:'forum'},
@@ -43,7 +44,9 @@ export const homepage=ctx=>directory(groups,ways,ctx)
 
 export function navigation({slug,t,href,icon}) {
   const current=(dest)=>slug===dest?' aria-current="page"':''
-  const item=([dest,cn,en,hash='',sub=false])=>`<a href="${href(dest)}${hash}"${hash?'':current(dest)}${sub?' class="subitem"':''}>${t(cn,en)}</a>`
+  const item=([dest,cn,en,hash='',sub=false])=>dest==='donate'
+    ?projectMenu({t,href,icon})
+    :`<a href="${href(dest)}${hash}"${hash?'':current(dest)}${sub?' class="subitem"':''}>${t(cn,en)}</a>`
   const group=(cn,en,links,matching=[])=>{
     const isActive=[...links.map(row=>row[0]),...matching].some(path=>slug===path||slug.startsWith(path+'/'))
     return `<details class="navgroup${isActive?' here':''}"><summary>${t(cn,en)}${icon('expand')}</summary><div class="navpanel">${links.map(item).join('')}</div></details>`
@@ -78,10 +81,11 @@ export function participate({slug,t,link,copy,icon,img,href}) {
   const [cn,en,photo,lead,intro,sample,example,label,enLabel,anchor]=content
   const volunteer=slug==='volunteer'
   const destination=volunteer?'volunteer':slug==='donate'?'finance':'travel-information'
-  return `<section class="participate" id="join">
+  return `<section class="participate${slug==='donate'?' giving':''}" id="join">
     ${volunteer?'':`<div class="visitphoto">${img(photo,'cover')}</div>`}
     <div>${volunteer?`<h2>${t(cn,en)}</h2>`:`<h1>${t(cn,en)}</h1>`}
       <p>${t(lead,intro)}</p>
+      ${slug==='donate'?projectChoices({t,href,icon,copy}):''}
       <div class="sample"><p>${t(sample,example)}</p>${copy(t(sample,example),t('复制咨询文字','Copy this message'))}</div>
       <p class="method">${t('点开社区公告中的微信原文，进入文章顶部的公众号主页，再发消息。','Open a WeChat article from the notices, tap the publisher at the top and message the account.')}</p>
       ${link('announcements',t('查看社区公告','Community notices'),'action',icon('arrow'))}

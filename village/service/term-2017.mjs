@@ -1,6 +1,7 @@
 // Sources: the residents’ group exhibition 老市社区发展 8年进程 (2017–2025)
 // and the term dates supplied by Tan Xiyun. Page numbers refer to the PDF.
-// A blank page reference means that no source text has yet been provided.
+// The January 2026 New Year essay is a first-person account written during
+// the term. Keep the original #letter anchor. Source notes accompany it below.
 export const chapters = [
   {
     id: 'beginning',
@@ -31,8 +32,8 @@ export const chapters = [
         'The code set out how future generations could amend it. Under the arrangement recorded at the time, village representatives would first propose a change at a meeting. The proposal would then go to a village-wide vote and require two-thirds approval. The exhibition also describes how residents called on the law and the goddess Mazu to bear witness to their commitment.'
       ],
       [
-        '村里的公共事务也有乡亲自己牵头的先例。2022 年，几位妇女率先倡议复建康王庙、拆旧重建天后娘娘庙。乡亲们捐款出力，专门成立了筹建委员会，负责管理款项和工程。',
-        'Residents also took the lead on projects of their own. In 2022, women in the village rallied support to rebuild Kangwang Temple and replace the old Tianhou Temple. Neighbours donated money and labour and set up a committee to oversee the funds and construction.'
+        '村里的公共事务也有乡亲自己牵头的先例。据展板记载，村里的妇女曾牵头倡议修庙。康王庙和天后娘娘庙的重建，都有乡亲参与。乡亲们捐款出力，专门成立了筹建委员会，负责管理款项和工程。',
+        'Residents also took the lead on projects of their own. The exhibition credits local women with rallying support for temple work. Villagers helped rebuild both Kangwang and Tianhou temples. Neighbours donated money and labour and set up a committee to oversee the funds and construction.'
       ]
     ]
   },
@@ -46,8 +47,8 @@ export const chapters = [
         'Two issues arose at Laoshijing, the return of the land and the recovery of unpaid rent. The village chronology records a confrontation at the site on 13 August 2018. On 20 August, a municipal team from Danzhou intervened and stated that the plot belonged to Laoshi. The land was subsequently returned to the village.'
       ],
       [
-        '租金问题从 2017 年 7 月开始。2018 年 9 月，老市村向法院起诉追讨欠租。展板记载，2020 年 12 月，法院判令支付所欠租金 87,891 元及利息。实际到账的时间和金额，还要根据收款记录补记。',
-        'The rent had been overdue since July 2017. Laoshi filed a claim in September 2018. According to the exhibition, in December 2020 the court ordered payment of 87,891 yuan in outstanding rent, plus interest. The dates and amounts of any payments received remain to be documented from the accounts.'
+        '租金问题从 2017 年 7 月开始。2018 年 9 月，老市村向法院起诉追讨欠租。展板记载，2020 年 12 月，法院判令支付所欠租金 87,891 元及利息。',
+        'The rent had been overdue since July 2017. Laoshi filed a claim in September 2018. According to the exhibition, in December 2020 the court ordered payment of 87,891 yuan in outstanding rent, plus interest.'
       ]
     ]
   },
@@ -65,8 +66,8 @@ export const chapters = [
         'In 2020, Danzhou secured provincial funding for a project to restore Laoshi’s salt fields and wetlands. Former aquaculture ponds became salt fields and wetlands again. Workers cleared neglected channels and dredged a dry stretch of the old riverbed. Once the wetland pond was in place, residents often spotted egrets and bee-eaters along its banks and by the Zhubi River.'
       ],
       [
-        '老市村和珠碧江海头段究竟生活着哪些动植物？生态专家和研究机构调查了植物、鸟类、渔获和底栖生物，记录到 174 种植物、101 种软体底栖动物和 56 种鸟。2023 年，村里与海口畓榃湿地研究中心把调查成果编进生态手册，孩子们可以拿着手册去认植物、看蜂虎、找滩涂上的小动物。',
-        'What lives in Laoshi and along the Haitou stretch of the Zhubi River? Researchers surveyed plants, birds, local catches and life on the riverbed. They recorded 174 plant species, 101 species of bottom-dwelling molluscs and 56 bird species. In 2023 the village and a Haikou wetland research centre (海口畓榃湿地研究中心) turned the findings into field guides for identifying plants, watching bee-eaters and exploring the tidal flats.'
+        '老市村和珠碧江海头段究竟生活着哪些动植物？村里和研究伙伴调查了植物、鸟类、渔获和底栖生物。展板记载，调查记录了 174 种植物、101 种大型底栖动物和 56 种鸟。2023 年，大家把调查成果编进生态手册，孩子们可以拿着手册去认植物、看蜂虎、找滩涂上的小动物。',
+        'What lives in Laoshi and along the Haitou stretch of the Zhubi River? Researchers surveyed plants, birds, local catches and life on the riverbed. The exhibition lists 174 plant species, 101 species of bottom-dwelling animals and 56 bird species. In 2023 residents and research partners turned the findings into field guides for identifying plants, watching bee-eaters and exploring the tidal flats.'
       ],
       [
         '据展板记载，湿地生态修复及垃圾管理项目入选“生物多样性 100+ 全球典型案例”，并于 2021 年 10 月在昆明举行的联合国生物多样性大会期间得到介绍。老市的修复实践还入选自然资源部国土空间生态修复司公布的 2024 年海洋生态保护修复典型案例。',
@@ -115,8 +116,8 @@ export const chapters = [
         'Pingmin Library began with young people, making local land, rivers, the sea and village traditions part of their education. Laoshi also brought in programmes in nature, practical work, the arts and sport. The exhibition counted 100 attendances by children and young people from across Haitou, including Laoshi, over the preceding five years.'
       ],
       [
-        '2023 年，在村里的支持下，乡亲们和外地青年一起办起首届老市酸豆节。到 2025 年，酸豆节办到了第三届，迎来 100 多位游客。那一年，梁焕祥、梁宝娥等人讲起盐田的往事，把制盐的劳动唱进了儋州调声，庆祝老市海盐回到村里。',
-        'In 2023, residents and young people from outside Laoshi organised the first Tamarind Festival with village support. The third festival in 2025 drew more than 100 visitors. Liang Huanxiang, Liang Bao’e and fellow residents told stories of the salt fields and sang about the work of making salt in the local Danzhou diaosheng tradition to celebrate its return.'
+        '2023 年，乡亲们和村外伙伴办起首届酸豆节。两年后，老市居民小组在第三届回顾中记下，两天一夜里安排了 19 场活动，有 100 多人来村参与。焕祥叔讲古盐田的往事，梁宝娥示范耙沙、铲沙、洒卤水，罗馥妮带大家把这些动作编成舞步，谭庆云清唱儋州调声。',
+        'In 2023 residents and outside partners held the first Tamarind Festival. Two years later, the group’s third festival account recorded 19 activities over two days and one night, with more than 100 people coming to Laoshi. Uncle Huanxiang shared memories of the pans. Liang Bao’e demonstrated the movements of salt making, Luo Funi helped turn them into dance steps, and Tan Qingyun sang Danzhou tunes.'
       ]
     ]
   },
@@ -126,7 +127,7 @@ export const chapters = [
     pages: '4–7, 10–15, 17, 20',
     paragraphs: [
       [
-        '蓝丝带海洋保护协会和畓榃湿地研究中心陪村里做湿地保护、调查和自然教育。松鼠学堂、吾岛吾学、小果实大自然学校、稚木工坊等也成了老市的伙伴。展板还记下，来自各行各业的 40 多位专业人士以“荣誉村民”的身份支持老市。',
+        '蓝丝带海洋保护协会和海口畓榃湿地研究所陪村里做湿地保护、调查和自然教育。松鼠学堂、吾岛吾学、小果实大自然学校、稚木工坊等也成了老市的伙伴。展板还记下，来自各行各业的 40 多位专业人士以“荣誉村民”的身份支持老市。',
         'The Blue Ribbon Ocean Conservation Association and wetland researchers worked with Laoshi on conservation, surveys and nature education. Other partners included Squirrel School, Wudao Wuxue, Little Fruit Nature School and Zhimu Workshop. The exhibition also recognised over 40 professionals from different fields who contributed as honorary villagers.'
       ],
       [
@@ -149,7 +150,7 @@ export const chapters = [
         'The records of the third Tamarind Festival market preserve the names behind the dishes, drinks and crafts. Liang Jinfang made tamarind duck feet, pandan rice jelly and pineapple seafood rice. Chen Aihua brought pickled melon rind, and Liang Baoli mixed tamarind drinks. Cheng Xiaoling strung tamarind seeds into bracelets to carry blessings from the ancestors.'
       ],
       [
-        '有些乡亲的名字，展板上还没有留下。为两座庙奔走的妇女、一起收集酸豆的邻居、为村里大小事情出力的居民，都是这段历史的参与者。本届居民小组成员、村民代表的姓名和分工，以及更多乡亲的故事，留待逐一核实、补记。',
+        '有些乡亲的名字，展板上还没有留下。为两座庙奔走的妇女、一起收集酸豆的邻居、为村里大小事情出力的居民，都是这段历史的参与者。这一任居民小组成员、村民代表的姓名和分工，以及更多乡亲的故事，留待逐一核实、补记。',
         'The exhibition did not name everyone. The women who rallied neighbours to rebuild the temples, the people who gathered tamarinds together and the many residents who took on everyday tasks all belong in this history. The names and roles of the group members and village representatives, and more residents’ stories, will be added as they are confirmed.'
       ]
     ]
@@ -164,17 +165,32 @@ export const chapters = [
         'The 2025 exhibition described four disputes involving community assets and land use. They concerned proceeds from subletting a pond, the extent of land use near a hillside pond and the boundaries of two walls. At the time, the group and representatives were pursuing negotiations in some cases and considering legal proceedings in others. The exhibition did not record the eventual outcomes.'
       ],
       [
-        '从 2025 年办展到 2026 年 5 月任期结束，还有一段经历需要补记。老市井欠租实际收回多少，集体租金如何使用，参与农产品销售和研学接待的家庭有了哪些收益，都需要对照账目、听取乡亲的讲述，才能把这段经历写完整。',
-        'The period between the 2025 exhibition and the end of the term in May 2026 still needs documenting. How much overdue rent was recovered at Laoshijing? How did the village use rental income? What did families earn from selling produce and hosting visitors? Both the accounts and residents’ recollections are needed to complete the record.'
+        '村集体的租金花在了哪里？参与农产品销售和研学接待的各家，扣除成本后能留下多少钱？现有展板和手记记下了合同租金、产品销量和接待人数。要算清各户收益，还需要账目和当事人的讲述。',
+        'How was the rent spent? What did households keep after paying the costs of selling produce and hosting visitors? The exhibition and essay record rents, sales volumes and visitor numbers. Answering the questions about take-home income will require accounts and testimony from the families involved.'
       ]
     ]
   },
   {
     id: 'letter',
-    title: ['卸任寄语', 'A parting message'],
+    title: ['谭喜云的任内反思', 'Tan Xiyun’s reflections in office'],
     pages: '',
     paragraphs: [
-      ['留待谭喜云本人撰写。', 'To be written by Tan Xiyun.']
+      [
+        '2026 年 1 月 3 日，老市的村民代表和乡亲们与斯坦福大学的博士和访问学者在线交流。谭喜云随后在新年手记里，记下了会上让他反复思考的两个问题。',
+        'On 3 January 2026, village representatives and neighbours met online with doctoral researchers and visiting scholars from Stanford University. In his New Year essay, Tan returned to two questions raised that day.'
+      ],
+      [
+        '湿地、民宿、酸豆节和自然教育，怎么连起来？谭喜云回顾，过去常常是碰到什么资源就做什么项目，各项工作缺少衔接。他设想把整座村庄当作一座活的自然历史博物馆。村民和研究者一起做调查，孩子拿着调查成果到湿地上课，盐工在节日里讲自己的手艺。',
+        'How could the wetlands, homestays, festival and nature school work together? Tan wrote that the group had often taken up projects as resources became available, with too little connection between them. He imagined a living museum across the village. Residents and researchers could survey the wetlands, children could use their findings in field classes, and salt makers could teach their craft at the festival.'
+      ],
+      [
+        '为什么有人不愿在村里说出自己的想法？在谭喜云看来，过去吃过亏、担心说了也没用，都可能让人选择沉默。他建议从合办酸豆节、龙舟赛和亲子阅读做起，让乡亲们有机会表达不同意见、商量分工。谈到宅基地等切身利益时，他主张把谁受益、谁担责、谁承担风险一并交给村民代表讨论。',
+        'Why might someone hesitate to speak up? Tan thought past harm and a sense that speaking would make little difference could both discourage participation. He suggested using the festival, dragon boat races and family reading sessions to practise disagreeing and sharing tasks. For decisions about homesteads, he urged representatives to discuss who would benefit, take responsibility and bear the risks.'
+      ],
+      [
+        '这些是谭喜云个人的观察与建议。手记提到的新宅基地分配、墓地规划和自然历史博物馆，写在他对 2026 年的展望里。具体方案和进展要看此后的村民会议记录和正式公告。',
+        'These were Tan’s own observations and proposals. The essay placed homestead allocation, cemetery planning and the natural history museum in its outlook for 2026. Later meeting minutes and official notices are needed to establish what was adopted.'
+      ]
     ]
   }
 ]

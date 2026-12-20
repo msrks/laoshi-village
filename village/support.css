@@ -1,0 +1,34 @@
+/* Donating remains an enquiry to the residents' group. All three disclosures
+   use native details elements, including on touch-only phones. */
+.giving-menu>summary,.giving-project>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;min-height:44px}
+.giving-menu>summary::-webkit-details-marker,.giving-project>summary::-webkit-details-marker{display:none}
+.giving-menu[open]>summary .expand,.giving-project[open]>summary .expand{transform:rotate(180deg)}
+.top>nav .giving-menu>summary:after{display:none}
+.top>nav .giving-menu>summary{padding:10px 15px;min-height:44px;line-height:1.6;border-radius:5px;font-weight:450}
+.top .menu .giving-menu>summary{padding:9px 12px;min-height:46px;font-size:16px}
+.top .menu .giving-menu>summary .expand{width:18px;height:18px}
+.top .giving-menu>summary:is(:hover,:focus-visible),.top .giving-menu[open]>summary{color:#124d3b;background:#e4ede3}
+.top nav .navpanel .giving-links a{display:flex;align-items:center;gap:9px;padding-left:23px;font-size:15px;color:var(--leaf)}
+.top nav .navpanel .giving-links a:before{content:"";height:1px;width:9px;flex-shrink:0;background:#6f897d}
+.top nav .navpanel .giving-intro{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--fade);border-bottom:1px solid var(--rule)}
+.ways-list .giving-home{padding-inline:clamp(18px,3.2vw,54px);border-inline:1px solid #bdcbbf}
+.ways-list .giving-home a{padding:0;border:none}
+.giving-home .giving-menu{margin-top:6px;color:var(--leaf)}
+.giving-home .giving-menu>summary{width:fit-content;font-weight:550}
+.giving-home .giving-menu .icon{width:17px}
+.giving-home .giving-links a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--rule)}
+.giving-home .giving-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.participate.giving{align-items:start}
+.inside .giving-choices h2{font-size:21px;margin:24px 0 12px}
+.giving-project{scroll-margin-top:30px;border-top:1px solid #becdbf}
+.giving-project:last-of-type{border-bottom:1px solid #becdbf}
+.giving-project>summary{min-height:54px;padding:10px 0;font-size:18px;color:var(--leaf);font-weight:550}
+.giving-project>summary:hover{text-decoration:underline;text-underline-offset:6px}
+.giving-body .source{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.giving-body .sample{margin-top:8px}
+.giving-choices:has(.giving-project[open])+.sample{display:none}
+.giving-choices:has(.giving-project[open]){margin-bottom:20px}
+@media(max-width:790px){
+  .ways-list .giving-home{border-inline:0;border-block:1px solid var(--rule);padding:21px 0 12px}
+  .giving .sample{padding:15px 17px}
+}

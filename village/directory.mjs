@@ -1,3 +1,4 @@
+import {projectMenu} from './support.mjs'
 // The first section is a short visual index. Each pictogram has a text link.
 const motifs={
   about:'M4 20 18 8l14 12M8 17v14h20V17M15 31V21h6v10M3 31h30M24 12V8h3v7',
@@ -12,9 +13,9 @@ const art=key=>`<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="
 export function directory(groups,ways,{t,href,icon,img,link}){
   const open=([dest,cn,en,hash=''])=>`<a href="${href(dest)}${hash}">${t(cn,en)}${icon('arrow')}</a>`
   const feature={
-    school:['workshop','让“村”, 成为一所学校。','Let the village become a school.'],
+    school:['crab','让“村”, 成为一所学校。','Let the village become a school.'],
     festival:['festival','古酸豆树下，乡亲和来客同吃一桌村席。','Neighbours and visitors share a meal under the old tamarinds.'],
-    service:['salt','记下每一届居民小组和乡亲们共同做的事。','What each residents’ group and its neighbours achieved together.'],
+    service:['salt','每届居民小组和乡亲们做了什么，还有哪些事要接着做？','What did each group do with its neighbours, and what work remained?'],
     forum:['meeting','新一批宅基地怎么分？可以实名公开讨论，也可以私下反映。','How should homesteads be allocated? Speak to the village or share a concern privately.']
   }
   const panel=({id,title,links=[],direct})=>{
@@ -40,7 +41,10 @@ export function directory(groups,ways,{t,href,icon,img,link}){
     <div class="home-stories">${rest.map(panel).join('')}</div>
     <section class="ways" aria-labelledby="home-support">
       <h2 id="home-support">${t(...support.title)}</h2>
-      <div class="ways-list">${ways.map(([dest,cn,en,desc,eng])=>`<a href="${href(dest)}"><h3>${t(cn,en)}${icon('arrow')}</h3><p>${t(desc,eng)}</p></a>`).join('')}</div>
+      <div class="ways-list">${ways.map(([dest,cn,en,desc,eng])=>{
+        const card=`<a href="${href(dest)}"><h3>${t(cn,en)}${icon('arrow')}</h3><p>${t(desc,eng)}</p></a>`
+        return dest==='donate'?`<div class="giving-home">${card}${projectMenu({t,href,icon},true)}</div>`:card
+      }).join('')}</div>
     </section>
   </div>`
 }

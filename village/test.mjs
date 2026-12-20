@@ -158,7 +158,18 @@ for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
     assert(home.includes('href="'+url+'"'),url+' missing from home')
   assert(!html.includes('footgrid'))
   const section=home.split('<section class="ways"')[1].split('</section>')[0]
-  assert.equal(section.split('<a href=').length-1,3)
+  assert.equal(section.split('<a href=').length-1,6)
+  assert.equal(section.split('<h3>').length-1,3)
+  const giving=read(lang+'/donate/index.html')
+  assert(home.split('id="home-school"')[0].includes('images/crab.webp'))
+  assert(html.includes('class="slide crab"'))
+  for (const slug of ['garden','ecology','reading']) {
+    const path=lang+'/donate/#'+slug
+    assert(nav.includes(path)&&section.includes(path))
+    assert(giving.includes('name="giving-project" id="'+slug+'"'))
+  }
+  assert.equal((giving.match(/class="giving-project"/g)||[]).length,3)
+  assert(!/<form[ >]|<input[ >]/.test(giving))
   for (const key of ['volunteer','donate','appointment']) {
     assert(section.includes(lang+'/'+key+'/'))
     phrases(lang+'/'+key,'data-copy=')
@@ -210,3 +221,27 @@ for(const key of ['cn/','en/'])for(const slug of ['ecology-diversity','community
   assert(!/feishu\.cn|larksuite\.com|访谈记录\.pdf/.test(read(key+slug+'/index.html')))
 }
 console.log('Verified school pages, gazetteer, five field guides and the pilot routes.')
+
+for (const lang of ['cn','en']){
+  const archive=lang+'/tamarind-festival'
+  const term=lang+'/gongpuzhi/2017-2026'
+  phrases(term,'id="overview"','id="letter"','2026.01','field/plants.pdf',lang+'/tamarind-festival/2025/')
+  assert(!/留待谭喜云本人撰写|To be written by Tan Xiyun|xxx\(|勾结霸占/.test(read(term+'/index.html')))
+  for(const year of [2023,2024,2025]){
+    const slug=archive+'/'+year+'/'
+    phrases(archive,slug)
+    phrases(lang+'/events',slug)
+    phrases(archive+'/schedule/'+year,slug)
+    const html=read(slug+'index.html')
+    assert(!/1[3-9]\d{9}|<form[ >]|扫码报名|报名二维码|元\/人/.test(html))
+    assert(html.includes('class="fest-source"') && html.includes('#festival-archive'))
+    assert(html.includes('images/festival-'+String(year).slice(-2)+'-'))
+    if(year===2025)assert.equal((html.match(/<img /g)||[]).length,9)
+  }
+}
+phrases('cn/gongpuzhi/2017-2026','谭喜云的任内反思','2026 年 1 月 23 日','87,891 元','8 万多元','174 种','176 种','7 万元','当事人')
+phrases('cn/donate','社区花园','社区生态调查','社区阅读推广计划')
+phrases('cn/tamarind-festival/2023','海头小学','招潮市集','2023 年 3 月 21 日')
+phrases('cn/tamarind-festival/2024','晒盐','阿肖','2024 年 4 月 2 日')
+phrases('cn/tamarind-festival/2025','19 场活动','谭庆云','罗馥妮','顾秋、松子、EGO行','2025 年 6 月 24 日')
+console.log('Verified dated first-person account, festival credits, historic links and three donation enquiries.')

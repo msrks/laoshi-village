@@ -1,3 +1,4 @@
+import {termReview} from './term-review.mjs'
 import {voiceSlug,voiceTitle,deposit,oralHistory} from './voices.mjs'
 import {photographs} from './photographs.mjs'
 import {chapters} from './term-2017.mjs'
@@ -11,7 +12,7 @@ export const recordNames={
   [salt]:['老市村154亩盐田','Laoshi’s 154 mu of salt fields']
 }
 const years=['2017 年 7 月至 2026 年 5 月','July 2017 – May 2026']
-const tagline=['共阅来时路，同绘新篇章','Looking back together, writing the next chapter']
+const tagline=['老市居民小组','Laoshi Residents’ Group']
 const saltTitle=['154亩盐田，近三十年的抗争','Nearly thirty years defending 154 mu of salt fields']
 const termline=[
   ['2017','rules','村规民约交全村表决，79户交回表决单。','79 households returned ballots on Laoshi’s first village rules.'],
@@ -19,10 +20,11 @@ const termline=[
   ['2019','ecology','乡亲们与合作伙伴启动湿地修复和垃圾管理项目。','Residents and partners began a wetland restoration and waste project.'],
   ['2020','livelihoods','老市井重新出租，村里开始尝试生态养蟹。','Laoshijing was leased again. Residents tried ecological crab farming.'],
   ['2021','ecology','湿地项目入选“生物多样性100+全球典型案例”。','The wetland project was selected for the Biodiversity 100+ collection.'],
-  ['2022','land','妇女倡议修庙。10月，居民小组为154亩盐田重新申请办证。','Women proposed rebuilding the temples. In October the group reapplied for a salt field certificate.'],
+  ['2022','land','10月，居民小组为154亩盐田重新申请办证。','In October the group reapplied for a salt field certificate.'],
   ['2023','education','第一届酸豆节开席。盐田恢复后，老盐工第一次制出1,000斤海盐。','Laoshi held its first Tamarind Festival. Salt makers harvested 500 kg after restoration.'],
   ['2024','livelihoods','村里试种凤梨。居民小组重刊盐田往事，留下老人们的讲述。','Pineapple trials began. The group republished elders’ accounts of the salt fields.'],
-  ['2025','people','第三届酸豆节上，盐工唱起儋州调声。12月，市政府作出行政复议决定。','Salt makers sang Danzhou tunes at the third festival. In December the city issued its review decision.'],
+  ['2025','people','第三届酸豆节上，晒盐的动作编进了儋州调声。12月，市政府作出行政复议决定。','The third festival turned salt making into a dance to Danzhou tunes. In December the city issued its review decision.'],
+  ['2026.01','letter','谭喜云发表新年手记，回顾项目之间缺少衔接、村民参与不易等问题。','Tan’s New Year essay explored gaps between projects and barriers to participation.'],
   ['2026.05','salt','5月13日，老市居民小组发文宣布已领到盐田不动产权证。','On 13 May the group announced that it had received the salt field certificate.']
 ]
 export function renderRecord({slug,t,tr,esc,base,link,href,icon,tag}) {
@@ -44,14 +46,14 @@ export function renderRecord({slug,t,tr,esc,base,link,href,icon,tag}) {
     return `<div class="r-columns"><nav class="r-nav" id="contents" aria-label="${t('本页目录','On this page')}"><strong>${t('阅读目录','On this page')}</strong>${items.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav><article class="r-article">${content}<a href="#contents" class="more">${icon('up')} ${t('回到目录','Back to contents')}</a></article></div>`
   }
   const contact=more('contact',t('联系老市居民小组','Contact Laoshi'))
-  const dirLabel=t('历届小组','Terms in office')
+  const dirLabel=t('历届履职纪实','Terms in office')
   if(slug===index){
     const lead=t('一件村里的事，常常要好几届人才能做完。有人挨家挨户收表决单，有人筹钱打官司，有人把荒废的盐田重新晒出盐来。老市公仆志记下每一届小组接过了什么、和谁一起做、给乡亲带来了什么，也记下留给下一届的难题。','Village work can span several terms. Some neighbours collected ballots or raised funds for court. Others brought salt making back to disused fields. We record what each group inherited, who helped, how families benefited and what remained for the next group.')
     const body=`<div class="records">${spread('tamarinds',tr(tagline),lead,t('酸豆节上，乡亲和来客在树下合影','Villagers and visitors at the Tamarind Festival'),`<a class="action" href="#terms">${dirLabel} ${icon('down')}</a>`)}
-    ${featured}
     <section id="terms" class="r-terms"><h2>${dirLabel}</h2>
-    <a href="${href(term)}"><span>${tr(years)}</span><div><h3>${tr(recordNames[term])}</h3><p>${t('社区大事记、村规民约、集体权益、生态修复、村民收益与合作伙伴','Chronology, village rules, collective rights, restoration, livelihoods and partnerships')}</p></div>${icon('arrow')}</a>
-    <p>${t('早年各届也有自己的故事。若你记得哪一年谁牵头、哪几户一起出了力，或留有账本、照片、会议记录，欢迎讲给我们听。','Earlier groups have stories of their own. If you remember who organised a project or still have photographs, accounts or meeting notes, we welcome your recollections.')}</p>${contact}</section></div>`
+    <a href="${href(term)}"><span>${tr(years)}</span><div><h3>${tr(recordNames[term])}</h3><p>${t('从村规民约表决到盐田领证，读这一任的工作、乡亲们的贡献和谭喜云的反思。','From the vote on village rules to salt field registration, read about the group’s work, residents’ contributions and Tan’s reflections.')}</p></div>${icon('arrow')}</a>
+    <p>${t('早年各届也有自己的故事。若你记得哪一年谁牵头、哪几户一起出了力，或留有账本、照片、会议记录，欢迎讲给我们听。','Earlier groups have stories of their own. If you remember who organised a project or still have photographs, accounts or meeting notes, we welcome your recollections.')}</p>${contact}</section>
+    ${featured}</div>`
     return {title,lead,body,picture:'record-tamarinds'}
   }
   const refs=items=>`<span class="r-refs">${t('出处','Sources')} ${items.map(([n,p])=>`<a href="#YT-0${n}">YT-0${n}${p?t(' 第'+p+'页',' p. '+p):''}</a>`).join(' ')}</span>`
@@ -70,14 +72,15 @@ export function renderRecord({slug,t,tr,esc,base,link,href,icon,tag}) {
     <section id="people"><h2>${t('把乡亲们的名字留下来','Remembering those who carried the work')}</h2><blockquote>${t('“在老市村的妈祖庙前，在繁茂的酸豆树下，终于我们的许愿实现了。”','“In front of Laoshi’s Mazu Temple, beneath the leafy tamarinds, our wish finally came true.”')}<cite>${t('海头镇老市居民小组，2026年5月13日','Laoshi Residents’ Group, 13 May 2026')} · <a href="#YT-07">YT-07</a></cite></blockquote>
     <p>${t('这一天来临以前，老村长钟灵那一代人曾挨家挨户筹集诉讼费。钟灵在庭上讲起盐田原来的模样。到谭喜云这一任，他带着一批年轻人去现场，居民小组接着递交申请、追问进度、参加听证。','Zhong Ling’s generation went house to house to raise legal fees. He described the old salt fields in court. Years later Tan Xiyun took younger villagers to the site. The residents’ group filed applications, sought replies and attended the hearing.')}${refs([[2],[4],[5],[7]])}</p>
     <p>${t('还有人一直惦记着1999年8月20日。2024年《天怒》的前言写道，吴其文老人在几年前亲自走访当事人，把口述收集起来。他盼着听到一句道歉，也盼着受损的乡亲得到赔偿。领证的消息传来以后，这些愿望仍值得单独记下。','Others kept the memory of 20 August 1999 alive. In 2024 the editors of Tian Nu wrote that Wu Qiwen had gone to interview those who were there. He wanted an apology and compensation for those harmed. Those hopes deserve their own place in the record.')}${refs([[1]])}</p>
-    ${more(term,t('读谭喜云与本届小组的记录','Read the record of Tan Xiyun’s term'))}</section>
+    ${more(term,t('读谭喜云与老市居民小组的履职纪实','Read the record of Tan Xiyun’s term'))}</section>
     <section id="archive"><h2>${contents[4][1]}</h2><p>${t('下列编号与村史档案目录一一对应。点年份可回看相关事件。选读本保留原文短摘与页码，方便在家里、书馆和课堂上一起读。新增的口述录音和照片可在本页收听、查看。含有私人联系方式、签名及家庭情况的文书原件仍只作内部保管。','The identifiers match the archive inventory. Select a date to revisit an event. The printable Chinese reader includes short extracts and page references. The recording and portrait are available here. Documents with private contact details, signatures and family information remain in the private archive.')}</p>${download}${catalog}</section>
     <section id="contribute"><h2>${t('还想请乡亲们一起找','Help complete the record')}</h2>
     <p>${t('谁还保留着1999年的来信、2001年4月6日的《儋州报》，或钟灵发言稿后面的几页？谁记得当年哪几户一起筹钱，谁陪着老人们出门？历任小组名单、当年的照片、更多亲历者的口述录音、历次裁判文书，以及新证内页和宗地图，都是下一步要找的史料。','We are looking for the 1999 letter, the 6 April 2001 newspaper, later pages of Zhong Ling’s statement, recollections of fundraising and travel, rosters, photos, interviews, court records and the pages and map of the new certificate.')}</p>
     <p>${t('提供线索或更正时，请注明档案编号、时间、地点和你亲历的部分。请先联系小组，商量署名、匿名或只留存，再交材料。请勿在公开留言里张贴证件和私人信息。','For additions or corrections, give a reference number, date, place and what you witnessed. Agree on attribution, anonymity or private deposit with the group before sending anything. Please keep identity papers and personal information out of public comments.')}</p>${contact}</section>`
     return {title,lead,picture:'record-raking',body:`<div class="records">${spread('raking',t('村史专题','VILLAGE HISTORY')+'　 /　1997 — 2026',lead,t('老市盐工收盐。图示制盐劳动，未标示争议地块','Salt making in Laoshi. The photograph does not locate the disputed plot.'),`<a class="action" href="#timeline">${t('读大事记','Chronology')} ${icon('down')}</a><a class="action" href="#oral-history">${t('听吴冬莲口述','Hear Wu Donglian')} ${icon('down')}</a>${download}`)}${layout(contents,article)}</div>`}
   }
-  const lead=t('谭喜云担任老市居民小组组长（村长）的第一年，79户乡亲交回了村规民约表决单。到任期最后一个月，居民小组发文告诉大家，几代人为之奔走的154亩盐田拿到了不动产权证。','Tan Xiyun served as head of the Laoshi Residents’ Group. In his first year, 79 households returned ballots on village rules. In his final month the group announced receipt of the salt field certificate that generations had worked for.')
+  const lead=t('谭喜云担任老市居民小组组长（村长）期间，和乡亲们一起推动了村规民约表决、湿地修复和自然教育。居民小组也接续前几任的工作，为 154 亩盐田重新申请办证。他在 2026 年的新年手记里提出了一个问题，村里办了不少事，为什么有些乡亲还是不愿开口？','As head of the Laoshi Residents’ Group, Tan Xiyun worked with neighbours on a vote on village rules, wetland restoration and nature education. The group also continued earlier efforts to register 154 mu of salt fields. In his final months in office, Tan wrote about a question that still troubled him. Why did many people hesitate to speak up?')
+  const {opening,overview,notes}=termReview({t,href,link,base})
   const albums={
     rules:[['temple-old','temple-new'],t('旧天后庙与新天后庙','Tianhou Temple before and after rebuilding')],
     ecology:[['wetland','fieldbook'],t('湿地植树与老市生态手册','Wetland planting and the village field guides')],
@@ -85,13 +88,14 @@ export function renderRecord({slug,t,tr,esc,base,link,href,icon,tag}) {
     education:[['reading'],t('平民书馆露台上的小读者','Young readers at Pingmin Library')],
     people:[['night'],t('酸豆树下，听乡亲们讲故事','Sharing stories beneath the tamarinds')]
   }
-  const extra={education:['nature-school','library'],livelihoods:['salt-conservation-center'],ecology:['ecology-diversity'],partners:['tamarind-festival'],rules:['about']}
+  const extra={education:['nature-school','library','tamarind-festival/2025'],livelihoods:['salt-conservation-center'],ecology:['ecology-diversity'],partners:['tamarind-festival'],rules:['about']}
   const chapterContent=chapters.map(({id,title:name,pages,paragraphs})=>`<section id="${id}"><h2>${tr(name)}</h2>${paragraphs.map(pair=>`<p>${esc(tr(pair))}</p>`).join('')}
     ${pages?`<small>${t('据《老市社区发展 8年进程》展板第','Exhibition, pp. ')}${pages}${t('页','')}</small>`:''}
+    ${notes[id]||''}
     ${albums[id]?photo(...albums[id]):''}
     ${id==='land'?`<aside class="r-aside"><h3>${t('另一块地，几代人的事','A different piece of land')}</h3><p>${t('154亩盐田和老市井是两件不同的事。早年盐民、钟灵等前辈为这片盐田奔走。谭喜云任内，居民小组经历旧证被撤、重新申请、听证和行政复议，2026年5月13日发文宣布已经领到新证。','The salt fields are separate from Laoshijing. Salt makers and earlier leaders including Zhong Ling pursued this case. During Tan’s term the old certificate was revoked. The group applied again, attended a hearing and sought review. On 13 May 2026 it announced receipt of the new certificate.')}</p>${more(salt,tr(saltTitle))}</aside>`:''}
     ${(extra[id]||[]).map(s=>more(s)).join('')}</section>`).join('')
-  const timeline=`<section id="timeline"><h2>${t('社区大事记','Village chronology')}</h2><p>${t('本篇主要依据2017至2025年社区发展展板，盐田一事据七份文献档案补记至2026年5月。以下按年份选录，点开一行可读相关记载。','The village exhibition covers 2017–2025. Seven salt field records extend that story through May 2026. Select an entry to read more.')}</p>
+  const timeline=`<section id="timeline"><h2>${t('社区大事记','Village chronology')}</h2><p>${t('据《老市社区发展 8年进程》展板、2026 年 1 月《谭村长手记》和盐田专题档案整理。点年份可读详情。','Drawn from the 2017–2025 village exhibition, Tan’s January 2026 essay and the salt field archive. Select a year for details.')}</p>
     <div class="r-years">${termline.map(([when,id,zh,en])=>`<a href="${id==='salt'?href(salt)+'#event-12':'#'+id}"><b>${when}</b><span>${t(zh,en)}</span>${icon('arrow')}</a>`).join('')}</div></section>`
-  return {title,lead,picture:'record-festival',body:`<div class="records">${spread('festival',tr(years),lead,t('酸豆树下的节日夜晚','Festival evening under the tamarinds'),`<a class="action" href="#timeline">${t('社区大事记','Chronology')} ${icon('down')}</a>${tag(salt,t('154亩盐田专题','Salt field archive'))}`)}${layout([['timeline',t('社区大事记','Chronology')],...chapters.map(c=>[c.id,tr(c.title)])],timeline+chapterContent+contact)}</div>`}
+  return {title,lead,picture:'record-festival',body:`<div class="records">${spread('festival',tr(years),lead,t('酸豆树下的节日夜晚','Festival evening under the tamarinds'),`<a class="action" href="#timeline">${t('社区大事记','Chronology')} ${icon('down')}</a><a class="action" href="#letter">${t('任内反思','Reflections')} ${icon('down')}</a>${tag(salt,t('154亩盐田专题','Salt field archive'))}`)}${layout([['overview',overview],['timeline',t('社区大事记','Chronology')],...chapters.map(c=>[c.id,tr(c.title)])],opening+timeline+chapterContent+contact)}</div>`}
 }

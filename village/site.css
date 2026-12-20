@@ -193,12 +193,12 @@ audio{width:min(520px,100%)}
 @media print{.top>nav,.utilities,footer,.herofoot,.related,.filters,.copy,.action,.skip{display:none!important}.home header{position:relative;color:var(--ink)}.wrap{width:100%}figure,.row{break-inside:avoid}.prose p{font-size:12pt}}
 
 /* Keep the village greeting and full school vision legible above the controls. */
-.aerial .stage p,.tree .stage p{text-wrap:balance}
+.aerial .stage p,.slide.crab .stage p{text-wrap:balance}
 .aerial .stage p:lang(zh){word-break:keep-all;letter-spacing:.095em}
-.tree .stage p{max-width:31em;font-size:clamp(18px,1.5vw,23px);line-height:1.85;letter-spacing:.06em;text-wrap:pretty}
-.tree .stage p:lang(en){letter-spacing:0;line-height:1.48;max-width:30em}
-.tree:after{background:linear-gradient(90deg,#05261ed1 0%,#0c281aa1 39%,#0c22131c 90%),linear-gradient(#132d25a8,transparent 32%,transparent 65%,#041f19a6)}
-.tree .stage h2:lang(en){font-size:clamp(46px,5.8vw,85px)}
+.slide.crab .stage p{max-width:31em;font-size:clamp(18px,1.5vw,23px);line-height:1.85;letter-spacing:.06em;text-wrap:pretty}
+.slide.crab .stage p:lang(en){letter-spacing:0;line-height:1.48;max-width:30em}
+.slide.crab:after{background:linear-gradient(90deg,#05261ed1 0%,#0c281aa1 39%,#0c22131c 90%),linear-gradient(#132d25a8,transparent 32%,transparent 65%,#041f19a6)}
+.slide.crab .stage h2:lang(en){font-size:clamp(46px,5.8vw,85px)}
 .chapters{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:-10px 0 25px}
 .chapters a,.source{color:var(--leaf);text-decoration:underline;text-decoration-color:#aa9062;text-underline-offset:.34em}
 .chapters a{padding:8px 0;line-height:1.75}
@@ -229,12 +229,12 @@ audio{width:min(520px,100%)}
 @media(max-width:720px){
   .aerial .stage p:lang(zh){max-width:13em;line-height:1.82;font-size:clamp(18px,5.1vw,22px)}
   .aerial .stage p:lang(en){max-width:19em}
-  .tree .stage{padding:80px 0 77px}
-  .tree .stage h2{font-size:clamp(32px,9.6vw,52px);margin:10px 0 13px}
-  .tree .stage h2:lang(en){font-size:clamp(29px,8.45vw,52px)}
-  .tree .stage p{font-size:clamp(16px,4.35vw,20px);letter-spacing:.025em;line-height:1.72}
-  .tree .stage p:lang(en){font-size:clamp(16px,4.5vw,20px);line-height:1.45}
-  .tree .stage .action{margin-top:20px}
+  .slide.crab .stage{padding:80px 0 77px}
+  .slide.crab .stage h2{font-size:clamp(32px,9.6vw,52px);margin:10px 0 13px}
+  .slide.crab .stage h2:lang(en){font-size:clamp(29px,8.45vw,52px)}
+  .slide.crab .stage p{font-size:clamp(16px,4.35vw,20px);letter-spacing:.025em;line-height:1.72}
+  .slide.crab .stage p:lang(en){font-size:clamp(16px,4.5vw,20px);line-height:1.45}
+  .slide.crab .stage .action{margin-top:20px}
   .chapters{column-gap:20px;font-size:15px;margin-bottom:21px}
   .prose .milestone{font-size:16px;gap:8px}
   .milestone .year{flex-basis:4.6em}
@@ -243,7 +243,7 @@ audio{width:min(520px,100%)}
   .plans details p{margin-left:0}
 }
 @media(max-width:360px){
-  .tree .stage .place{display:none}
+  .slide.crab .stage .place{display:none}
 }
 @media print{.plans details:not([open])>p{display:block}.chapters{display:none}}
 
@@ -266,6 +266,7 @@ audio{width:min(520px,100%)}
 .r-feature:hover .icon,.r-terms>a:hover .icon{transform:translateX(5px)}
 .r-terms>a:first-of-type,.r-years a{display:grid;grid-template-columns:1.05fr 2.45fr auto;gap:20px;align-items:center;border-block:1px solid var(--rule);padding:26px 0}
 .r-terms>a:first-of-type>span,.r-years b,.r-event>span:first-child,.r-source>span{font-weight:600;color:var(--bronze);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.r-terms+.r-feature{margin-top:38px}
 .r-terms h3{font-size:23px;margin-bottom:8px}
 .r-terms>p{margin:32px 0 4px;max-width:42em}
 .r-columns{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(164px,23%) minmax(0,756px);gap:clamp(40px,6vw,94px);align-items:start;padding-top:45px}
@@ -404,7 +405,7 @@ html:lang(en) .top>nav summary{font-size:14px;letter-spacing:0}
 .home-picture{display:block;position:relative}
 .home-picture>div{aspect-ratio:2.25;overflow:hidden;border-radius:4px;background:#e4e6d7}
 .home-picture img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
-[aria-labelledby="home-school"] img{object-position:50% 10%}
+[aria-labelledby="home-school"] img{object-position:53% 64%}
 [aria-labelledby="home-festival"] img{object-position:50% 28%}
 [aria-labelledby="home-service"] img{object-position:50% 35%}
 .home-picture:hover img{transform:scale(1.04)}
@@ -574,3 +575,26 @@ footer{border-top:1px solid var(--rule);color:#486057}
   .school-places{gap:0 16px}
 }
 .garden-start .intro p span{display:inline-block}
+
+/* Keep the photographed crab clear of the school text on wide screens. */
+@media(min-width:900px){
+ .slide.crab{background:#10372e}
+ .slide.crab>img{left:auto;width:79%;object-position:50% 61%}
+ .slide.crab:after{background:linear-gradient(90deg,#10372e 0 21%,#10372ec9 34%,#10372e24 66%,transparent 85%),linear-gradient(#0e302baa,transparent 32%,transparent 68%,#061f1ba8)}
+ .slide.crab .stage p{max-width:min(46vw,31em)}
+ .slide.crab .stage h2:lang(en){font-size:clamp(48px,5vw,77px)}
+}
+@media(max-width:899px){
+ .slide.crab:after{background:linear-gradient(90deg,#062d24bf,#15241159),linear-gradient(#0d342cad,transparent 26%,#0b2c2140 58%,#061c18c2)}
+ .slide.crab .stage p{text-shadow:0 1px 5px #0b251f,0 1px 10px #0b251f}
+}
+.r-article .term-note{border-left:3px solid #ad9165;margin:24px 0;padding:2px 0 2px 22px}
+.term-note p:last-child{margin:0}
+.r-article .term-note p{font-size:.95em;line-height:1.86}
+.r-article .term-note h3{font-size:1.1em}
+.r-article .r-links a{padding:8px 0;font-size:15px}
+@media(max-width:620px){
+ .r-article .term-note{padding-left:15px}
+ .r-article .r-links a{padding:9px 0}
+}
+
