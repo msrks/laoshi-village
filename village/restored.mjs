@@ -9,12 +9,13 @@ export function restored(slug,{t,tr,esc,link,figure,img,icon}) {
   const jump = entries=>`<nav class="chapters" aria-label="${t('本页内容','On this page')}">${entries.map(([id,cn,en])=>`<a href="#${id}">${t(cn,en)}</a>`).join('')}</nav>`
   const roster = entries=>`<dl class="roster">${entries.map(({title,text})=>`<div><dt>${local(title)}</dt><dd>${text?local(text):''}</dd></div>`).join('')}</dl>`
   const origin = `<section id="library-origin"><h2>${t(slug==='history'?'我们的公共空间 · 平民书馆':'冲破壁垒，建立连接',slug==='history'?'A shared space at Pingmin Library':'Breaking down barriers, building connections')}</h2>
-    ${p(library[0])}${quote(library[1])}${slug==='history'?figure('commons')+link('library',t('走进平民书馆','Visit Pingmin Library'),'more',icon('arrow')):''}</section>`
+    ${slug==='history'?'':p(library[0])}${quote(library[1])}${slug==='history'?link('library',t('走进平民书馆','Visit Pingmin Library'),'more',icon('arrow')):''}</section>`
   switch(slug) {
     case 'about':
       return {
         nav:`<nav class="chapters" aria-label="${t('走进老市','Our village')}">
           <a href="#community">${t('社区定位','Our aims')}</a>
+          ${link('history')}
           <a href="#timeline">${t('社区大事记','Milestones')}</a>
           <span id="organization" data-moved>${link('organization')}</span>
           <span id="finance" data-moved>${link('finance')}</span>
@@ -25,13 +26,13 @@ export function restored(slug,{t,tr,esc,link,figure,img,icon}) {
       }
     case 'history':
       return {
-        nav:jump([['people','我们是谁','Our people'],['customs','乡土生活与习俗','Local customs'],['library-origin','平民书馆','Pingmin Library']]),
+        nav:jump([['people','我们是谁','Our people'],['gazetteer','县志里的老市','County gazetteer'],['customs','乡土生活与习俗','Local customs'],['library-origin','平民书馆','Pingmin Library']]),
         start:`<section id="people"><h2>${t('我们是谁？','Who are we?')}</h2>
           <p class="note">${t('人口、户数和树木数量沿用村里的历史记录，详见','These historical figures also appear in ')}${link('articles/240229-laoshi',t('2024 年《老市村的介绍》','the village’s 2024 account'),'source')}${t('。','.')}</p>
           <p>${local(people)}${t('',' ')}${local(language)}${t('。','')}</p>${p(trees)}</section>`,
         end:`<section id="customs"><h2>${t('我们拥有什么？','What have we inherited?')}</h2>${p(customs[0])}${p(customs[1])}${figure('villagers')}${p(customs[2])}</section>${origin}`
       }
-    case 'library': return {start:origin}
+    case 'library': return {start:origin+figure('commons')}
     case 'volunteer':
       return {start:`<section id="volunteer-story"><h2>${t('义工理念与传承','Passing on a tradition of service')}</h2>
         ${quote(volunteerStory[0])}<p class="note">${t('以下是老市村义工团最初的设想和分组。','The original vision and working groups of Laoshi’s volunteer corps.')}</p>

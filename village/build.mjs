@@ -2,7 +2,8 @@ import {communityPage,communityNames} from './community.mjs'
 import {navigation,homepage,participate} from './navigation.mjs'
 import {schoolPage} from './school-page.mjs'
 import {activityList,lesson} from './activity-list.mjs'
-import {hall,hallName} from './council/page.mjs'
+import {publicHall as hall,hallName} from './council/entry.mjs'
+import {gardenPage,fieldGuides,gazetteer,localNotes} from './field-notes.mjs'
 import {recordNames,renderRecord} from './service/render.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -24,12 +25,12 @@ const write = (name,body)=>{
   fs.mkdirSync(path.dirname(file),{recursive:true})
   fs.writeFileSync(file,body+'\n')
 }
-for(const file of ['school-page.css','activity-list.css','activity-list.js','site.js','site.css','mark.svg','laoshi-ink.woff','images']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
+for(const file of ['school-page.css','activity-list.css','activity-list.js','site.js','site.css','mark.svg','laoshi-ink.woff','images','field']) fs.cpSync(path.join(dir,file),path.join(out,file),{recursive:true})
 fs.copyFileSync(path.join(dir,'../public/activities-at-nature-school/xiju.jpg'),path.join(out,'images/xiju.jpg'))
 for(const file of ['1.mp4','2.mp4','3.mp4','alan.mp3','pdf/livelihoods.pdf','pdf/livelihoods-en.pdf','pdf/benthons.pdf','pdf/farm1.pdf']) {
   fs.cpSync(path.join(dir,'../public',file),path.join(out,file))
 }
-for(const file of ['hall.css','hall.js']) fs.copyFileSync(path.join(dir,'council',file),path.join(out,file))
+for(const ext of ['css','js']) fs.copyFileSync(path.join(dir,'council','entry.'+ext),path.join(out,'hall.'+ext))
 fs.copyFileSync(path.join(dir,'council/handbook.pdf'),path.join(out,'pdf/council-guide.pdf'))
 fs.copyFileSync(path.join(dir,'service/salt-154.pdf'),path.join(out,'pdf/salt-154.pdf'))
 for(const file of ['yt-08.m4a','yt-08.mp3','yt-09.webp']){
@@ -54,11 +55,11 @@ const glyphs = {
 const icon = name=>`<svg class="icon ${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`
 const names = {
   donate:['捐款支持','Donation'],appointment:['参访预约','Visiting Appointment'],
-  ...recordNames, ...communityNames, forum:hallName,
+  ...recordNames, ...communityNames, forum:hallName, 'community-garden':['社区花园计划','Community garden'],
   '':['首页','Home'], about:['走进老市','Our village'], 'nature-school':['自然学校','Nature school'],
   'tamarind-festival':['酸豆节','Tamarind festival'], articles:['村庄故事','Stories'], announcements:['社区公告','Notices'],
   'travel-information':['参访指南','Plan a visit'], volunteer:['志愿参与','Volunteer'], contact:['联系我们','Contact'],
-  'ecology-diversity':['湿地与生计','Wetlands'], history:['村庄历史','History'],library:['平民书馆','Village library'],
+  'ecology-diversity':['湿地与生计','Wetlands'], history:['老市往事','Village history'],library:['平民书馆','Pingmin Library'],
   'salt-conservation-center':['古法制盐','Salt making'], 'activities-at-nature-school':['全部活动','All activities'],events:['活动回顾','Events']
 }
 const trail = ['about','history','ecology-diversity','salt-conservation-center','library']
@@ -145,6 +146,8 @@ function build(slug,en) {
       ${homepage({t,href,icon,img,link})}`
   } else if(communityNames[slug]){
     ({title,lead,picture,body}=communityPage({slug,t,tr,esc,link,icon,base,img,notices,ext}))
+  } else if(slug==='community-garden'){
+    ({lead,picture,body}=gardenPage({title,intro,t,link,href,icon,base,related}))
   } else if(slug==='nature-school'){
     title=t('老市自然学校','Laoshi Nature School')
     lead=tr(vision)
@@ -168,18 +171,20 @@ function build(slug,en) {
     title=tr(topic.title); lead=tr(topic.lead); picture=topic.image
     body=intro(title,lead,activity?link('activities-at-nature-school')+' · '+tr(activity.date):'')
     const insert=restored(slug,{t,tr,esc,link,figure,img,icon})
+    const notes={t,href,link,base,icon}
     body+=insert.nav||''
-    body+=`<div class="cover ${picture}">${img(picture,'cover')}</div><div class="prose">${slug==='volunteer'?participate({slug,t,link,copy,icon,img,href}):''}${insert.start||''}${topic.sections.map(section).join('')}${insert.end||''}`
+    if(slug==='ecology-diversity') body+=`<nav class="chapters" aria-label="${t('本页内容','On this page')}"><a href="#field-guides">${t('五本自然观察折页','Five field guides')}</a><a href="#village-notes">${t('村民眼里的老市','Local knowledge')}</a></nav>`
+    body+=`<div class="cover ${picture}">${img(picture,'cover')}</div><div class="prose">${slug==='volunteer'?participate({slug,t,link,copy,icon,img,href}):''}${insert.start||''}${slug==='ecology-diversity'?fieldGuides(notes):''}${topic.sections.map(section).join('')}${slug==='history'?gazetteer(notes):''}${insert.end||''}`
     if(slug==='about') body+=`<section><h2>${t('听见老市','Music from Laoshi')}</h2><audio aria-label="${t('老市村网站配乐','Village website music')}" controls preload="none" src="${base}alan.mp3"></audio></section>`
-    if(slug==='ecology-diversity') body+=papers([2,0,1])
+    if(slug==='ecology-diversity') body+=localNotes(notes)+papers([2,0,1])
     if(slug==='salt-conservation-center') body+=papers([3])
 
     if(slug==='tamarind-festival') {
-      body+=`<aside class="related" id="festival-archive"><h2>${t('历届节庆图文','Festival archive in Chinese')}</h2>${collection(festivalLinks)}</aside></div>
+      body+=`<a class="more" href="${href('ecology-diversity')}#tamarind-guide">${t('翻看《来老市村呷酸豆》与往届节庆地图','Tamarind field guide and past festival map')}${icon('arrow')}</a><aside class="related" id="festival-archive"><h2>${t('历届节庆图文','Festival archive in Chinese')}</h2>${collection(festivalLinks)}</aside></div>
       <h2>${t('节日影像','Festival films')}</h2><div class="films">${[[1,'salt','盐田劳作','Salt harvest'],[3,'dusk','夜幕下的老市','Laoshi at night'],[2,'festival','酸豆树下过节','Festival day']].map(([n,id,c,e])=>`<figure><video aria-label="${t(c,e)}" controls playsinline preload="none" poster="${base}images/${id}.webp" src="${base}${n}.mp4"></video><figcaption>${t(c,e)}</figcaption></figure>`).join('')}</div><div class="prose">`
     }
 
-    const also={about:trail.concat('travel-information'),history:['about','articles','library'],library:['articles','volunteer','nature-school'],'nature-school':['travel-information','volunteer','contact'],'ecology-diversity':['salt-conservation-center','nature-school','contact'],'salt-conservation-center':['ecology-diversity','history','tamarind-festival'],'tamarind-festival':['events','travel-information','volunteer'],volunteer:['contact','travel-information','library']}
+    const also={about:trail.concat('travel-information'),history:['about','articles','library'],library:['nature-school','community-garden','articles','volunteer'],'nature-school':['travel-information','volunteer','contact'],'ecology-diversity':['salt-conservation-center','nature-school','contact'],'salt-conservation-center':['ecology-diversity','history','tamarind-festival'],'tamarind-festival':['events','travel-information','volunteer'],volunteer:['contact','travel-information','library']}
     body+=related(also[slug]||['nature-school','activities-at-nature-school','contact'])+'</div>'
   } else if(story) {
     title=tr(story.title);lead=tr(story.lead);picture=story.image
@@ -237,7 +242,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=village2">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css"><script defer src="${base}hall.js"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=village2"></script>
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=school3">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=3"><script defer src="${base}hall.js?rev=3"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=school3"></script>
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 function contactBlock(t,copy,link) {

@@ -77,7 +77,7 @@ assert(slides[1].includes(message)&&slides[2].includes(wish))
 phrases('cn/about','终身学习的生态社区','社区培力','增强社区韧性','社区组织架构','社区大事记','财务公示')
 phrases('cn/organization','老市居民小组','副组长（财务）','村民代表','2024 年 4 月','当时试行的议事原则')
 phrases('cn/finance','2023年海头镇新市居委会老市居民小组财务公示','2024-01-11','2024-01-23','老市防洪楼公告栏','images/bulletin.webp')
-phrases('cn/history','十月十庙会, 妇女的调声跳舞','88户','近400人','“军话”, 又称“官话”','113棵酸豆树','冲破壁垒, 建立连接',clinic)
+phrases('cn/history','十月十庙会, 妇女的调声跳舞','88户','近400人','“军话”, 又称“官话”','113棵酸豆树','走进平民书馆',clinic)
 phrases('cn/library','冲破壁垒, 建立连接',clinic)
 phrases('cn/volunteer','什么是故乡永远的依靠，我们不知道，我们只知道，因为人，故乡永不凋谢。','小义工','高校义工','地方谊','成人大义工','艺文教育组','阅读写作推广组','美工编辑组','环保生态组')
 phrases('cn/tamarind-festival','我们相信，相比于过度依赖外部的资源，看见我们自己的价值，并且去挖掘、唤醒它，会给我们自身的发展带来许多可能性！')
@@ -144,7 +144,7 @@ for (const lang of ['cn','en']){
 }
 assert(!/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest/.test(read('hall.js')))
 assert(!fs.existsSync(dist+'member.js')&&!fs.existsSync(dist+'council/server'))
-assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/forum/index.html').includes('私下反映给管理员'))
+assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/forum/index.html').includes('私下反映给居民小组'))
 
 for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
   const html=read(path)
@@ -182,3 +182,31 @@ for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
   phrases(lang+'/activities-at-nature-school','id="recruiting"','id="past"','2024-04-27','2024-05-18')
 }
 console.log('Verified drop-down menus, activity archives and three homepage invitations in both languages.')
+
+// The school menu and the homepage point at the same editions.
+for (const lang of ['cn','en']){
+  const page = path=>read(lang+'/'+path+'/index.html')
+  const home = read((lang==='cn'?'':'en/')+'index.html')
+  const schoolNav = home.split('class="navpanel">')[2].split('</div>')[0]
+  for(const name of ['library','community-garden']){
+    assert(schoolNav.includes(lang+'/'+name+'/'))
+    assert(page(name).includes('class="navgroup here"><summary>'+(lang==='cn'?'自然学校':'Nature school')))
+    assert(page('nature-school').split('<main')[1].includes(lang+'/'+name+'/'))
+  }
+  assert(page('history').includes('id="gazetteer"'))
+  for (const suffix of ['95','254','cover']) assert(page('history').includes('field/gazette-'+suffix+'.webp'))
+  assert(page('community-garden').includes('datetime="2025-07-22"'))
+  assert(page('community-garden').includes('field/meeting.png'))
+  for(const key of ['birds','bee-eaters','plants','shore','tamarind']){
+    const guide=page('ecology-diversity')
+    assert(guide.includes('id="'+key+'-guide"'))
+    for(const end of ['.pdf','.jpg','-inside.jpg']) assert(guide.includes('field/'+key+end))
+  }
+  for(const route of ['public','private','mine'])
+    assert(page('forum').includes('https://laoshi-resident-trial.safarifang.chatgpt.site/#'+route+'"'))
+}
+assert.deepEqual(fs.readdirSync(dist+'field').filter(f=>f.endsWith('.pdf')).sort(),['bee-eaters.pdf','birds.pdf','plants.pdf','shore.pdf','tamarind.pdf'])
+for(const key of ['cn/','en/'])for(const slug of ['ecology-diversity','community-garden','history']){
+  assert(!/feishu\.cn|larksuite\.com|访谈记录\.pdf/.test(read(key+slug+'/index.html')))
+}
+console.log('Verified school pages, gazetteer, five field guides and the pilot routes.')

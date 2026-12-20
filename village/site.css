@@ -521,3 +521,56 @@ footer{border-top:1px solid var(--rule);color:#486057}
 }
 @media print{.home-picture img{max-height:130px}.home-picture>div{aspect-ratio:auto}.annual{grid-template-columns:1fr 1fr}}
 
+
+/* School collection, oral accounts and document facsimiles. */
+.school-places{display:flex;flex-wrap:wrap;gap:0 26px;margin:10px 0 24px;color:var(--leaf)}
+.school-places a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #b3cabe;font-weight:600}
+.garden-start{display:grid;grid-template-columns:1.29fr .9fr;gap:7%;align-items:center;max-width:1110px;margin:auto}
+.garden-start .intro{margin-bottom:34px}
+.garden-start .intro p{font:600 clamp(19px,1.7vw,25px)/1.65 var(--serif);text-wrap:balance;color:var(--leaf)}
+.garden-date{font-size:15px;color:#765424;border-top:1px solid var(--rule);padding-top:25px}
+.garden-start h2{margin:14px 0 15px}
+.garden-start>div>p{font-size:18px;line-height:1.95;margin-bottom:1.1em}
+.garden-start .chapters{margin:0}
+.garden-start figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 54%;max-height:615px}
+.garden-note{padding:26px 32px;background:#eaf0e6;border-radius:5px;margin:36px auto}
+.garden-note h3{margin:0 0 14px}
+.garden-note p,.garden-note .more{margin-bottom:12px}
+.gaz-plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,22px);margin:24px auto 14px}
+.gaz-plates img{width:100%;border-radius:3px}
+.gaz-plates span{display:block;font-size:15px;margin-top:6px;text-align:center;color:var(--leaf)}
+.gaz-plates a:hover span{text-decoration:underline}
+.field-book{border-top:1px solid #bccabd}
+.field-book:target{background:#eef2e8}
+.field-book summary{padding:17px 6px;display:grid;grid-template-columns:64px minmax(0,1fr) 26px;gap:22px;align-items:center;list-style:none}
+.field-book summary::-webkit-details-marker{display:none}
+.field-book summary img{box-shadow:0 3px 6px #19392a25;border-radius:2px}
+.field-book summary>span>span{font-size:16px;line-height:1.75;color:#485f57;display:block}
+.field-book strong{display:block;font:600 21px/1.4 var(--serif);margin-bottom:8px}
+.field-book summary .icon{width:22px;height:22px}
+.field-book[open] summary .icon{transform:rotate(180deg)}
+.field-book summary:hover strong{text-decoration:underline;text-underline-offset:4px}
+.field-reader{margin:2px 0 18px}
+.field-swipe{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#68907c #e5eada}
+.field-swipe:focus-visible{outline:2px solid var(--leaf)}
+.field-swipe a{display:block;min-width:100%;width:clamp(100%,1150px,145vh)}
+.field-swipe img{width:100%;height:auto}
+.field-actions{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:8px 0}
+.field-actions a{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.field-shelf details:last-of-type{border-bottom:1px solid #bccabd;margin-bottom:22px}
+#field-guides,#gazetteer,.field-book,#tree-class,#garden-record,#village-notes{scroll-margin-top:24px}
+@media(max-width:820px){
+  .garden-start{display:block;max-width:650px}
+  .garden-start .intro{margin-bottom:22px}
+  .garden-start figure{margin:22px auto 28px}
+  .garden-start figure img{aspect-ratio:5/4;max-width:510px}
+  .garden-start>div>p{font-size:17px}
+  .garden-note{padding:21px}
+  .field-book summary{padding:16px 1px;grid-template-columns:52px minmax(0,1fr) 20px;gap:14px}
+  .field-book strong{font-size:19px;margin-bottom:5px}
+  .field-book summary>span>span{font-size:15px;line-height:1.65}
+  .field-actions{font-size:15px}
+  .gaz-plates span{font-size:14px}
+  .school-places{gap:0 16px}
+}
+.garden-start .intro p span{display:inline-block}

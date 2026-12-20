@@ -16,7 +16,7 @@ const feedback = [
 ]
 const sprout = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.5 9.4C8 8.3 5 8 2 8c0 3 1 5 3 6 1.6.8 4 .8 6 0 0-2-.5-3.5-1.5-4.6ZM14.1 6.1C16 4.5 19 4 22 4c0 3-1 5-3 6-2.2 1.1-4 1-6 0-.3-1.5.1-2.8 1.1-3.9Z"/></svg>'
 
-export function schoolPage({t,tr,esc,link,img,activities,schoolLinks}) {
+export function schoolPage({t,tr,esc,link,href,img,activities,schoolLinks}) {
   const local = pair => esc(tr(pair))
   const titles = feedback.map((title,i) => {
     const url = schoolLinks[i][2]
@@ -39,6 +39,11 @@ export function schoolPage({t,tr,esc,link,img,activities,schoolLinks}) {
         <h1>${t('老市自然学校','Laoshi Nature School')}</h1>
         <p>${local(opening)}${local(vision)}${t(',因为您的到来, 让这个社区变得更美好。',' Your presence makes this community a better place.')}</p>
       </section>
+      <nav class="school-places" aria-label="${t('在村里学习','Learn in the village')}">
+        ${link('library',t('平民书馆','Pingmin Library'))}
+        ${link('community-garden',t('社区花园计划','Community garden'))}
+        <a href="${href('ecology-diversity')}#field-guides">${t('自然观察折页','Field guides')}</a>
+      </nav>
       <section class="school-intro" id="feedback">
         <h2>${t('参与者的活动心得','Participants’ reflections')}</h2>
         <div class="school-reading">${titles}</div>

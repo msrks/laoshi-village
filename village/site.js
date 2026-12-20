@@ -129,3 +129,15 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
 document.querySelectorAll('video, audio').forEach(el => el.addEventListener('play', () => {
   document.querySelectorAll('video, audio').forEach(other => { if (el!==other) other.pause() })
 }))
+
+// A saved link to one booklet opens its inside illustration.
+if (document.querySelector('.field-book')) {
+  const openBook = () => {
+    const book = document.getElementById(location.hash.slice(1))
+    if (!book?.classList.contains('field-book')) return
+    book.open = true
+    book.scrollIntoView({block:'start'})
+  }
+  openBook()
+  window.addEventListener('hashchange',openBook)
+}

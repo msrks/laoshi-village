@@ -16,6 +16,11 @@ python3 -m http.server --directory village/dist 8000
 
 ## 内容维护
 
+* 自然学校下的平民书馆沿用 `/cn/library/`。老市往事保留书馆的原话及入口、县志两页和封面。社区花园计划、自然观察折页、县志与访谈摘编由 `field-notes.mjs` 渲染。仅将可以公开的文件放入 `field/`。不要上传整份访谈笔记。
+* 五本折页完整 PDF 与封面、内页在 `field/`，手机上可直接左右滑动。原版的地图是往届节庆记录。
+* 公开议事页使用 `council/entry.mjs`、`entry.css`、`entry.js`，只在本页内存暂存草稿。登记、审批、提交、处理、申诉在独立试用服务中。链接仅传递 `#public`、`#private`、`#mine`。开放前应在核验工作台验证提醒收件、核验与回复权限，再同步更新首页与公开议事页的登记状态。
+
+
 * `navigation.mjs` 的同一份栏目清单用于桌面、手机导航和首页正文。`directory.mjs` 排版首页。
 * 社区组织架构和财务公示分别对应 `/cn/organization/` 和 `/cn/finance/`。在 `community.mjs` 维护当前成员、分工与村民代表，同时更新名单测试。保留 `village-voices.mjs` 中原公告的历史署名和日期。旧的 `about/#organization`、`about/#finance` 书签可继续使用。
 * 自然学校原版图文由 `school-page.mjs` 和同名样式生成。活动列表、原始课表和日期筛选由 `activity-list.mjs`、`activity-list.css` 和 `activity-list.js` 维护。

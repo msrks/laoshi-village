@@ -18,9 +18,11 @@ const groups=[
     ['announcements','社区公告','Community notices'],
     ['articles','村庄故事','Village stories'],
     ['ecology-diversity','自然生态','Natural environment']
-  ],matching:['history','library','salt-conservation-center']},
+  ],matching:['history','salt-conservation-center']},
   {id:'school',title:['自然学校','Nature school'],links:[
     ['nature-school','自然学校介绍','About the school'],
+    ['library','平民书馆','Pingmin Library'],
+    ['community-garden','社区花园计划','Community garden'],
     ['activities-at-nature-school','全部活动','All activities'],
     ['activities-at-nature-school','正在招募的活动','Open for registration','#recruiting',true],
     ['activities-at-nature-school','往期活动','Past activities','#past',true]
