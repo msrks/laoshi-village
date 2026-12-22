@@ -33,7 +33,7 @@ while (todo.length) {
   if(seen.has(from)) continue
   seen.add(from)
   const html=read(from.slice(root.length)+'index.html')
-  assert.equal((html.match(/<h1(?:\\s[^>]*)?>/g)||[]).length,1,from)
+  assert.equal((html.match(/<h1\b[^>]*>/g)||[]).length,1,from)
   assert.equal((html.match(/class="river">珠碧江<\/span>/g)||[]).length,1,from)
   assert(html.includes('laoshi-ink.woff" as="font"'),from)
   assert(html.includes('rel="canonical" href="'+from+'"'))
