@@ -21,7 +21,8 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
     <h2>${esc(id===first?t('新一批宅基地，先帮谁？','Who should get a homestead first?'):tr(name))}</h2><p>${esc(tr(examples[id]))}</p>
     <details><summary>${t('再想一想','More to consider')} ${icon('expand')}</summary><p>${esc(tr(prompt))}</p><p>${esc(tr(note))}</p></details>
   </section>`).join('')
-  const entry=(path,cn,en)=>`<a class="he-pilot" href="${pilot}${path?'#'+path:''}" rel="noopener noreferrer" target="_blank" data-pilot="${path}"${['public','private'].includes(path)?' hidden':''}>${t(cn,en)} ${icon('out')}</a>`
+  // Historical answers and receipts stay accessible in every draft mode.
+  const entry=(path,cn,en)=>`<a class="he-pilot" href="${pilot}${path?'#'+path:''}" rel="noopener noreferrer" target="_blank"${['mine','archive'].includes(path)?'':` data-pilot="${path}"${path?' hidden':''}`}>${t(cn,en)} ${icon('out')}</a>`
   const info=(id,label,content)=>`<details class="he-info" id="${id}"><summary>${label} ${icon('expand')}</summary><div>${content}</div></details>`
   const list=rows=>`<dl>${rows.map(([name,text])=>`<dt>${esc(tr(name))}</dt><dd>${esc(tr(text))}</dd>`).join('')}</dl>`
   const route=(key,label,scope)=>`<button type="button" data-route="${key}" aria-controls="he-writer" aria-pressed="false">

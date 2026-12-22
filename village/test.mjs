@@ -141,6 +141,10 @@ for (const lang of ['cn','en']){
   assert.equal(forum.split('class="hall-card"').length-1,6)
   for(const el of ['draft','appeal','covenant','response','privacy','topics']) assert(forum.includes('id="'+el+'"'))
   assert(forum.includes('pdf/council-guide.pdf') && forum.includes('hall.js'))
+  for(const route of ['mine','archive']){
+    const anchor=forum.match(/<a [^>]+>/g).find(tag=>tag.includes('href="https://laoshi-resident-trial.safarifang.chatgpt.site/#'+route+'"'))
+    assert(anchor&&!/data-pilot| hidden/.test(anchor),'Keep '+route+' visible while switching drafts')
+  }
   assert(!/<form[ >]|<input[ >]|member\.js|\/api\//.test(forum))
 }
 assert(!/fetch\(|sendBeacon|localStorage|sessionStorage|XMLHttpRequest/.test(read('hall.js')))
