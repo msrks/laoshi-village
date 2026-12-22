@@ -41,12 +41,32 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
     </div>
     <p class="agora-note">${t('首次参加需邀请码、本人手机验证及村民身份审核。','First-time participation requires an invitation, phone verification and village membership review.')}</p>
   </section>
-  <section class="agora-values" id="agora-values" aria-label="${t('我们共同遵守的原则','Shared commitments')}">
-    <div><span>01</span><h2>${t('敢于表达','Speak up')}</h2><p>${t('每个人都有表达的权利。可以赞成，也可以反对；提出问题，也同样重要。','Every person has a right to speak, agree, disagree and ask questions.')}</p></div>
-    <div><span>02</span><h2>${t('尊重彼此','Respect each other')}</h2><p>${t('认真听见不同的声音，对事不对人。观点可以交锋，尊严不容伤害。','Listen across differences. Challenge ideas, not people. Protect everyone’s dignity.')}</p></div>
-    <div><span>03</span><h2>${t('共同担当','Share responsibility')}</h2><p>${t('一起议事、一起判断、一起监督，让每个人的参与留下真实的改变。','Discuss, decide and hold ourselves accountable together. Make participation matter.')}</p></div>
+  <section class="agora-values" id="agora-values" aria-labelledby="agora-values-title">
+    <p class="agora-eyebrow">${t('我们在这里学习什么','WHAT WE PRACTICE HERE')}</p>
+    <h2 id="agora-values-title">${t('参与公共生活，从三件事开始。','Public life begins with three commitments.')}</h2>
+    <div class="agora-values-grid">
+    <div><span>01</span><h2>${t('敢于表达','Speak up')}</h2><p>${t('每个人都可以提问、建议、质疑和表达不同意见。','Every person has a right to speak, agree, disagree and ask questions.')}</p></div>
+    <div><span>02</span><h2>${t('尊重彼此','Respect each other')}</h2><p>${t('可以不同意别人的观点，但不贬低别人的人格。','Listen across differences. Challenge ideas, not people. Protect everyone’s dignity.')}</p></div>
+    <div><span>03</span><h2>${t('共同担当','Share responsibility')}</h2><p>${t('提出意见，也追问结果；参与决定，也关心落实。','Discuss, decide and hold ourselves accountable together. Make participation matter.')}</p></div>
+    </div>
   </section>`
-  const body=`${agora}<div class="he">
+  const body=`${agora}<section class="agora-enter" id="enter" aria-labelledby="agora-enter-title">
+  <p class="agora-eyebrow">${t('接下来，参与其中','TAKE PART')}</p>
+  <h2 id="agora-enter-title">${t('一个公共广场，不止于说话。','A public square is more than conversation.')}</h2>
+  <div class="agora-paths">
+    <a href="${pilot}" target="_blank" rel="noopener noreferrer"><strong>${t('参与讨论与查看回音','Join discussions and follow responses')} ${icon('arrow')}</strong><p>${t('已核验的村民可以表达意见、查看居民小组答复与公共问答档案。','Verified residents can share views and read responses and the public Q&A archive.')}</p></a>
+    <a href="#participation-guide"><strong>${t('阅读议事公约','Explore the ground rules')} ${icon('arrow')}</strong><p>${t('自由表达、相互尊重、程序公正，让不同意见都得到认真对待。','Freedom of expression, mutual respect, and a fair process for disagreement.')}</p></a>
+  </div>
+  <nav class="agora-shortcuts" aria-label="${t('其他入口','Other links')}">
+    <a href="${pilot}#public" target="_blank" rel="noopener noreferrer">${t('实名公开讨论','Public discussion')}</a>
+    <a href="${pilot}#private" target="_blank" rel="noopener noreferrer">${t('私下反映','Private feedback')}</a>
+    <a href="${pilot}#mine" target="_blank" rel="noopener noreferrer">${t('我的回音','My replies')}</a>
+    <a href="${pilot}#archive" target="_blank" rel="noopener noreferrer">${t('公共问答档案','Public Q&A archive')}</a>
+  </nav>
+</section>
+<details class="agora-guide" id="participation-guide">
+  <summary>${t('展开议事公约、注册说明及往期讨论参考资料','Read rules, registration details and earlier discussion materials')} ${icon('expand')}</summary>
+  <div class="he">
     <div class="he-top"><h2>${t('参与其中','Take part')}</h2><span>${t('试用版','Pilot')}</span></div>
     <p class="he-status">${t('首次登记需要邀请码。本页可写草稿，正式留言请登录议事厅。','New residents need an invitation. Draft here or sign in to submit a message.')}</p>
     <div class="he-main">
@@ -111,6 +131,6 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
         <p>${t('这里讨论规则，不办理宅基地申请，不是表决。议事厅核验不决定申请资格。没留言不算同意，也不算放弃。具体名额、费用、使用和处置条件，请居民小组向海头镇核实后另行公示。','This is a discussion, not an application or vote. Forum membership does not determine eligibility. Silence means neither consent nor waiver. Ask the residents’ group to check availability, charges and conditions with Haitou and publish the confirmed details.')}</p>
         ${laws.map(([cn,en,url])=>`<a class="he-link" target="_blank" rel="noreferrer" href="${esc(url)}">${t(cn,en)} ${icon('out')}</a>`).join('')}`)}
     </div>
-  </div>`
+  </div></details>`
   return {title,lead,picture:'meeting',body}
 }
