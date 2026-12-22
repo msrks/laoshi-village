@@ -113,8 +113,18 @@
   })
   window.addEventListener('pagehide', () => {drafts.clear();choose('')})
   window.addEventListener('hashchange',followBookmark)
+  // Open the optional information panel when visitors follow "Read the rules".
+  function openAgoraGuide() {
+    if (location.hash !== '#participation-guide') return
+    const guide = document.getElementById('participation-guide')
+    if (guide) guide.open = true
+    const covenant = document.getElementById('covenant')
+    if (covenant) covenant.open = true
+  }
+  window.addEventListener('hashchange',openAgoraGuide)
   showTopic(topic.value)
   root.querySelector('.he-switch').hidden = false
   root.querySelector('.he-routes').hidden = false
   followBookmark()
+  openAgoraGuide()
 })()
