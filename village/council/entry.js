@@ -90,18 +90,24 @@
     count()
     status(t('已清空本页所有草稿。','All drafts on this page were cleared.'))
   })
+  // Old links still lead to the relevant material after the entrance was simplified.
   function followBookmark() {
-    const target = id(location.hash.slice(1))
-    if (!target || !root.contains(target)) return
-    if (target.dataset.issue) showTopic(target.dataset.issue)
-    else if (target.matches('details')) target.open = true
-    else return
+    const hash = location.hash.slice(1)
+    let target = id(hash)
+    if (hash === 'participation-guide') target = id('covenant')
+    else if (hash === 'draft' || hash === 'topic-other') target = id('enter')
+    else if (hash === 'topics' || target?.dataset.issue) target = id('background')
+    if (!target || (target !== id('enter') && !root.contains(target))) return
+    if (target.matches('details')) {
+      id('participation-guide').open = true
+      target.open = true
+    }
     target.scrollIntoView({block:'start'})
   }
   const printButton = root.querySelector('[data-print]')
   printButton.hidden = false
   printButton.addEventListener('click', () => window.print())
-  const printSections = all('#covenant,#covenant details,#appeal')
+  const printSections = [id('participation-guide'),...all('#covenant,#covenant details,#appeal')]
   let expanded = []
   window.addEventListener('beforeprint', () => {
     expanded = printSections.filter(el => !el.open)
@@ -113,18 +119,15 @@
   })
   window.addEventListener('pagehide', () => {drafts.clear();choose('')})
   window.addEventListener('hashchange',followBookmark)
-  // Open the optional information panel when visitors follow "Read the rules".
-  function openAgoraGuide() {
-    if (location.hash !== '#participation-guide') return
-    const guide = document.getElementById('participation-guide')
-    if (guide) guide.open = true
-    const covenant = document.getElementById('covenant')
-    if (covenant) covenant.open = true
-  }
-  window.addEventListener('hashchange',openAgoraGuide)
+  // Clicking the same fragment twice does not trigger another hashchange.
+  document.querySelector('.agora-paths a[href="#participation-guide"]').addEventListener('click',event => {
+    if (location.hash === '#participation-guide' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault()
+      followBookmark()
+    }
+  })
   showTopic(topic.value)
   root.querySelector('.he-switch').hidden = false
   root.querySelector('.he-routes').hidden = false
   followBookmark()
-  openAgoraGuide()
 })()

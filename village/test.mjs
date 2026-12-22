@@ -140,6 +140,13 @@ for (const lang of ['cn','en']){
   const forum = read(lang+'/forum/index.html')
   assert(forum.includes('class="agora-hero"') && forum.includes('id="agora-values"'),'Agora introduction missing in '+lang)
   assert(forum.includes(lang==='cn'?'让每个人都有声音':'A voice for everyone'),'Agora mission missing in '+lang)
+  const welcome=forum.split('<details class="agora-guide"')[0]
+  const square=lang==='cn'?'村里的事，人人有份。':'Everyone in Laoshi has a say.'
+  const home=read(lang==='cn'?'index.html':'en/index.html').split('id="home-forum"')[1].split('</section>')[0]
+  assert(home.includes(square) && welcome.includes(square),'Use the public square invitation in both places')
+  assert(!/宅基地|居住困难|homestead|housing need|选议题|Choose a topic/i.test(home+welcome),'No preset issues in the introduction or homepage')
+  assert(welcome.includes(lang==='cn'?'学做公民':'learn to be citizens') && welcome.includes('class="agora-photo"'))
+  assert(forum.includes('<div class="he-main" hidden>'),'Keep the retired draft interface out of the page even without CSS')
   assert(!forum.includes('议事厅的一句约定'),'Removed green quote returned in '+lang)
   assert(forum.includes('id="agora-enter-title"') && forum.includes('class="agora-paths"'),'Missing approved participation paths in '+lang)
   assert(forum.includes('id="participation-guide"') && forum.includes('class="agora-guide"'),'Earlier detailed guidance should be optional in '+lang)

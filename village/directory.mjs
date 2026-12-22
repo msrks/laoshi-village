@@ -18,17 +18,16 @@ export function directory(groups,ways,{t,href,icon,img,link}){
     school:['crab','让“村”, 成为一所学校。','Let the village become a school.'],
     festival:['festival','古酸豆树下，乡亲和来客同吃一桌村席。','Neighbours and visitors share a meal under the old tamarinds.'],
     service:['salt','每届居民小组和乡亲们做了什么，还有哪些事要接着做？','What did each group do with its neighbours, and what work remained?'],
-    forum:['meeting','新一批宅基地怎么分？可以实名公开讨论，也可以私下反映。','How should homesteads be allocated? Speak to the village or share a concern privately.']
+    forum:['meeting','村里的事，人人有份。哪怕只有你一个人不同意，大家也要听你把话说完。','Everyone in Laoshi has a say. Even if you’re the only one who disagrees, we’ll hear you out.']
   }
   const panel=({id,title,links=[],direct})=>{
     const [photo,cn,en]=feature[id]
     const dest=direct||links[0][0]
     const extra=id==='service'?link('salt-154/wu-donglian',t('听吴冬莲口述“8·20”','Hear Wu Donglian’s story'),'',icon('arrow')):''
-    const items=direct?[[direct,'选议题、查回复','Choose a topic or check replies']]:links
+    const items=direct?[[direct,'走进议事厅','Visit the assembly']]:links
     return `<section class="home-story" aria-labelledby="home-${id}">
       <a class="home-picture" href="${href(dest)}"><div>${img(photo,'text',false)}</div>
       <h2 id="home-${id}">${t(...title)}</h2></a>
-      ${direct?`<span class="preparing">${t('试用版 · 凭邀请登记','Pilot · Invitation only')}</span>`:''}
       <p>${t(cn,en)}</p>
       <div class="home-links">${items.map(open).join('')}${extra}</div>
     </section>`
