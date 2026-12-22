@@ -142,3 +142,9 @@
 }
 @media(prefers-reduced-motion:reduce){.agora-guide>summary svg{transition:none}}
 @media print{.agora-enter,.agora-values,.agora-guide>summary{display:none!important}.agora-guide{border:0}}
+
+/* The legacy draft and six example prompts are kept in source history;
+   visitors use the actual resident portal, and expanded help shows rules only. */
+.agora-values>.agora-values-grid{display:grid;padding:0;border:0;background:none;min-height:0}
+.agora-guide .he-top,.agora-guide .he-status,.agora-guide .he-main{display:none!important}
+.agora-guide .he-help{border-top:0}
