@@ -33,7 +33,7 @@ while (todo.length) {
   if(seen.has(from)) continue
   seen.add(from)
   const html=read(from.slice(root.length)+'index.html')
-  assert.equal((html.match(/<h1>/g)||[]).length,1,from)
+  assert.equal((html.match(/<h1(?:\\s[^>]*)?>/g)||[]).length,1,from)
   assert.equal((html.match(/class="river">珠碧江<\/span>/g)||[]).length,1,from)
   assert(html.includes('laoshi-ink.woff" as="font"'),from)
   assert(html.includes('rel="canonical" href="'+from+'"'))
@@ -138,6 +138,9 @@ console.log('Verified both term records, all seven written sources, public PDF l
 
 for (const lang of ['cn','en']){
   const forum = read(lang+'/forum/index.html')
+  assert(forum.includes('class="agora-hero"') && forum.includes('id="agora-values"'),'Agora introduction missing in '+lang)
+  assert(forum.includes(lang==='cn'?'让每个人都有声音':'A voice for everyone'),'Agora mission missing in '+lang)
+  assert(!forum.includes('议事厅的一句约定'),'Removed green quote returned in '+lang)
   assert.equal(forum.split('class="hall-card"').length-1,6)
   for(const el of ['draft','appeal','covenant','response','privacy','topics']) assert(forum.includes('id="'+el+'"'))
   assert(forum.includes('pdf/council-guide.pdf') && forum.includes('hall.js'))
