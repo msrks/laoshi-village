@@ -1,0 +1,28 @@
+name: Build Laoshi Cloudflare upload package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and verify site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current main branch
+        uses: actions/checkout@v4
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build site, run tests, and package Cloudflare files
+        run: python3 village/package.py
+      - name: Upload validated package
+        uses: actions/upload-artifact@v4
+        with:
+          name: laoshivillage-cloudflare-release
+          path: village/laoshivillage-cloudflare.zip
+          retention-days: 14
+          if-no-files-found: error
