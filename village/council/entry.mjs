@@ -12,9 +12,9 @@ const examples={
   fairness:['名单上少了一户，或者打分算错了。找谁核对，几天内应该有答复？','If a family is left off a list or gets the wrong score, who should check it and how soon should they reply?']
 }
 
-export function publicHall({t,tr,esc,base,link,icon,img}){
+export function publicHall({t,tr,esc,base,link,icon}){
   const title=tr(hallName)
-  const lead=t('老市人的公共广场。让每个人都有声音，让村庄因参与而更有力量。我们平等议事，听各方的理由，凭事实判断怎样才公道。','Laoshi’s public square. A voice for everyone. We meet as equals, weigh the facts, decide what’s fair and work together for our village.')
+  const lead=t('让每个人都有声音，让村庄因参与而更有力量。','A voice for everyone. A stronger village through participation.')
   const other=t('其他村务','Other village matters')
   const choices=items.map(([id,category])=>`<option value="${id}"${id===first?' selected':''}>${esc(tr(category))}</option>`).join('')
   const questions=items.map(([id,,name,prompt,note])=>`<section class="hall-card" id="topic-${id}" data-issue="${id}">
@@ -28,22 +28,18 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
   const route=(key,label,scope)=>`<button type="button" data-route="${key}" aria-controls="he-writer" aria-pressed="false">
     <span><strong>${label}</strong><small>${scope}</small></span>${icon('next')}</button>`
   const agora=`<section class="agora-hero" aria-labelledby="agora-title">
-    <div class="agora-intro">
-      <p class="agora-kicker">${t('老市人的公共广场','Laoshi’s public square')} <span lang="en">Agora</span></p>
-      <h1 id="agora-title">${t('老市议事厅','Laoshi Assembly')}</h1>
-      <p class="agora-subtitle">${t('村里的事，人人有份。','Everyone in Laoshi has a say.')}</p>
-      <p>${t('我们围坐议事，彼此平等。哪怕只有你一个人不同意，大家也要听你把话说完。','We sit down together as equals. Even if you’re the only one who disagrees, we’ll hear you out.')}</p>
-      <p>${t('听各方的理由，凭事实判断怎样才公道。<span>商量好的事，一起办，互相监督。</span><span>我们就这样学做公民。</span>','We hear each side and weigh the facts to decide what’s fair. We act on our decisions together and hold one another accountable. That’s how we learn to be citizens.')}</p>
-      <p class="agora-conviction">${t('我的声音有分量，我们一起有力量。','My voice matters. Together, we can make a difference.')}</p>
-      <div class="agora-actions">
-        <a class="agora-primary" href="${pilot}" target="_blank" rel="noopener noreferrer">${t('村民进入议事厅','Resident sign-in')} ${icon('out')}</a>
-        <a class="agora-secondary" href="#agora-values">${t('我们的约定','Our commitments')} ${icon('arrow')}</a>
-      </div>
-      <p class="agora-note">${t('首次参加需邀请码、本人手机验证及村民身份审核。','New participants need an invitation, phone verification and confirmation of village membership.')}</p>
+    <p class="agora-kicker">${t('老市人的公共广场 · AGORA','A PUBLIC SQUARE · AGORA')}</p>
+    <h1 id="agora-title">${t('老市议事厅','Laoshi Assembly')}</h1>
+    <p class="agora-subtitle">${t('让每个人都有声音，<span>让村庄因参与而更有力量。</span>','A voice for everyone. <span>A stronger village through participation.</span>')}</p>
+    <p>${t('一个村庄，不只是我们共同生活的地方，也是我们学习如何共同生活的地方。','A village is more than a place where we live. It is where we learn how to live together.')}</p>
+    <p>${t('在这里，我们自由表达，平等讨论，认真倾听不同的声音；一起面对问题，一起作出决定，也一起承担责任。','Here we speak freely, meet as equals, listen across differences, face problems together, make decisions together, and share responsibility.')}</p>
+    <p>${t('我们相信，每个人都有参与公共事务的能力。一个村庄真正的力量，不来自少数人的决定，而来自每一个人的参与、彼此尊重和共同协作。','We believe everyone has the capacity to take part in public life. A village draws its strength not from the decisions of a few, but from everyone’s participation, mutual respect and cooperation.')}</p>
+    <p class="agora-conviction">${t('从老市开始，让自治成为生活，<span>让参与成为习惯。</span>','Let self-governance become part of everyday life. Let participation become a habit—starting in Laoshi.')}</p>
+    <div class="agora-actions">
+      <a class="agora-primary" href="${pilot}" target="_blank" rel="noopener noreferrer">${t('村民进入议事厅','Residents: enter the assembly')} ${icon('out')}</a>
+      <a class="agora-secondary" href="#agora-values">${t('了解我们的约定','Our shared commitments')} ${icon('arrow')}</a>
     </div>
-    <figure class="agora-photo">${img('meeting','cover')}
-      <figcaption>${t('老市村民围坐议事','Neighbours in discussion, Laoshi Village')}</figcaption>
-    </figure>
+    <p class="agora-note">${t('首次参加需邀请码、<span>本人手机验证及村民身份审核。</span>','First-time participation requires an invitation, phone verification and village membership review.')}</p>
   </section>
   <section class="agora-values" id="agora-values" aria-labelledby="agora-values-title">
     <h2 id="agora-values-title">${t('参与公共生活，从三件事开始。','Public life begins with three commitments.')}</h2>

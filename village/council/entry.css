@@ -89,29 +89,21 @@
 }
 
 /* The village square. Keep rules and operational details after the invitation. */
-.agora-hero,.agora-values,.agora-enter,.agora-guide{max-width:1100px;margin-inline:auto}
-.agora-hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(30px,4.6vw,76px);align-items:center;margin-bottom:clamp(34px,5vw,74px)}
-.agora-intro{min-width:0}
-.agora-kicker{display:flex;align-items:center;gap:11px;color:#5b6656;letter-spacing:.1em;font-size:14px;font-weight:600}
-.agora-kicker span{display:flex;align-items:center;gap:11px;text-transform:uppercase;font-size:12px;letter-spacing:.18em;color:#876332}
-.agora-kicker span:before{content:'';width:33px;height:1px;background:#b3996b}
-.agora-hero h1{font-size:clamp(40px,5vw,68px);line-height:1.22;margin:10px 0 17px}
-.agora-hero h1:lang(en){font-size:clamp(38px,4.7vw,62px)}
-.agora-intro>p:not([class]){font-size:clamp(17px,1.4vw,19px);line-height:1.85;margin-top:10px;text-wrap:pretty}
-@media(max-width:354px){.agora-intro>p:not([class]):lang(zh){text-wrap:balance}}
-@media(min-width:355px) and (max-width:540px){.agora-intro>p:not([class]):lang(zh) span{display:block}}
-.agora-subtitle,.agora-conviction{font-size:clamp(19px,1.7vw,23px);font-weight:650;color:#17483b;line-height:1.55;text-wrap:balance}
-.agora-conviction{margin-top:15px}
-.agora-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
-.agora-actions a{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:46px;padding:10px 19px;border-radius:4px;font-weight:600}
-.agora-primary{background:#214c3e;color:white}
-.agora-secondary{border:1px solid #8da496;color:#214c3e}
+.agora-hero{box-sizing:border-box;margin:0 auto 36px;max-width:1100px;padding:clamp(30px,6vw,76px) clamp(20px,5vw,64px);background:linear-gradient(120deg,#eaf0e7 0%,#f7f2e9 68%,#eee7d9 100%);color:#263f34;border-radius:5px}
+.agora-hero .agora-kicker{letter-spacing:.17em;color:#536c5b;text-transform:uppercase;font-size:13px;font-weight:650;margin:0 0 16px}
+.agora-hero h1{font-size:clamp(40px,6.8vw,75px);line-height:1.17;letter-spacing:.03em;margin:0 0 15px;color:#203c32}
+.agora-hero .agora-subtitle{font-size:clamp(21px,3vw,31px);font-weight:650;line-height:1.55;margin:0 0 30px;color:#173f32}
+.agora-hero .agora-subtitle span{display:block}
+.agora-hero>p:not(.agora-kicker):not(.agora-subtitle):not(.agora-note):not(.agora-conviction){font-size:clamp(16px,1.8vw,19px);max-width:780px;line-height:1.95;margin:0 0 15px}
+.agora-hero .agora-conviction{font-size:clamp(17px,2vw,21px);font-weight:700;margin:24px 0 25px;color:#174333}
+.agora-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:9px}
+.agora-actions a{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:46px;padding:10px 20px;border-radius:4px;font-weight:650;text-decoration:none}
+.agora-primary{background:#214c3e;color:#fff}
+.agora-secondary{border:1px solid #8da496;color:#214c3e;background:rgba(255,255,255,.6)}
+.agora-hero .agora-note{font-size:14px;color:#52695d;margin:12px 0 0}
 .agora-primary:hover{background:#153b31}
 .agora-secondary:hover{background:#edf2eb}
-.agora-note{font-size:14px;color:var(--fade);margin-top:12px}
-.agora-photo{min-width:0}
-.agora-photo img{width:100%;height:auto;border-radius:3px}
-.agora-photo figcaption{font-size:14px;color:var(--fade);padding-top:9px;text-align:left}
+.agora-values,.agora-enter,.agora-guide{max-width:1100px;margin-inline:auto}
 .agora-values{margin-bottom:clamp(32px,4vw,54px);border-top:1px solid var(--rule);padding-top:clamp(30px,4vw,50px)}
 .agora-values>h2,.agora-enter>h2{font-size:clamp(24px,3.2vw,36px);line-height:1.45;font-weight:650;margin:0 0 22px;text-wrap:balance}
 .agora-values-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -134,8 +126,7 @@
 .agora-guide .he{margin:15px auto 20px}
 .agora-guide:target{scroll-margin-top:26px}
 @media(max-width:960px){
- .agora-hero{grid-template-columns:1fr;max-width:700px;gap:24px}
- .agora-photo img{aspect-ratio:1.68;object-fit:cover;object-position:center 53%}
+ .agora-hero{max-width:700px;margin-bottom:25px}
  .agora-values,.agora-enter,.agora-guide{max-width:700px}
  .agora-values-grid,.agora-paths{grid-template-columns:1fr;gap:10px}
  .agora-values-grid>div{min-height:0;padding:17px 19px}
@@ -145,15 +136,15 @@
  .agora-shortcuts{gap:2px 19px}
 }
 @media(max-width:540px){
- .agora-hero h1{margin-block:8px 14px}
- .agora-kicker{font-size:13px}
- .agora-kicker:lang(en){letter-spacing:.04em}
- .agora-kicker span:before{width:20px}
- .agora-actions{gap:9px;margin-top:20px}
+ .agora-hero{padding:26px clamp(14px,4.3vw,22px)}
+ .agora-hero .agora-kicker:lang(en){letter-spacing:.08em}
+ .agora-hero .agora-subtitle{margin-bottom:20px;font-size:clamp(18px,5.7vw,21px)}
+ .agora-hero>p:not([class]):lang(zh),.agora-hero .agora-note{text-wrap:balance}
+ .agora-hero .agora-conviction{margin:20px 0}
+ .agora-hero .agora-conviction span,.agora-hero .agora-note span{display:inline-block}
+ .agora-actions{gap:9px}
  .agora-actions a{flex:auto;font-size:15px;padding:10px 9px;gap:5px}
- .agora-note{line-height:1.6}
- .agora-photo img{aspect-ratio:1.5}
- .agora-conviction:lang(zh){font-size:clamp(16px,4.9vw,20px)}
+ .agora-hero .agora-note{line-height:1.6}
  .agora-values>h2{font-size:clamp(20px,5.55vw,27px)}
 }
 @media(prefers-reduced-motion:reduce){.agora-guide>summary svg{transition:none}}
