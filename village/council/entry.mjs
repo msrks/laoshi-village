@@ -14,7 +14,7 @@ const examples={
 
 export function publicHall({t,tr,esc,base,link,icon,img}){
   const title=tr(hallName)
-  const lead=t('新一批宅基地怎么分？也欢迎谈村里的其他事。登记暂未开放。可以先写草稿，暂不收件。','How should new homesteads be allocated? Other village matters are welcome too. You can draft a comment here. Check the pilot site for registration status.')
+  const lead=t('新一批宅基地怎么分？也欢迎谈村里的其他事。凭邀请登记，核验后可参与讨论、查阅公共问答档案。','How should new homesteads be allocated? Other village matters are welcome too. Join by invitation. Verified residents can take part and read the village Q&A archive.')
   const other=t('其他村务','Other village matters')
   const choices=items.map(([id,category])=>`<option value="${id}"${id===first?' selected':''}>${esc(tr(category))}</option>`).join('')
   const questions=items.map(([id,,name,prompt,note])=>`<section class="hall-card" id="topic-${id}" data-issue="${id}">
@@ -28,7 +28,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
     <span><strong>${label}</strong><small>${scope}</small></span>${icon('next')}</button>`
   const body=`<div class="he">
     <div class="he-top"><h1>${title}</h1><span>${t('试用版','Pilot')}</span></div>
-    <p class="he-status">${t('登记暂未开放。可以先写草稿，暂不收件。','Registration is closed. You can draft here without submitting.')}</p>
+    <p class="he-status">${t('首次登记需要邀请码。本页可写草稿，正式留言请登录议事厅。','New residents need an invitation. Draft here or sign in to submit a message.')}</p>
     <div class="he-main">
       <div id="topics">
         <div class="he-switch" hidden>
@@ -61,17 +61,18 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
             <button id="clear-opinion" type="button">${t('清空全部草稿','Clear all drafts')}</button>
           </div>
         </div>
-        <div class="he-trial">${entry('','查看村民试用入口','View the pilot site')}${entry('public','进入实名公开讨论','Open village discussion')}${entry('private','进入私下反映','Open private feedback')}${entry('mine','我的记录','My records')}</div>
+        <div class="he-trial">${entry('','村民登录与邀请登记','Resident sign-in and registration')}${entry('public','进入实名公开讨论','Open village discussion')}${entry('private','进入私下反映','Open private feedback')}${entry('mine','我的回音','My replies')}${entry('archive','公共问答档案','Village Q&A archive')}</div>
       </section>
     </div>
     <div class="he-help">
-      ${info('response',t('我的记录 · 小组怎么回复？','My records · How will the group respond?'),`
-        <p>${t('开放后，进入试用入口选议题。没有对应议题时，选“其他村务”。在“我的记录”看正式留言的进度、答复或退回理由。私下反映的答复只回给本人。这里的草稿没有提交，不会出现在记录里。','Once open, choose a topic on the pilot site. Use Other village matters if no topic fits. Check My records for updates, replies or reasons for a return. Only the sender receives a private reply. Local drafts are not submitted and will not appear there.')}</p>
+      ${info('response',t('我的回音 · 小组怎么回复？','My records · How will the group respond?'),`
+        <p>${t('登录后，进入议事厅选议题。没有对应议题时，选“其他村务”。在“我的回音”看正式留言的进度、答复或退回理由。私下反映的答复只回给本人。这里的草稿没有提交，不会出现在记录里。','After signing in, choose a topic. Use Other village matters if no topic fits. Check My records for updates, replies or reasons for a return. Only the sender receives a private reply. Local drafts are not submitted and will not appear there.')}</p>
         <p>${t('建议议题结束后 10 个工作日内，小组公布不同意见，包括少数人的意见。哪些采纳了？哪些没采纳，为什么？还要核实的事，由谁跟进，哪天再回话？只说事情，不透露谁家反映了什么。','Within ten working days of closing a topic, the group should summarise views, including minority opinions, what was adopted or declined and why. For unresolved matters, name a responsible role and the next update date. Do not identify households.')}</p>`)}
       ${info('privacy',t('怎么注册？谁能看见我的话？','How do I register? Who can read my words?'),`
-        <p>${t('试点使用境外托管。开放后，先了解姓名、手机号和留言在境外处理和存储的安排，单独同意后再登记。用真实姓名和本人手机号注册，由管理员人工核对本村村民身份。通过后才能看村内留言、发言和查回复。','The pilot is hosted outside mainland China. Once open, review and separately consent to overseas processing and storage of your name, mobile number and messages before registering. Use your real name and phone number. An administrator checks village membership before you can read discussions, comment or see replies.')}</p>
+        <p>${t('试点使用境外托管。请先了解姓名、手机号和留言在境外处理和存储的安排，单独同意后再登记。用真实姓名和本人手机号注册，由管理员人工核对本村村民身份。通过后才能看村内留言、发言和查回复。','The pilot is hosted outside mainland China. Review and separately consent to overseas processing and storage of your name, mobile number and messages before registering. Use your real name and phone number. An administrator checks village membership before you can read discussions, comment or see replies.')}</p>
         <p>${t('注册提醒邮件只含随机申请编号和登录审核入口，不含姓名、联系方式或留言。审核人在登录后核对资料。网站不收身份证照片、宅基地证件或家庭证明。','Email alerts contain only a random application number and a review link requiring sign-in. They omit names, contact details and comments. Do not send ID photos, property documents or family records.')}</p>
         <p>${t('每条意见单独选。实名公开讨论要再确认署名，初审通过后仅向已核验村民显示姓名和原话。手机号不公开。别人仍可能截图。','Choose a readership for each message. Separately confirm your signature for each village discussion post. After review, only verified villagers see the name and words, never the phone number. Screenshots remain possible.')}</p>
+        <p>${t('本轮登记及一般意见从申请起保留 30 天。本人可另行同意将署名提问、小组答复和进展永久保存到村内公共问答档案，登记到期后仍可查。仅限已核验村民查阅，可撤回归档。','Registration and ordinary messages are kept for 30 days from registration. You may separately opt in to keeping your signed question, reply and updates indefinitely for verified residents. You may later withdraw this permission.')}</p>
         <p>${t('私下反映也要实名。只有本人和指定经办人可见姓名与原话，首批只有 1 名经办人。不得擅自改成公开留言。','Private messages also require a real name. Only you and authorised handlers can read your name and original message. Initially there is one handler. A private message must not be turned into a public post.')}</p>`)}
       ${info('covenant',t('发言公约 · 不同意见也要留下','Discussion rules · Protect disagreement'),`
         <p>${t('公约草案。可以质疑干部和账目，不能骂人、曝光隐私、威胁或报复。说清哪件事有问题，只提问也可以。','Draft rules. Question officials and accounts. No insults, exposure of private information, threats or retaliation. Say what concerns you. A question alone is enough.')}</p>
@@ -80,7 +81,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
       ${info('appeal',t('违规怎么处理？不服怎么办？','How do decisions and appeals work?'),`
         <p>${t('以下是建议办法。初审拟在 2 个工作日内完成。处理看行为，不看立场或举报次数。发现违规，可选“其他村务”私下告知经办人，说明是哪一条。退回、隐藏或限言都要说明哪句话、违反哪条、理由和期限。','Proposed process. Aim to review within two working days. Judge behaviour, not opinions or report counts. To report a post, identify it in a private message under Other village matters. Explain the passage, rule, reasons and duration for any restriction or return.')}</p>
         ${list(levels)}
-        <p>${t('对退回、隐藏有异议？在“我的记录”找到原留言，点“对这条处理提出申诉”。试用期内每条可申诉一次，由另一人线下复核，再由管理员记录结果。建议 7 天内提出，逾期或限言中也可申诉。拟在 2 个工作日内确认收件，7 个工作日内说明复核结果，延期先说明理由与新日期。误判要纠正。','For a returned or hidden post, choose Appeal in My records. Each allows one appeal during the pilot. Another person reviews it offline and the administrator records the outcome. Explain why you disagree, ideally within seven days. Late appeals and appeals during a restriction are allowed. Aim to acknowledge within two working days and explain the outcome within seven. Explain any delay and give a new date. Correct mistakes.')}</p>
+        <p>${t('对退回、隐藏有异议？在“我的回音”找到原留言，点“对这条处理提出申诉”。试用期内每条可申诉一次，由另一人线下复核，再由管理员记录结果。建议 7 天内提出，逾期或限言中也可申诉。拟在 2 个工作日内确认收件，7 个工作日内说明复核结果，延期先说明理由与新日期。误判要纠正。','For a returned or hidden post, choose Appeal in My records. Each allows one appeal during the pilot. Another person reviews it offline and the administrator records the outcome. Explain why you disagree, ideally within seven days. Late appeals and appeals during a restriction are allowed. Aim to acknowledge within two working days and explain the outcome within seven. Explain any delay and give a new date. Correct mistakes.')}</p>
         <p>${t('原处理人、被投诉人和有利害关系的人要回避。无法登录或没有合适的复核人，可向新市居委会或海头镇书面反映，要求回执。宅基地资格或分配异议另按正式公示渠道办理。','The original decision maker, anyone complained about and anyone with a conflict must step aside. If you cannot sign in or no independent reviewer is available, write to Xinshi Residents’ Committee or Haitou Town and request a receipt. Use the official notice procedure for housing decisions.')}</p>`)}
       ${info('offline',t('不会上网，能当面说吗？','Can I speak in person?'),`
         <p>${t('可以向居民小组当面反映，也可以先用纸写。请人代记时，先征得本人同意，再读给本人听，确认意思没有变。交单前向小组确认收件人和地点。','Speak to the residents’ group or write your view on paper. Anyone helping should ask permission, read the note back and confirm its meaning. Check the recipient and location with the group first.')}</p>

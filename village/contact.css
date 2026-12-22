@@ -40,3 +40,32 @@ html[lang=en] .v-consent{margin-right:.35em}
   .v-send{width:100%}
 }
 @media print{.v-message,.v-topic,.v-top{display:none!important}}
+
+/* The guestbook fits beside the form on desktop and follows it on a phone. */
+.v-message{grid-template-rows:auto 1fr;row-gap:18px;align-items:start}
+.v-message .v-panel{grid-column:2;grid-row:1/3;min-width:0}
+.v-form .v-public-choice label{display:flex;align-items:flex-start;gap:10px;line-height:1.6;font-weight:550;cursor:pointer}
+.v-public-choice input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--leaf)}
+.v-public-choice p{font-size:14px;line-height:1.65;font-weight:400;color:#486259;margin:4px 0 0 30px}
+.visitor-book[hidden],.visitor-nav[hidden]{display:none!important}
+.visitor-book{min-width:0;border:1px solid #c2d5c7;border-radius:15px;color:#174c3e;background:#f5f8f0;padding:16px 19px;align-self:start}
+.visitor-book-head,.visitor-nav{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.visitor-book .visitor-book-head h3{font:650 21px/1.45 var(--serif,serif);letter-spacing:.04em;margin:0}
+.visitor-day,.visitor-num{font-size:14px;font-variant-numeric:tabular-nums;color:#486256}
+.visitor-page{height:11em;font-size:16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;line-height:1.65;margin-top:11px;border-top:1px solid #d2e1d5}
+.visitor-page>div{padding:10px 3px 8px 0;display:flex;align-items:baseline;gap:12px}
+.visitor-page>div+div{border-top:1px solid #d2e1d5}
+.visitor-page strong{flex:none;font-size:15px;color:#774d1c}
+.visitor-page>div+div strong{color:#195244}
+.visitor-book .visitor-page p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit;line-height:1.65;color:#203c33}
+.visitor-nav{justify-content:flex-start;gap:7px;margin-top:6px;border-top:1px solid #cddbd0;padding-top:6px}
+.visitor-nav button{height:44px;min-width:44px;background:transparent;border:1px solid #bdcfc2;border-radius:28px;color:#195244;font-size:20px;cursor:pointer}
+.visitor-nav button.visitor-play{font-size:14px;padding-inline:10px;margin-left:auto}
+.visitor-nav button:hover{background:#e0eadf}
+.visitor-book :focus-visible{outline:3px solid #9b640e;outline-offset:1px}
+@media(max-width:850px){
+ .v-message{grid-template-rows:auto auto auto;gap:18px}
+ .v-message .v-panel{grid-column:1;grid-row:2}
+ .visitor-book{grid-row:3;padding:15px}
+}
+@media(prefers-reduced-motion:no-preference){.visitor-page.enter{animation:visitorIn .3s ease-out}@keyframes visitorIn{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}}

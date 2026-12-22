@@ -1,4 +1,4 @@
-// Private contact is separate from the forum. No message or contact details in URLs or storage.
+// Private by default. Only voluntary website questions go to the separate guestbook.
 ;(()=>{
   const section=document.getElementById('contact')
   const form=section?.querySelector('.v-form')
@@ -28,6 +28,86 @@
   for (const panel of document.querySelectorAll('.join-route')) {
     panel.addEventListener('toggle',()=>{if(panel.open)choose(panel.id)})
   }
+  const guestApi='/api/visitor-qa'
+  const book=section.querySelector('.visitor-book')
+  const showPublic=field('visitorPublic')
+  let guestRequest=null
+  const makeId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+  async function sendQuestion(data){
+    const mark=JSON.stringify([data.topic,data.message])
+    if(guestRequest?.mark!==mark)guestRequest={mark,id:makeId()}
+    const res=await fetch(guestApi,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',
+      headers:{'Content-Type':'application/json','X-Website-Question':'1'},
+      body:JSON.stringify({topic:data.topic,body:data.message,website:'',requestId:guestRequest.id,consent:'visitor-web-v1'}),
+      signal:AbortSignal.timeout(18000)})
+    const result=await res.json()
+    if(!res.ok||result.received!==true||!/^[A-F0-9]{10}$/.test(result.receipt))return {code:res.status}
+    return {receipt:result.receipt}
+  }
+  function visitorBook(){
+    const pick=name=>book.querySelector('.visitor-'+name)
+    const page=pick('page'),play=pick('play'),nav=pick('nav')
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    let paused=!!reduced?.matches,hovered=false,timer=null,index=0,waiting=false,nextPage=0,hasMore=false
+    const items=[]
+    function schedule(){
+      clearInterval(timer)
+      play.textContent=paused?t('继续轮播','Play'):t('暂停轮播','Pause')
+      page.setAttribute('aria-live',paused?'polite':'off')
+      if(!paused&&!hovered&&!document.hidden&&items.length>1)timer=setInterval(()=>move(1),12000)
+    }
+    function draw(){
+      if(!items.length)return
+      const item=items[index]
+      pick('q').textContent=item.question
+      pick('a').textContent=item.answer
+      pick('day').textContent=new Intl.DateTimeFormat(t('zh-CN','en-US'),{timeZone:'Asia/Shanghai',year:'numeric',month:'short',day:'numeric'}).format(item.published)
+      pick('num').textContent=String(index+1)+' / '+items.length+(hasMore?'+':'')
+      nav.hidden=items.length===1&&!hasMore
+      book.hidden=false
+      page.scrollTop=0
+      page.classList.remove('enter')
+      void page.offsetWidth
+      page.classList.add('enter')
+      schedule()
+    }
+    async function more(){
+      if(waiting)return
+      waiting=true
+      try{
+        const response=await fetch(guestApi+'?page='+nextPage,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
+        if(!response.ok)throw Error()
+        const data=await response.json()
+        if(!Array.isArray(data.items))throw Error()
+        for(const p of data.items){
+          if(typeof p.question==='string'&&typeof p.answer==='string'&&Number.isSafeInteger(p.published)&&
+           !items.some(i=>i.published===p.published&&i.question===p.question))items.push(p)
+        }
+        nextPage++
+        hasMore=data.more===true
+      }catch{ /* A missing guestbook never blocks the private contact form. */ }
+      finally{waiting=false}
+    }
+    async function move(by){
+      if(waiting||!items.length)return
+      if(by===1&&index===items.length-1&&hasMore)await more()
+      index=(index+by+items.length)%items.length
+      draw()
+    }
+    const pause=()=>{paused=true;schedule()}
+    for(const [key,dir] of [['back',-1],['next',1]])pick(key).onclick=()=>{pause();move(dir)}
+    play.onclick=()=>{paused=!paused;hovered=false;schedule()}
+    book.addEventListener('mouseenter',()=>{hovered=true;schedule()})
+    book.addEventListener('mouseleave',()=>{hovered=false;schedule()})
+    book.addEventListener('focusin',e=>{if(e.target!==play)pause()})
+    page.addEventListener('scroll',()=>{if(page.scrollTop>0)pause()})
+    page.addEventListener('touchstart',pause,{passive:true})
+    document.addEventListener('visibilitychange',schedule)
+    reduced?.addEventListener?.('change',e=>{if(e.matches)pause()})
+    window.addEventListener('pagehide',()=>clearInterval(timer))
+    more().then(draw)
+  }
+  let bookLoaded=false
   let busy=false, ready=false, formId=null, lastSent=0
   const request=async()=>{
     const ac=new AbortController()
@@ -61,7 +141,8 @@
     try{
       const label=topic.selectedOptions[0].dataset.label
       const payload={
-        _subject:'【老市村网站留言】'+label,
+        _subject:(data.receipt?'【访客申请公开 · '+data.receipt+'】':'【老市村网站留言】')+label,
+        ...(data.receipt?{receipt:data.receipt,desk:'https://laoshi-review-desk.safarifang.chatgpt.site/'}:{}),
         _url:'https://www.laoshivillage.org/cn/contact/',_template:'table',
         name:data.name||'未填写',...data.reply,message:data.message,_honey:''
       }
@@ -80,6 +161,7 @@
   async function activate(){
     if(ready)return
     ready=true
+    if(book&&!bookLoaded){bookLoaded=true;visitorBook()}
     wait.hidden=true
     feedback(t('正在连接留言服务…','Connecting…'))
     try{
@@ -119,7 +201,8 @@
       message:field('message').value.trim(),website:field('website').value,consent:field('consent').checked}
     if(!data.reply){field('reply').setCustomValidity(t('请填写有效的邮箱或手机号。境外手机号请加国家或地区区号，如 +1。','Enter an email or mobile number. Include the country code (e.g. +1) for numbers outside mainland China.'));form.reportValidity();return}
     if(!data.message){field('message').setCustomValidity(t('请填写留言内容。','Please enter a message.'));form.reportValidity();return}
-    if(!form.reportValidity())return
+    if(!form.reportValidity()||data.website||!data.consent)return
+    if(showPublic?.checked&&!window.confirm(t('这条留言经审核答复后将展示给所有人。请确认正文没有姓名、联系方式、孩子或家庭的隐私。是否申请公开？','This message and the reply will be visible to everyone after review. Confirm that the text contains no names, contact details or personal information about children or families. Submit for publication?')))return
     busy=true
     submit.disabled=true
     const inputs=[...form.querySelectorAll('input,textarea,select')]
@@ -127,12 +210,26 @@
     form.setAttribute('aria-busy','true')
     feedback(t('正在发送，请稍等…','Sending…'))
     try{
-      const res=await submitPublicForm(data)
-      if(res.ok && res.body.sent===true){
+      if(showPublic?.checked){
+        const saved=await sendQuestion(data)
+        if(!saved.receipt){
+          feedback(saved.code===422?t('请从正文中删去电话、邮箱、账号等私人信息，或取消公开选项后私下留言。','Remove contact or account details, or uncheck the public option to send privately.'):
+            saved.code===429?t('申请较多，请稍后再试。','Too many requests. Please try later.'):t('暂未确认公开申请，文字已保留，请稍后再试。','The public request could not be confirmed. Please retry later.'),true)
+          return
+        }
+        data.receipt=saved.receipt
+      }
+      const res=await submitPublicForm(data).catch(()=>({ok:false}))
+      const emailed=res.ok&&res.body.sent===true
+      if(emailed||data.receipt){
         form.reset()
         form.hidden=true
         form.querySelector('details').open=false
-        feedback(t('留言已交给邮件服务发送。谢谢你！请留意我们通过邮箱或手机给你的回复。','Thank you! Your message has been accepted for sending. We’ll use the contact details you provided to reply.'))
+        guestRequest=null
+        if(data.receipt){
+          feedback(t('已收到公开申请，回执 '+data.receipt+'。审核并答复后，问题和答复将在官网展示。','Request received. Reference '+data.receipt+'. Your question and our reply will appear after review.')+
+            (emailed?'':t(' 联系邮件尚未确认送达，请留意官网问答，或凭回执通过公众号联系。',' Email delivery is unconfirmed. Check the website or contact us via WeChat with your reference.')))
+        }else feedback(t('留言已交给邮件服务发送。谢谢你！请留意我们通过邮箱或手机给你的回复。','Thank you! Your message has been accepted for sending. We’ll use the contact details you provided to reply.'))
         again.textContent=t('再写一条','Write another message')
         again.hidden=false
       }else if(res.code===429){

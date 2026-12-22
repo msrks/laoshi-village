@@ -43,10 +43,12 @@ python3 -m http.server --directory village/dist 8000
 * 照片源自仓库 `public`。如替换照片，在当前子目录单独安装 sharp 后运行 `node prepare.cjs`，审核并提交生成的 `images` 和 `sizes.json`。常规文字更新无需此步骤。
 * 编辑完成后重新构建和运行检查。测试覆盖站内页面可达性、语言切换链接、站点地图、图片、影音、PDF 和旧地址。微信和地图等外部服务需另行抽查。
 
-## 私人留言
+## 访客留言与公开答复
 
 * 首页和“联系我们”共用 `contact.mjs`、`contact.js`、`contact.css`。对接入口通过 `data-inquiry` 或 `?inquiry=study#contact` 预选主题。留言与村民议事厅相互独立。
-* 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。只有 `/api/contact` 交给它。生产环境用 `LAOSHI_PUBLIC_FORM` 指定 FormSubmit 提供的公开表单标识。网页查询标识后直接向 FormSubmit 提交，服务端没有代收接口。不要把激活链接、私人邮箱或 API 密钥当成公开标识。未配置时保留微信联系。旧的 `LAOSHI_INBOX` 不会自动用作公开标识。
+* 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。`/api/contact` 和 `/api/visitor-qa` 交给它。生产环境用 `LAOSHI_PUBLIC_FORM` 指定 FormSubmit 提供的公开表单标识。网页查询标识后直接向 FormSubmit 提交，网站的访客问答库不接收称呼、手机或邮箱字段。不要把激活链接、私人邮箱或 API 密钥当成公开标识。未配置时保留微信联系。旧的 `LAOSHI_INBOX` 不会自动用作公开标识。
+* 默认私下联系。访客另行勾选并确认公开后，`/api/visitor-qa` 将主题、正文、授权版本、空蜜罐字段和随机请求号送到独立的访客问答表。管理台的“网站访客留言”可核对原文、答复后发布或撤下。经办人须检查正文和答复是否含有隐私。待审申请 30 天后过期，已发布的问答保留至撤下。联系邮件包含回执，邮件服务异常不影响已经入库的公开申请。
+* 问答区仅在有已发布内容时显示，逐条翻阅，支持暂停和减少动态效果。村内档案不通过这个接口提供。先部署议事厅中的访客问答接口，确认它返回正确的 JSON，再部署官网。
 * 更新 Cloudflare 时解压发布包后部署。仅上传 `dist` 会漏掉发信接口。`gh-pages` 保持静态，访客可以点官网链接前往主站留言。更换转发服务须同时更新隐私说明。收件人变化时先验证邮箱归属并测试投递。
 * 运行 `node village/mail-test.mjs` 仅使用虚构信息和模拟邮件服务，不对外发信。生产部署后核对线上表单状态与收件结果。不要把访客信息写进测试、版本记录或日志。
 

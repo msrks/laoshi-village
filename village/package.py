@@ -16,7 +16,7 @@ with ZipFile(release, "w", ZIP_DEFLATED) as archive:
             archive.write(file, file.relative_to(dist))
     # Pages only. The client never receives the mail worker or its environment.
     archive.write(here / "mail-worker.mjs", "_worker.js")
-    archive.writestr("_routes.json", json.dumps({"version": 1, "include": ["/api/contact"], "exclude": []}))
+    archive.writestr("_routes.json", json.dumps({"version": 1, "include": ["/api/contact","/api/visitor-qa"], "exclude": []}))
 with ZipFile(release) as archive:
     assert {"index.html", "en/index.html", "_redirects", "_headers", "_worker.js", "_routes.json", "contact.js"} <= set(archive.namelist())
     assert archive.testzip() is None

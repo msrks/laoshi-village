@@ -24,3 +24,38 @@ for(const path of ['index.html','cn/contact/index.html','en/index.html','en/cont
   assert(!html.includes(privateInbox))
 }
 console.log('Verified contact topics, approved host and public form ID checks without sending email.')
+
+// Only the standalone, approved guestbook can appear on the public website.
+const readQA=(path='',options={})=>worker.fetch(new Request(site+'/api/visitor-qa'+path,options),data)
+const question={body:'请问怎么预约？',topic:'visit',requestId:'f'.repeat(32),consent:'visitor-web-v1',website:''}
+const options={method:'POST',headers:{'Content-Type':'application/json',Origin:site,'X-Website-Question':'1',Cookie:'mock-cookie','Authorization':'dummy'},body:JSON.stringify({...question,email:privateInbox,name:'private'})}
+const row={topic:'visit',question:question.body,answer:'欢迎来访。',published:123456789}
+let calls=0
+const nativeFetch=globalThis.fetch
+try{
+  globalThis.fetch=async(url,init)=>{
+    calls++
+    assert.equal(init.redirect,'manual')
+    assert.equal(new Headers(init.headers).has('Cookie'),false)
+    assert.equal(new Headers(init.headers).has('Authorization'),false)
+    assert.equal(new URL(url).origin,'https://laoshi-resident-trial.safarifang.chatgpt.site')
+    assert.equal(new URL(url).pathname,'/visitor-qa')
+    if(init.method==='POST'){
+      assert.deepEqual(JSON.parse(init.body),question)
+      assert.equal(init.headers.Origin,site)
+      return Response.json({received:true,receipt:'F'.repeat(10),email:privateInbox})
+    }
+    assert.equal(new URL(url).search,'?page=2')
+    return Response.json({items:[{...row,email:privateInbox,name:'private',id:'private'}],more:false})
+  }
+  assert.equal((await readQA('',{...options,headers:{...options.headers,Origin:'https://example.org'}})).status,403)
+  assert.equal((await readQA('',{...options,body:JSON.stringify({...question,consent:false})})).status,400)
+  assert.equal((await readQA('?page=-1')).status,400)
+  assert.equal(calls,0)
+  assert.deepEqual(await (await readQA('',options)).json(),{received:true,receipt:'F'.repeat(10)})
+  assert.deepEqual(await (await readQA('?page=2')).json(),{items:[row],more:false})
+  assert.equal(calls,2)
+  globalThis.fetch=async()=>Response.redirect('https://example.org/')
+  assert.equal((await readQA()).status,503)
+}finally{globalThis.fetch=nativeFetch}
+console.log('Verified guestbook consent, field isolation, origin and redirect handling offline.')

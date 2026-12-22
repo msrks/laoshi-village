@@ -28,7 +28,7 @@ export function directory(groups,ways,{t,href,icon,img,link}){
     return `<section class="home-story" aria-labelledby="home-${id}">
       <a class="home-picture" href="${href(dest)}"><div>${img(photo,'text',false)}</div>
       <h2 id="home-${id}">${t(...title)}</h2></a>
-      ${direct?`<span class="preparing">${t('试用版 · 登记暂未开放','Pilot · Registration closed')}</span>`:''}
+      ${direct?`<span class="preparing">${t('试用版 · 凭邀请登记','Pilot · Invitation only')}</span>`:''}
       <p>${t(cn,en)}</p>
       <div class="home-links">${items.map(open).join('')}${extra}</div>
     </section>`

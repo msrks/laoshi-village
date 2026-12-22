@@ -214,7 +214,7 @@ for (const lang of ['cn','en']){
     assert(guide.includes('id="'+key+'-guide"'))
     for(const end of ['.pdf','.jpg','-inside.jpg']) assert(guide.includes('field/'+key+end))
   }
-  for(const route of ['public','private','mine'])
+  for(const route of ['public','private','mine','archive'])
     assert(page('forum').includes('https://laoshi-resident-trial.safarifang.chatgpt.site/#'+route+'"'))
 }
 assert.deepEqual(fs.readdirSync(dist+'field').filter(f=>f.endsWith('.pdf')).sort(),['bee-eaters.pdf','birds.pdf','plants.pdf','shore.pdf','tamarind.pdf'])
@@ -309,7 +309,9 @@ for (const name of ['index.html','en/index.html','cn/contact/index.html','en/con
   assert(html.includes('id="contact"')&&html.includes('class="v-form" method="post" hidden'))
   assert(html.includes('name="reply" type="text"')&&html.includes('type="checkbox" required name="consent"'))
   assert(html.includes('name="message" rows="4" required maxlength="2000"'))
-  assert(html.includes('contact.js?rev=contact10'))
+  assert(html.includes('contact.js?rev=visitor11'))
+  assert(html.includes('name="visitorPublic"') && !/name="visitorPublic"[^>]*(?:checked|required)/.test(html))
+  assert(html.includes('class="visitor-book" hidden'))
   assert(html.includes('id="v-terms"') && html.includes('aria-labelledby="v-accept v-terms"'))
   assert(!/给谭喜云留言|转交谭喜云|写给谭喜云|发到他的邮箱|Write to Tan Xiyun/i.test(html))
   assert(!/formsubmit[.]co|@outlook[.]com/i.test(html))
