@@ -2,7 +2,7 @@ import {items,terms,levels,laws} from './agenda.mjs'
 
 export const hallName=['村民议事厅','Village forum']
 const pilot='https://laoshi-resident-trial.safarifang.chatgpt.site/'
-const first='priority'
+const first='other'
 const examples={
   priority:['两户都符合条件。一户三代人挤住，一户的房子有安全隐患。你会怎么排？','Two families qualify. One shares a crowded home across three generations. The other home is unsafe.'],
   eligibility:['常年在外打工的人想回村住，怎么核实家里的住房情况才公平？','If a family wants to return after years of work away, how should we check its housing needs fairly?'],
@@ -14,7 +14,7 @@ const examples={
 
 export function publicHall({t,tr,esc,base,link,icon,img}){
   const title=tr(hallName)
-  const lead=t('新一批宅基地怎么分？也欢迎谈村里的其他事。凭邀请登记，核验后可参与讨论、查阅公共问答档案。','How should new homesteads be allocated? Other village matters are welcome too. Join by invitation. Verified residents can take part and read the village Q&A archive.')
+  const lead=t('让每个人都有声音，让村庄因参与而更有力量。','A voice for everyone. A stronger village through participation.')
   const other=t('其他村务','Other village matters')
   const choices=items.map(([id,category])=>`<option value="${id}"${id===first?' selected':''}>${esc(tr(category))}</option>`).join('')
   const questions=items.map(([id,,name,prompt,note])=>`<section class="hall-card" id="topic-${id}" data-issue="${id}">
@@ -27,18 +27,37 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
   const list=rows=>`<dl>${rows.map(([name,text])=>`<dt>${esc(tr(name))}</dt><dd>${esc(tr(text))}</dd>`).join('')}</dl>`
   const route=(key,label,scope)=>`<button type="button" data-route="${key}" aria-controls="he-writer" aria-pressed="false">
     <span><strong>${label}</strong><small>${scope}</small></span>${icon('next')}</button>`
-  const body=`<div class="he">
-    <div class="he-top"><h1>${title}</h1><span>${t('试用版','Pilot')}</span></div>
+  const agora=`<section class="agora-hero" aria-labelledby="agora-title">
+    <p class="agora-kicker">${t('老市人的公共广场 · AGORA','A PUBLIC SQUARE · AGORA')}</p>
+    <h1 id="agora-title">${t('老市议事厅','Laoshi Assembly')}</h1>
+    <p class="agora-subtitle">${t('让每个人都有声音，<span>让村庄因参与而更有力量。</span>','A voice for everyone. <span>A stronger village through participation.</span>')}</p>
+    <p>${t('一个村庄，不只是我们共同生活的地方，也是我们学习如何共同生活的地方。','A village is more than a place where we live. It is where we learn how to live together.')}</p>
+    <p>${t('在这里，我们自由表达，平等讨论，认真倾听不同的声音；一起面对问题，一起作出决定，也一起承担责任。','Here we speak freely, meet as equals, listen across differences, face problems together, make decisions together, and share responsibility.')}</p>
+    <p>${t('我们相信，每个人都有参与公共事务的能力。一个村庄真正的力量，不来自少数人的决定，而来自每一个人的参与、彼此尊重和共同协作。','We believe everyone has the capacity to take part in public life. A village draws its strength not from the decisions of a few, but from everyone’s participation, mutual respect and cooperation.')}</p>
+    <p class="agora-conviction">${t('从老市开始，让自治成为生活，让参与成为习惯。','Let self-governance become part of everyday life. Let participation become a habit—starting in Laoshi.')}</p>
+    <div class="agora-actions">
+      <a class="agora-primary" href="${pilot}" target="_blank" rel="noopener noreferrer">${t('村民进入议事厅','Residents: enter the assembly')} ${icon('out')}</a>
+      <a class="agora-secondary" href="#agora-values">${t('了解我们的约定','Our shared commitments')} ${icon('arrow')}</a>
+    </div>
+    <p class="agora-note">${t('首次参加需邀请码、本人手机验证及村民身份审核。','First-time participation requires an invitation, phone verification and village membership review.')}</p>
+  </section>
+  <section class="agora-values" id="agora-values" aria-label="${t('我们共同遵守的原则','Shared commitments')}">
+    <div><span>01</span><h2>${t('敢于表达','Speak up')}</h2><p>${t('每个人都有表达的权利。可以赞成，也可以反对；提出问题，也同样重要。','Every person has a right to speak, agree, disagree and ask questions.')}</p></div>
+    <div><span>02</span><h2>${t('尊重彼此','Respect each other')}</h2><p>${t('认真听见不同的声音，对事不对人。观点可以交锋，尊严不容伤害。','Listen across differences. Challenge ideas, not people. Protect everyone’s dignity.')}</p></div>
+    <div><span>03</span><h2>${t('共同担当','Share responsibility')}</h2><p>${t('一起议事、一起判断、一起监督，让每个人的参与留下真实的改变。','Discuss, decide and hold ourselves accountable together. Make participation matter.')}</p></div>
+  </section>`
+  const body=`${agora}<div class="he">
+    <div class="he-top"><h2>${t('参与其中','Take part')}</h2><span>${t('试用版','Pilot')}</span></div>
     <p class="he-status">${t('首次登记需要邀请码。本页可写草稿，正式留言请登录议事厅。','New residents need an invitation. Draft here or sign in to submit a message.')}</p>
     <div class="he-main">
       <div id="topics">
         <div class="he-switch" hidden>
           <label for="issue">${t('我想谈','Topic')}</label>
-          <select id="issue">${choices}<option value="other">${other}</option></select>
+          <select id="issue">${choices}<option value="other" selected>${other}</option></select>
           <button type="button" id="he-other">${other} ${icon('arrow')}</button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <p id="he-theme">${t('新一批宅基地怎么分','New homesteads')}</p>
+          <p id="he-theme">${t('一起讨论村里的事','Village matters we can discuss together')}</p>
           ${questions}
           <section id="topic-other" data-issue="other"><h2>${t('村里还有什么事想说？','What else is on your mind?')}</h2><p>${t('哪件事让你不方便？希望小组先做什么？只提一个问题也可以。','What is making life difficult? What should the group do first? A question alone is welcome.')}</p></section>
         </div>
