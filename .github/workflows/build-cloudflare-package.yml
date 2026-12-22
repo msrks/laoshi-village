@@ -2,6 +2,11 @@ name: Build Laoshi Cloudflare upload package
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'village/**'
+      - '.github/workflows/build-cloudflare-package.yml'
 
 permissions:
   contents: read
