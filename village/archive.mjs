@@ -9,8 +9,10 @@ export const notices = fs.readdirSync(path.join(base,'announcements')).filter(n=
   const date = raw.match(/^date: ["']?(\d{4}-\d\d-\d\d)/m)?.[1]
   const url = raw.match(/^url: ["']?(https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+)/m)?.[1]
   if (!date || !url) throw Error('Check notice '+n)
-  return {date,url,title:titles[url] || raw.match(/^title:\s*(.+)$/m)?.[1]}
-}).sort((a,b)=>b.date.localeCompare(a.date))
+  // The unsuffixed file comes first, then -2, -3, ... even if readdir lists -2 first.
+  const order = Number(n.match(/-(\d+)\.mdx$/)?.[1] || 1)
+  return {id:path.basename(n,'.mdx'),date,url,order,title:titles[url] || raw.match(/^title:\s*(.+)$/m)?.[1]}
+}).sort((a,b)=>b.date.localeCompare(a.date) || a.order-b.order)
 
 export const stories = [
   {

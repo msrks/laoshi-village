@@ -46,10 +46,17 @@ while (todo.length) {
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) for(const img of m[1].split(', ')) check(img.split(' ')[0],from)
   for (const m of html.matchAll(/<img ([^>]+)>/g)) assert(m[1].includes('alt=') && m[1].includes('width=') && m[1].includes('height='))
   for (const m of html.matchAll(/<(?:video|audio) ([^>]+)>/g)) assert(m[1].includes('preload="none"')&&!m[1].includes('autoplay'))
-  if(from.endsWith('/announcements/')) for(const n of notices) assert(html.includes(n.url))
+  if(from.endsWith('/announcements/')) {
+    const links = [...html.matchAll(/href="(https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+)"/g)].map(m=>m[1])
+    assert.deepEqual(links,notices.map(n=>n.url),from+' must list each WeChat original once, in order')
+  }
 }
 assert.deepEqual(seen,pages)
 assert.equal(notices.length,new Set(notices.map(x=>x.url)).size)
+for (const [i,notice] of notices.entries()) {
+  const previous = notices[i-1]
+  assert.equal(notice.order,previous?.date===notice.date ? previous.order+1 : 1,notice.date)
+}
 const redirects = new Set()
 for (const line of read('_redirects').trim().split('\n').slice(1)) {
   const [from,to,status]=line.split(' ')
@@ -263,7 +270,7 @@ for (const lang of ['cn','en']){
     if(year===2025)assert.equal((html.match(/<img /g)||[]).length,9)
   }
 }
-phrases('cn/gongpuzhi/2017-2026','谭喜云的任内反思','2026 年 1 月 23 日','87,891 元','8 万多元','174 种','176 种','7 万元','当事人')
+phrases('cn/gongpuzhi/2017-2026','谭喜云的任内反思','2026 年 1 月 24 日','87,891 元','8 万多元','174 种','176 种','7 万元','当事人')
 phrases('cn/donate','社区花园','社区生态调查','社区阅读推广计划')
 phrases('cn/tamarind-festival/2023','海头小学','招潮市集','2023 年 3 月 21 日')
 phrases('cn/tamarind-festival/2024','晒盐','阿肖','2024 年 4 月 2 日')
@@ -309,8 +316,16 @@ for(const [lang,home] of [['cn','index.html'],['en','en/index.html']]) {
   const contact=read(lang+'/contact/index.html'),news=read(lang+'/announcements/index.html')
   const garden=read(lang+'/community-garden/index.html')
   const dates=[...news.matchAll(/<time(?: datetime="([^"]+)">|>([0-9-]+)<)/g)].map(m=>m[1]||m[2])
-  assert.deepEqual(dates,[...notices,...updates].map(i=>i.date).sort().reverse())
-  assert.equal((news.match(/data-year="/g)||[]).length,notices.length+updates.length)
+  const expected=[...notices,...updates.filter(u=>!u.original)]
+  assert.deepEqual(dates,expected.map(i=>i.date).sort().reverse())
+  assert.equal((news.match(/data-year="/g)||[]).length,expected.length)
+  const pairs=news.match(/<div class="news-pair"[^>]*>[\s\S]*?<\/div>/g)||[]
+  const digests=updates.filter(u=>u.original)
+  assert.equal(pairs.length,digests.length)
+  for(const item of digests) {
+    assert(pairs.some(row=>row.includes('/'+item.page+'/#'+item.anchor) && row.includes('href="'+item.original+'"')),item.anchor)
+    assert(read(lang+'/'+item.page+'/index.html').includes('href="'+item.original+'"'),item.page)
+  }
   assert(read(home).includes(lang+'/'+updates[0].page+'/#'+updates[0].anchor))
   for(const html of [news,contact,garden]) {
     assert(html.includes('data-copy="海头镇老市居民小组"'))
@@ -323,7 +338,7 @@ for(const [lang,home] of [['cn','index.html'],['en','en/index.html']]) {
   for(const id of ['team','garden-news','join-garden','first-walk','tree-class','garden-record']) assert(garden.includes('id="'+id+'"'))
 }
 phrases('cn/community-garden','谭雅云','王玲','梁宝霞','2026-12-12','2025-07-22','还在筹备','本站不收款')
-phrases('cn/announcements','公众号摘编','项目简报','2026-10-19','2026-05-13','2026-01-23')
+phrases('cn/announcements','公众号摘编','项目简报','2026-10-20','2026-05-13','2026-01-24')
 assert(read('_redirects').includes('/garden /cn/community-garden/ 301'))
 console.log('Verified garden sources, dated community updates, WeChat profile and four contact options.')
 

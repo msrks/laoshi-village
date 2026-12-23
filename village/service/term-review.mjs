@@ -1,3 +1,5 @@
+import {originalLink} from '../engage.mjs'
+
 // Notes from the January 2026 essay are distinct from exhibition entries.
 export function termReview({t,href,link,base}){
   const jump=(url,zh,en)=>`<a href="${url}">${t(zh,en)}</a>`
@@ -25,8 +27,8 @@ export function termReview({t,href,link,base}){
       <p>${t('2025 年 7 月 22 日，老市村民代表和华森的两位设计师在防洪楼见面。谭喜云谈到，让村民在打理花园时学园艺，也多些相互来往的机会。梁运隆建议在村里设置展牌，符燕妮老师提议把一棵酸豆树上的生境讲给孩子们听。','On 22 July 2025, village representatives met two Huasen designers. Tan suggested that tending a garden together could help neighbours learn gardening and spend time together. Liang Yunlong proposed signs about the village, and Fu Yanni suggested teaching children about the habitats within a single tamarind tree.')}</p>
       <div class="r-links">${link('community-garden',t('社区花园计划第一期记录','First garden project account'))}</div></div>`,
     letter:`<blockquote>${t('“在我的理念里，‘真实’就是价值。”','“For me, being truthful is valuable in itself.”')}<cite>${t('谭喜云，2026 年 1 月《谭村长手记》','Tan Xiyun, New Year essay, January 2026')}</cite></blockquote>
-      <small>${t('本文所引手记为《谭村长手记：关于老市村8年治理的答卷与反思 —— 写给2026老市村的新年献词》。海头镇老市居民小组公众号于 2026 年 1 月 23 日刊发，页首署“海头平民书馆”，文末署“老市村村长 谭公”。上文按原文第二、三节整理。','Adapted from sections two and three of the village head’s New Year essay on eight years of governance. The Laoshi Residents’ Group published it on WeChat on 23 January 2026, credited to Haitou Pingmin Library and signed by “Village Head Tan Gong”.')}</small>
-      <div class="r-links">${jump(href('salt-154')+'#YT-07','2026 年 5 月的领证消息','May 2026 certificate announcement')}${jump(href('community-garden'),'社区花园计划','Community garden')}</div>`
+      <small>${t('本文所引手记为《谭村长手记：关于老市村8年治理的答卷与反思 —— 写给2026老市村的新年献词》。海头镇老市居民小组公众号于 2026 年 1 月 24 日刊发，页首署“海头平民书馆”，文末署“老市村村长 谭公”。上文按原文第二、三节整理。','Adapted from sections two and three of the village head’s New Year essay on eight years of governance. The Laoshi Residents’ Group published it on WeChat on 24 January 2026, credited to Haitou Pingmin Library and signed by “Village Head Tan Gong”.')}</small>
+      <div class="r-links">${originalLink('letter',t)}${jump(href('salt-154')+'#YT-07','2026 年 5 月的领证消息','May 2026 certificate announcement')}${jump(href('community-garden'),'社区花园计划','Community garden')}</div>`
   }
   return {overview,opening,notes}
 }

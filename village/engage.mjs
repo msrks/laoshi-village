@@ -1,4 +1,12 @@
-// Dates on reports describe events. Dates on published articles are publication dates.
+import {notices} from './archive.mjs'
+
+// Dates on reports describe events. Published articles use the original MDX date and URL.
+function fromNotice(id) {
+  const item=notices.find(n=>n.id===id)
+  if(!item) throw Error('Missing WeChat notice '+id)
+  return {date:item.date, original:item.url}
+}
+
 // The account identifier comes from the village's original festival invitations.
 const account='海头镇老市居民小组'
 const profile='https://mp.weixin.qq.com/mp/profile_ext?action=home&amp;__biz=Mzg3MDg5ODQ1Mw==#wechat_redirect'
@@ -12,21 +20,27 @@ const firstMeeting={
 export const updates=[
   firstMeeting,
   {
-    date:'2026-10-19',page:'community-garden',anchor:'first-walk',by:'村民小谭',
+    ...fromNotice('261020'),page:'community-garden',anchor:'first-walk',by:'村民小谭',
     title:['老市社区花园项目第一期记录','The first community garden walk'],
     lead:['回看 2025 年 7 月 22 日的座谈和踏勘。村民和设计师沿着村路走，聊起老树、花草和大家歇脚的地方。','On 22 July 2025, neighbours and designers walked the village paths and talked about trees, gardens and places to rest.']
   },
   {
-    date:'2026-05-13',page:'salt-154',anchor:'YT-07',by:'老市居民小组',
+    ...fromNotice('260513'),page:'salt-154',anchor:'YT-07',by:'老市居民小组',
     title:['守得云开见月明：老市村154亩盐田土地维权的三十年长征','Thirty years of work on the 154 mu of salt fields'],
     lead:['居民小组在文中公布已领证的消息，回顾四任村长和乡亲们为盐田奔走的经过。','The residents’ group reported receiving the certificate and recalled the work of villagers and four successive village heads.']
   },
   {
-    date:'2026-01-23',page:'gongpuzhi/2017-2026',anchor:'letter',by:'海头平民书馆',
+    ...fromNotice('260124'),page:'gongpuzhi/2017-2026',anchor:'letter',by:'海头平民书馆',
     title:['谭村长手记：关于老市村8年治理的答卷与反思 —— 写给2026老市村的新年献词','Tan Xiyun’s New Year reflections on eight years of village governance'],
     lead:['湿地、民宿、酸豆节和自然教育怎样连起来？怎样让更多乡亲愿意开口说出自己的想法？','How could the wetlands, guesthouses, festival and nature school work together? What would help neighbours speak up?']
   }
 ].sort((a,b)=>b.date.localeCompare(a.date))
+
+export function originalLink(anchor,t) {
+  const item=updates.find(u=>u.anchor===anchor)
+  if(!item?.original) throw Error('Missing WeChat source for '+anchor)
+  return `<a href="${item.original}" target="_blank" rel="noopener noreferrer">${t('阅读微信原文','Read the original on WeChat')}</a>`
+}
 
 const dateLabel=(iso,t)=>{
   const [year,month,day]=iso.split('-')

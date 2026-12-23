@@ -217,7 +217,10 @@ function build(slug,en) {
     body=intro(title,lead)+cards(stories)+related(['history','library','volunteer'])
   } else if(slug==='announcements') {
     lead=t('项目简报标注事情发生的日期，公众号文章标注原刊日期。往期活动的报名和缴费信息仅供回顾。','Project news uses event dates. WeChat articles use publication dates. Old registration and payment details are historical.')
-    const entries=[...updates,...notices].sort((a,b)=>b.date.localeCompare(a.date))
+    // Keep a digest and its original together, in the original's place in the archive.
+    const digests=new Map(updates.filter(u=>u.original).map(u=>[u.original,u]))
+    const entries=[...updates.filter(u=>!u.original),...notices.map(n=>digests.get(n.url) || n)]
+      .sort((a,b)=>b.date.localeCompare(a.date))
     const rows=entries.map(item=>item.url?archivedRow(item,notices.indexOf(item)):recentRow(item,{t,href,icon,esc})).join('')
     const years=[...new Set(entries.map(n=>n.date.slice(0,4)))].sort().reverse()
     body=intro(title,lead)+wechat({t,copy,icon},true)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output aria-live="polite" data-unit="${t('条','items')}">${entries.length} ${t('条','items')}</output></div>${rows}${related(['organization','finance'])}`

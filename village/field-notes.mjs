@@ -1,4 +1,4 @@
-import {gardenNow} from './engage.mjs'
+import {gardenNow,originalLink} from './engage.mjs'
 // Preserve the two sides of each printed guide in the linked PDFs.
 // The text here is bilingual, the facsimiles retain the original Chinese credits.
 const guides=[
@@ -108,7 +108,7 @@ export function gardenPage({title,intro,t,link,href,icon,base,related,copy}){
       </section>
       <section id="garden-record">
         <h2>${t('第一期记录','Phase one record')}</h2>
-        <p class="note">${t('据村民小谭《老市社区花园项目第一期记录》整理，座谈照片来自原文。海头镇老市居民小组公众号于 2026 年 10 月 19 日刊发，文中记载的项目启动日为 2025 年 7 月 22 日。这一期记录初次座谈、现场踏勘和当时的建议。','Adapted from 村民小谭’s first project account, published by the Haitou Laoshi Residents’ Group on 19 October 2026. The photograph comes from that account. It dates the project launch to 22 July 2025 and documents the first meeting, site walk and proposals.')}</p>
+        <p class="note">${t('据村民小谭《老市社区花园项目第一期记录》整理，座谈照片来自原文。海头镇老市居民小组公众号于 2026 年 10 月 20 日刊发，文中记载的项目启动日为 2025 年 7 月 22 日。这一期记录初次座谈、现场踏勘和当时的建议。','Adapted from 村民小谭’s first project account, published by the Haitou Laoshi Residents’ Group on 20 October 2026. The photograph comes from that account. It dates the project launch to 22 July 2025 and documents the first meeting, site walk and proposals.')} ${originalLink('first-walk',t)}</p>
         <p class="note">${t('感谢中国建科所属深圳华森建筑设计顾问有限公司，以及游健、黄工和参与踏勘的团队成员。','With thanks to Shenzhen Huasen Architectural & Engineering Design Consultants, You Jian, designer Huang and their colleagues.')}</p>
       </section>
       ${related(['library','nature-school','ecology-diversity'])}
