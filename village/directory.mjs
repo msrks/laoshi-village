@@ -18,7 +18,7 @@ export function directory(groups,ways,{t,href,icon,img,link}){
     school:['crab','让“村”, 成为一所学校。','Let the village become a school.'],
     festival:['festival','古酸豆树下，乡亲和来客同吃一桌村席。','Neighbours and visitors share a meal under the old tamarinds.'],
     service:['salt','每届居民小组和乡亲们做了什么，还有哪些事要接着做？','What did each group do with its neighbours, and what work remained?'],
-    forum:['meeting','村里的事，人人有份。哪怕只有你一个人不同意，大家也要听你把话说完。','Everyone in Laoshi has a say. Even if you’re the only one who disagrees, we’ll hear you out.']
+    forum:['meeting','让每个人都有声音，让村庄因参与而更有力量。','A voice for everyone. A stronger village through participation.']
   }
   const panel=({id,title,links=[],direct})=>{
     const [photo,cn,en]=feature[id]

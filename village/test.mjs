@@ -141,12 +141,11 @@ for (const lang of ['cn','en']){
   assert(forum.includes('class="agora-hero"') && forum.includes('id="agora-values"'),'Agora introduction missing in '+lang)
   assert(forum.includes(lang==='cn'?'让每个人都有声音':'A voice for everyone'),'Agora mission missing in '+lang)
   const welcome=forum.split('<details class="agora-guide"')[0]
-  const square=lang==='cn'?'村里的事，人人有份。':'Everyone in Laoshi has a say.'
   const home=read(lang==='cn'?'index.html':'en/index.html').split('id="home-forum"')[1].split('</section>')[0]
-  assert(home.includes(square),'Keep the homepage invitation')
   const opening=welcome.split('<section class="agora-hero"')[1].split('</section>')[0]
   const mission=lang==='cn'?'让每个人都有声音，<span>让村庄因参与而更有力量。</span>':'A voice for everyone. <span>A stronger village through participation.</span>'
   assert(opening.includes(mission),'Keep the two-line opening')
+  assert.equal(home.match(/<p>(.*?)<\/p>/)?.[1],mission.replace(/<\/?span>/g,''),'Match the homepage text to the forum opening in '+lang)
   assert.equal(opening.split('<img ').length-1,1,'One meeting photograph in the opening')
   assert(opening.includes('class="agora-photo"') && opening.includes('images/meeting.webp') && opening.includes('images/meeting-sm.webp'),'Use the original village meeting photo at both sizes')
   assert(opening.replace(/<[^>]+>/g,'').includes(lang==='cn'?'从老市开始，让自治成为生活，让参与成为习惯。':'Let participation become a habit'))
