@@ -146,7 +146,9 @@ for (const lang of ['cn','en']){
   assert(home.includes(square),'Keep the homepage invitation')
   const opening=welcome.split('<section class="agora-hero"')[1].split('</section>')[0]
   const mission=lang==='cn'?'让每个人都有声音，<span>让村庄因参与而更有力量。</span>':'A voice for everyone. <span>A stronger village through participation.</span>'
-  assert(opening.includes(mission) && !opening.includes('<img'),'Use the two-line, text-only opening')
+  assert(opening.includes(mission),'Keep the two-line opening')
+  assert.equal(opening.split('<img ').length-1,1,'One meeting photograph in the opening')
+  assert(opening.includes('class="agora-photo"') && opening.includes('images/meeting.webp') && opening.includes('images/meeting-sm.webp'),'Use the original village meeting photo at both sizes')
   assert(opening.replace(/<[^>]+>/g,'').includes(lang==='cn'?'从老市开始，让自治成为生活，让参与成为习惯。':'Let participation become a habit'))
   assert(opening.includes('href="#agora-values"') && opening.includes(lang==='cn'?'了解我们的约定':'Our shared commitments'))
   assert(!/宅基地|居住困难|homestead|housing need|选议题|Choose a topic/i.test(home+welcome),'No preset issues in the introduction or homepage')

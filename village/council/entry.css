@@ -89,10 +89,13 @@
 }
 
 /* The village square. Keep rules and operational details after the invitation. */
-.agora-hero{box-sizing:border-box;margin:0 auto 36px;max-width:1100px;padding:clamp(30px,6vw,76px) clamp(20px,5vw,64px);background:linear-gradient(120deg,#eaf0e7 0%,#f7f2e9 68%,#eee7d9 100%);color:#263f34;border-radius:5px}
+.agora-hero{box-sizing:border-box;margin:0 auto 36px;max-width:1100px;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px);background:linear-gradient(120deg,#eaf0e7 0%,#f7f2e9 68%,#eee7d9 100%);color:#263f34;border-radius:5px}
+.agora-opening{display:grid;grid-template-columns:minmax(0,1fr) 41%;align-items:center;gap:clamp(22px,4vw,56px);margin-bottom:30px}
+.agora-photo img{width:100%;height:auto}
+.agora-photo figcaption{text-align:left;font-size:13px;padding-top:7px}
 .agora-hero .agora-kicker{letter-spacing:.17em;color:#536c5b;text-transform:uppercase;font-size:13px;font-weight:650;margin:0 0 16px}
 .agora-hero h1{font-size:clamp(40px,6.8vw,75px);line-height:1.17;letter-spacing:.03em;margin:0 0 15px;color:#203c32}
-.agora-hero .agora-subtitle{font-size:clamp(21px,3vw,31px);font-weight:650;line-height:1.55;margin:0 0 30px;color:#173f32}
+.agora-hero .agora-subtitle{font-size:clamp(21px,3vw,31px);font-weight:650;line-height:1.55;margin:0;color:#173f32}
 .agora-hero .agora-subtitle span{display:block}
 .agora-hero>p:not(.agora-kicker):not(.agora-subtitle):not(.agora-note):not(.agora-conviction){font-size:clamp(16px,1.8vw,19px);max-width:780px;line-height:1.95;margin:0 0 15px}
 .agora-hero .agora-conviction{font-size:clamp(17px,2vw,21px);font-weight:700;margin:24px 0 25px;color:#174333}
@@ -135,11 +138,24 @@
  .agora-paths>a{min-height:0;padding:19px}
  .agora-shortcuts{gap:2px 19px}
 }
+@media(min-width:740px){
+ .agora-hero h1:lang(en){font-size:clamp(36px,4.65vw,59px)}
+ .agora-hero .agora-subtitle:lang(en){font-size:clamp(21px,2.25vw,28px);text-wrap:balance}
+}
+@media(min-width:740px) and (max-width:960px){
+ .agora-hero h1:lang(zh){font-size:min(6.8vw,57px)}
+ .agora-hero h1:lang(en){font-size:min(4.65vw,40px)}
+ .agora-hero .agora-subtitle:lang(zh){font-size:min(3vw,25px)}
+}
+@media(max-width:739px){
+ .agora-opening{grid-template-columns:1fr;gap:18px;margin-bottom:20px}
+}
 @media(max-width:540px){
  .agora-hero{padding:26px clamp(14px,4.3vw,22px)}
  .agora-hero .agora-kicker:lang(en){letter-spacing:.08em}
- .agora-hero .agora-subtitle{margin-bottom:20px;font-size:clamp(18px,5.7vw,21px)}
- .agora-hero>p:not([class]):lang(zh),.agora-hero .agora-note{text-wrap:balance}
+ .agora-hero h1:lang(en){font-size:min(10vw,40px)}
+ .agora-hero .agora-subtitle{font-size:clamp(18px,5.7vw,21px)}
+ .agora-hero>p:not([class]):lang(zh){text-wrap:balance}
  .agora-hero .agora-conviction{margin:20px 0}
  .agora-hero .agora-conviction span,.agora-hero .agora-note span{display:inline-block}
  .agora-actions{gap:9px}

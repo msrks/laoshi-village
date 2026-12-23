@@ -12,7 +12,7 @@ const examples={
   fairness:['名单上少了一户，或者打分算错了。找谁核对，几天内应该有答复？','If a family is left off a list or gets the wrong score, who should check it and how soon should they reply?']
 }
 
-export function publicHall({t,tr,esc,base,link,icon}){
+export function publicHall({t,tr,esc,base,link,icon,img}){
   const title=tr(hallName)
   const lead=t('让每个人都有声音，让村庄因参与而更有力量。','A voice for everyone. A stronger village through participation.')
   const other=t('其他村务','Other village matters')
@@ -28,9 +28,16 @@ export function publicHall({t,tr,esc,base,link,icon}){
   const route=(key,label,scope)=>`<button type="button" data-route="${key}" aria-controls="he-writer" aria-pressed="false">
     <span><strong>${label}</strong><small>${scope}</small></span>${icon('next')}</button>`
   const agora=`<section class="agora-hero" aria-labelledby="agora-title">
-    <p class="agora-kicker">${t('老市人的公共广场 · AGORA','A PUBLIC SQUARE · AGORA')}</p>
-    <h1 id="agora-title">${t('老市议事厅','Laoshi Assembly')}</h1>
-    <p class="agora-subtitle">${t('让每个人都有声音，<span>让村庄因参与而更有力量。</span>','A voice for everyone. <span>A stronger village through participation.</span>')}</p>
+    <div class="agora-opening">
+      <div>
+        <p class="agora-kicker">${t('老市人的公共广场 · AGORA','A PUBLIC SQUARE · AGORA')}</p>
+        <h1 id="agora-title">${t('老市议事厅','Laoshi Assembly')}</h1>
+        <p class="agora-subtitle">${t('让每个人都有声音，<span>让村庄因参与而更有力量。</span>','A voice for everyone. <span>A stronger village through participation.</span>')}</p>
+      </div>
+      <figure class="agora-photo">${img('meeting','cover')}
+        <figcaption>${t('老市村民围坐议事','Neighbours in discussion, Laoshi Village')}</figcaption>
+      </figure>
+    </div>
     <p>${t('一个村庄，不只是我们共同生活的地方，也是我们学习如何共同生活的地方。','A village is more than a place where we live. It is where we learn how to live together.')}</p>
     <p>${t('在这里，我们自由表达，平等讨论，认真倾听不同的声音；一起面对问题，一起作出决定，也一起承担责任。','Here we speak freely, meet as equals, listen across differences, face problems together, make decisions together, and share responsibility.')}</p>
     <p>${t('我们相信，每个人都有参与公共事务的能力。一个村庄真正的力量，不来自少数人的决定，而来自每一个人的参与、彼此尊重和共同协作。','We believe everyone has the capacity to take part in public life. A village draws its strength not from the decisions of a few, but from everyone’s participation, mutual respect and cooperation.')}</p>
