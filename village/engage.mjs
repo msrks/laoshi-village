@@ -1,10 +1,11 @@
 import {notices} from './archive.mjs'
 
 // Dates on reports describe events. Published articles use the original MDX date and URL.
-function fromNotice(id) {
+function fromNotice(id,page,anchor,titleEn,leadEn) {
   const item=notices.find(n=>n.id===id)
-  if(!item) throw Error('Missing WeChat notice '+id)
-  return {date:item.date, original:item.url}
+  if(!item?.title || !item.description) throw Error('Missing WeChat title or description for '+id)
+  return {id,page,anchor,date:item.date,original:item.url,by:item.author,
+    title:[item.title,titleEn],lead:[item.description,leadEn]}
 }
 
 // The account identifier comes from the village's original festival invitations.
@@ -19,21 +20,24 @@ const firstMeeting={
 
 export const updates=[
   firstMeeting,
-  {
-    ...fromNotice('261020'),page:'community-garden',anchor:'first-walk',by:'村民小谭',
-    title:['老市社区花园项目第一期记录','The first community garden walk'],
-    lead:['回看 2025 年 7 月 22 日的座谈和踏勘。村民和设计师沿着村路走，聊起老树、花草和大家歇脚的地方。','On 22 July 2025, neighbours and designers walked the village paths and talked about trees, gardens and places to rest.']
-  },
-  {
-    ...fromNotice('260513'),page:'salt-154',anchor:'YT-07',by:'老市居民小组',
-    title:['守得云开见月明：老市村154亩盐田土地维权的三十年长征','Thirty years of work on the 154 mu of salt fields'],
-    lead:['居民小组在文中公布已领证的消息，回顾四任村长和乡亲们为盐田奔走的经过。','The residents’ group reported receiving the certificate and recalled the work of villagers and four successive village heads.']
-  },
-  {
-    ...fromNotice('260124'),page:'gongpuzhi/2017-2026',anchor:'letter',by:'海头平民书馆',
-    title:['谭村长手记：关于老市村8年治理的答卷与反思 —— 写给2026老市村的新年献词','Tan Xiyun’s New Year reflections on eight years of village governance'],
-    lead:['湿地、民宿、酸豆节和自然教育怎样连起来？怎样让更多乡亲愿意开口说出自己的想法？','How could the wetlands, guesthouses, festival and nature school work together? What would help neighbours speak up?']
-  }
+  fromNotice('261020','community-garden','first-walk','The first community garden walk',
+    'On 22 July 2025, residents walked the village with two designers from Huasen. Liang Yunlong suggested signs telling the story of Laoshi and its tamarind trees.'),
+  fromNotice('260513','salt-154','YT-07','Thirty years of work on the 154 mu of salt fields',
+    'Under the tamarinds by the Mazu temple, villagers celebrated the arrival of a land certificate. The group recounts how residents and four village heads pursued registration over nearly thirty years.'),
+  fromNotice('260124','gongpuzhi/2017-2026','letter','Tan Xiyun’s New Year reflections on eight years of village governance',
+    'How can wetlands, guesthouses and the nature school work together? Why do people hesitate to speak at meetings? A conversation with visiting scholars prompted Tan to reflect on eight years of village life.'),
+  fromNotice('250624','tamarind-festival/2025','','The third Tamarind Festival in pictures',
+    'Liang Bao’e showed how to rake sand and sprinkle brine. Neighbours turned the gestures into a dance around the fire, and artists made paint from tamarind seeds.'),
+  fromNotice('241204','salt-154','YT-01','Tian Nu · Remembering 20 August 1999',
+    'The group reprinted the letter villagers sent to the provincial government after 20 August 1999. Its introduction recounts the elders’ trip to Beijing and how they recorded eyewitness accounts.'),
+  fromNotice('241203','salt-154','YT-02','Zhong Ling’s account of the salt fields dispute',
+    'Zhong Ling’s notes for a 2006 hearing describe how people made salt and the early exchanges over ownership of the 154 mu.'),
+  fromNotice('241202','salt-154','YT-04','Tan Xiyun’s complaint on behalf of the residents’ group',
+    'While seeking a certificate for the salt fields, the group documented its applications, calls to the 12345 hotline and the replies it received.'),
+  fromNotice('240402','tamarind-festival/2024','','Sketching, village walks and salt making at the second Tamarind Festival',
+    'The May programme invited visitors to sketch the village with A Xiao and join salt makers for two days. After preparing brine on day one, everyone would have to wait for the sun.'),
+  fromNotice('240123','finance','year-2023','2023 financial disclosure by the residents’ group',
+    'On 11 January 2024, the accountant shared the previous year’s accounts in the residents’ chat and posted them on the noticeboard at the flood control building. Residents were invited to ask about the figures.')
 ].sort((a,b)=>b.date.localeCompare(a.date))
 
 export function originalLink(anchor,t) {
@@ -46,7 +50,7 @@ const dateLabel=(iso,t)=>{
   const [year,month,day]=iso.split('-')
   return `<time datetime="${iso}">${t(`${year}年${+month}月${+day}日`,iso)}</time>`
 }
-const destination=(item,href)=>href(item.page)+'#'+item.anchor
+const destination=(item,href)=>href(item.page)+(item.anchor?'#'+item.anchor:'')
 export function latest({t,href,icon}) {
   const item=updates[0]
   return `<aside class="village-news">
@@ -55,15 +59,54 @@ export function latest({t,href,icon}) {
   </aside>`
 }
 export function recentRow(item,{t,href,icon,esc}){
-  if(item.original && !/^https:\/\/mp\.weixin\.qq\.com\/s[/?]/.test(item.original)) throw Error('Check WeChat source '+item.date)
-  const row=`<a class="news-entry" data-year="${item.date.slice(0,4)}" href="${destination(item,href)}">
-    <span class="entry-mark">${dateLabel(item.date,t)}<span>${item.by?t('公众号摘编','WeChat digest'):t('项目简报','Project news')}</span></span>
-    <span class="entry-story"><strong>${t(...item.title)}</strong><span>${t(...item.lead)}</span>
-    ${item.by?`<small>${t('原文署名','By')} <span lang="zh-Hans">${item.by}</span></small>`:''}</span>
+  const year=item.date.slice(0,4)
+  const label=item.id==='240123'?t('旧站公示','Village archive'):
+    item.original?t('公众号摘编','WeChat digest'):t('项目简报','Project news')
+  const scope=item.id==='241202'?t(' · 仅列主标题',' · Main title only'):''
+  const attribution=item.by?`<small>${t('原文署名','By')} <span lang="zh-Hans">${esc(item.by)}</span>${scope}</small>`:''
+  const row=`<a class="news-entry"${item.original?'':' data-year="'+year+'"'} href="${destination(item,href)}">
+    <span class="entry-mark">${dateLabel(item.date,t)}<span>${label}</span></span>
+    <span class="entry-story"><strong>${esc(t(...item.title))}</strong><span>${esc(t(...item.lead))}</span>${attribution}</span>
     <span class="entry-link">${t('站内阅读','Read here')}${icon('arrow')}</span>
   </a>`
   if(!item.original) return row
-  return `<div class="news-pair" data-year="${item.date.slice(0,4)}">${row.replace(/ data-year="\d{4}"/,'')}<a class="more" href="${esc(item.original)}" target="_blank" rel="noopener noreferrer">${t('微信原文','WeChat original')}${icon('out')}</a></div>`
+  return `<div class="news-pair" data-year="${year}">${row}<a class="more" href="${esc(item.original)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('微信原文 · ','WeChat original · ')+t(...item.title))}">${t('微信原文','WeChat original')}${icon('out')}</a></div>`
+}
+
+// A title and description in MDX work on their own, with no separate village page required.
+function articleRow(item,{t,icon,esc}) {
+  const {date,url,title,description,author}=item
+  return `<a class="news-entry" data-year="${date.slice(0,4)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+    <span class="entry-mark">${dateLabel(date,t)}<span>${t('公众号文章','WeChat article')}</span></span>
+    <span class="entry-story" lang="zh-Hans"><strong>${esc(title)}</strong>${description?'<span>'+esc(description)+'</span>':''}${author?'<small>'+esc(author)+'</small>':''}</span>
+    <span class="entry-link">${t('微信原文','Read on WeChat')}${icon('out')}</span></a>`
+}
+
+export function noticeList(ctx) {
+  const {t,esc}=ctx
+  const pairs=new Map(updates.filter(u=>u.original).map(u=>[u.original,u]))
+  const articles=[...updates.filter(u=>!u.original),...notices.filter(n=>n.title).map(n=>pairs.get(n.url)||n)]
+    .sort((a,b)=>b.date.localeCompare(a.date))
+  const other=notices.filter(n=>!n.title)
+  const years=[...new Set([...articles,...other].map(n=>n.date.slice(0,4)))].sort().reverse()
+  const filters=`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output aria-live="polite" data-unit="${t('条','items')}">${articles.length+other.length} ${t('条','items')}</output></div>`
+  const rows=articles.map(item=>item.url?articleRow(item,ctx):recentRow(item,ctx)).join('')
+  if(!other.length) return filters+rows
+
+  // Preserve the original post order even when one of several same-day titles is known.
+  const multiple=new Set(notices.filter((n,i)=>n.date===notices[i-1]?.date).map(n=>n.date))
+  const dates=years.map(year=>{
+    const list=other.filter(n=>n.date.startsWith(year))
+    if(!list.length) return ''
+    return `<div class="notice-year"><h3>${year}</h3><div>${list.map(({date,url,order})=>{
+      const [,m,d]=date.split('-')
+      const number=multiple.has(date)?' · '+order:''
+      return `<a href="${esc(url)}" data-year="${year}" target="_blank" rel="noopener noreferrer" aria-label="${t('微信原文','WeChat')} ${date}${number}"><time datetime="${date}">${t(+m+'月'+(+d)+'日',m+'-'+d)}</time>${number}</a>`
+    }).join('')}</div></div>`
+  }).join('')
+  return `${filters}<div class="notice-reading"><a class="more notice-jump" href="#wechat-dates">${t('按日期找其他微信原文','Other posts by date')} ↓</a>${rows}</div>
+    <section class="notice-dates-list" id="wechat-dates"><h2>${t('其他微信原文','Other WeChat posts')}</h2>
+    <p>${t('这些文章的标题还在核对。点日期看原文，同一天有多篇时按序号区分。','These posts are indexed by date while their titles are being checked. Numbers distinguish posts from the same day.')}</p>${dates}</section>`
 }
 
 export function wechat({t,copy,icon},full=false) {

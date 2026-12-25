@@ -48,7 +48,9 @@ while (todo.length) {
   for (const m of html.matchAll(/<(?:video|audio) ([^>]+)>/g)) assert(m[1].includes('preload="none"')&&!m[1].includes('autoplay'))
   if(from.endsWith('/announcements/')) {
     const links = [...html.matchAll(/href="(https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+)"/g)].map(m=>m[1])
-    assert.deepEqual(links,notices.map(n=>n.url),from+' must list each WeChat original once, in order')
+    const ordered=[...notices.filter(n=>n.title),...notices.filter(n=>!n.title)]
+    assert.deepEqual(links,ordered.map(n=>n.url),from+' must list each original once, newest first in each section')
+    assert(!html.includes('老市村公众号图文') && !html.includes('Laoshi on WeChat'))
   }
 }
 assert.deepEqual(seen,pages)
@@ -316,15 +318,35 @@ for(const [lang,home] of [['cn','index.html'],['en','en/index.html']]) {
   const contact=read(lang+'/contact/index.html'),news=read(lang+'/announcements/index.html')
   const garden=read(lang+'/community-garden/index.html')
   const dates=[...news.matchAll(/<time(?: datetime="([^"]+)">|>([0-9-]+)<)/g)].map(m=>m[1]||m[2])
-  const expected=[...notices,...updates.filter(u=>!u.original)]
-  assert.deepEqual(dates,expected.map(i=>i.date).sort().reverse())
+  const reading=[...notices.filter(n=>n.title),...updates.filter(u=>!u.original)]
+  const other=notices.filter(n=>!n.title)
+  const expected=[...reading,...other]
+  assert.deepEqual(dates,[...reading.map(i=>i.date).sort().reverse(),...other.map(n=>n.date)])
   assert.equal((news.match(/data-year="/g)||[]).length,expected.length)
+  for(const year of new Set(expected.map(n=>n.date.slice(0,4)))) {
+    assert.equal(news.split('data-year="'+year+'"').length-1,expected.filter(n=>n.date.startsWith(year)).length)
+  }
+  assert.equal(news.includes('id="wechat-dates"'),other.length>0)
+  for(const n of other) {
+    const link=news.match(new RegExp('<a href="'+n.url+'"[^>]*>[\\s\\S]*?</a>'))?.[0]
+    assert(link?.includes('datetime="'+n.date+'"'),n.id)
+    if(notices.filter(m=>m.date===n.date).length>1) assert(link.includes(' · '+n.order),n.id)
+  }
   const pairs=news.match(/<div class="news-pair"[^>]*>[\s\S]*?<\/div>/g)||[]
   const digests=updates.filter(u=>u.original)
   assert.equal(pairs.length,digests.length)
   for(const item of digests) {
-    assert(pairs.some(row=>row.includes('/'+item.page+'/#'+item.anchor) && row.includes('href="'+item.original+'"')),item.anchor)
-    assert(read(lang+'/'+item.page+'/index.html').includes('href="'+item.original+'"'),item.page)
+    const row=pairs.find(r=>r.includes('href="'+item.original+'"'))
+    const target='/'+item.page+'/'+(item.anchor?'#'+item.anchor:'')
+    assert(row?.includes(target) && row.includes('datetime="'+item.date+'"'),item.id)
+    const i=Number(lang==='en')
+    assert(row.includes('<strong>'+item.title[i]+'</strong>') && row.includes('<span>'+item.lead[i]+'</span>'),item.id)
+    if(['261020','260513','260124'].includes(item.id)) {
+      assert(read(lang+'/'+item.page+'/index.html').includes('href="'+item.original+'"'),item.page)
+    }
+  }
+  for(const id of ['240123','240402','241202','241203','241204','250624','260124','260513','261020']) {
+    assert(digests.some(d=>d.id===id),id)
   }
   assert(read(home).includes(lang+'/'+updates[0].page+'/#'+updates[0].anchor))
   for(const html of [news,contact,garden]) {

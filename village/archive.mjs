@@ -3,15 +3,24 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 const base = fileURLToPath(new URL('../content/', import.meta.url))
 const read = name => fs.readFileSync(path.join(base, name),'utf8')
-const titles = JSON.parse(fs.readFileSync(new URL('./notice-titles.json',import.meta.url)))
+// Titles and short extracts are kept with their own WeChat URL, including on multi-post days.
+function noticeField(raw, name) {
+  const value = raw.match(new RegExp('^'+name+':[ \\t]*(.*)$','m'))?.[1].trim()
+  if (!value) return
+  if (value.startsWith('"')) return JSON.parse(value)
+  return value.replace(/^'(.*)'$/, '$1').replaceAll("''","'")
+}
 export const notices = fs.readdirSync(path.join(base,'announcements')).filter(n=>n.endsWith('.mdx')).map(n=>{
-  const raw = read('announcements/'+n)
+  const raw = read('announcements/'+n).split(/^---\s*$/m)[1] || ''
   const date = raw.match(/^date: ["']?(\d{4}-\d\d-\d\d)/m)?.[1]
   const url = raw.match(/^url: ["']?(https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+)/m)?.[1]
   if (!date || !url) throw Error('Check notice '+n)
   // The unsuffixed file comes first, then -2, -3, ... even if readdir lists -2 first.
   const order = Number(n.match(/-(\d+)\.mdx$/)?.[1] || 1)
-  return {id:path.basename(n,'.mdx'),date,url,order,title:titles[url] || raw.match(/^title:\s*(.+)$/m)?.[1]}
+  const title = noticeField(raw,'title')
+  const description = noticeField(raw,'description')
+  if (description && !title) throw Error('Missing title for '+n)
+  return {id:path.basename(n,'.mdx'),date,url,order,title,description,author:noticeField(raw,'author')}
 }).sort((a,b)=>b.date.localeCompare(a.date) || a.order-b.order)
 
 export const stories = [

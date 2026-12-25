@@ -1,6 +1,6 @@
 import {searchMeta,searchFiles,indexNowKey} from './seo.mjs'
 import {messagePanel} from './contact.mjs'
-import {updates,recentRow,wechat,contactChoices} from './engage.mjs'
+import {updates,noticeList,wechat,contactChoices} from './engage.mjs'
 import {festivalNames,festivalArchive,festivalYear} from './festival.mjs'
 import {communityPage,communityNames} from './community.mjs'
 import {navigation,homepage,participate} from './navigation.mjs'
@@ -120,11 +120,6 @@ function build(slug,en) {
   const collection = (links)=>links.map(([date,name,url])=>ext(url,`${date?'<time>'+date+'</time>':''}<span lang="zh-Hans">${esc(name)}</span>`)).join('')
   const papers = list=>`<aside class="related"><h2>${t('资料下载','Further reading')}</h2>${list.map(i=>docs[i]).map(([file,cn,eng,size])=>`<a class="row" href="${base}pdf/${file}">${icon('file')}<span>${t(cn,eng)} <small>PDF · ${size}</small></span>${icon('down')}</a>`).join('')}</aside>`
   const cards = list=>`<div class="cards ${list.length===2?'pair':''}">${list.map(x=>`<a href="${href(x.slug)}"><div>${img(x.image,'small',false)}</div><small>${tr(x.label||x.date)}${x.language && x.language!==langName(en)?t(' · 英文原文',' · In Chinese'):''}</small><h3>${tr(x.title)} ${icon('out')}</h3><p>${tr(x.lead)}</p></a>`).join('')}</div>`
-  const archivedRow = ({date,url,title},i)=>{
-    const count = notices.filter(n=>n.date===date).length
-    const number = count>1?' · '+(i-notices.findIndex(n=>n.date===date)+1):''
-    return `<a class="row" data-year="${date.slice(0,4)}" href="${esc(url)}" rel="noopener noreferrer" target="_blank"><time>${date}</time><span>${title?'<span lang="zh-Hans">'+esc(title)+'</span>':t('老市村公众号图文','Laoshi on WeChat')+number}</span><small>${t('微信原文','WeChat · Chinese')}</small>${icon('out')}</a>`
-  }
   const section = x=>`<section><h2>${tr(x.title)}</h2><p>${tr(x.text)}</p>${x.image?figure(x.image):''}</section>`
   const figure = id=>`<figure>${img(id,'text')}<figcaption>${photos[id][en?2:1]}</figcaption></figure>`
   const intro = (title,lead,eyebrow='')=>`<div class="intro"><div class="crumb">${link('')} ${icon('next')} ${eyebrow||title}</div><h1>${title}</h1><p>${lead}</p></div>`
@@ -217,13 +212,7 @@ function build(slug,en) {
     body=intro(title,lead)+cards(stories)+related(['history','library','volunteer'])
   } else if(slug==='announcements') {
     lead=t('项目简报标注事情发生的日期，公众号文章标注原刊日期。往期活动的报名和缴费信息仅供回顾。','Project news uses event dates. WeChat articles use publication dates. Old registration and payment details are historical.')
-    // Keep a digest and its original together, in the original's place in the archive.
-    const digests=new Map(updates.filter(u=>u.original).map(u=>[u.original,u]))
-    const entries=[...updates.filter(u=>!u.original),...notices.map(n=>digests.get(n.url) || n)]
-      .sort((a,b)=>b.date.localeCompare(a.date))
-    const rows=entries.map(item=>item.url?archivedRow(item,notices.indexOf(item)):recentRow(item,{t,href,icon,esc})).join('')
-    const years=[...new Set(entries.map(n=>n.date.slice(0,4)))].sort().reverse()
-    body=intro(title,lead)+wechat({t,copy,icon},true)+`<div class="filters" hidden>${['',...years].map(y=>`<button value="${y}" aria-pressed="${!y}">${y||t('全部','All')}</button>`).join('')}<output aria-live="polite" data-unit="${t('条','items')}">${entries.length} ${t('条','items')}</output></div>${rows}${related(['organization','finance'])}`
+    body=intro(title,lead)+wechat({t,copy,icon},true)+noticeList({t,href,icon,esc})+related(['organization','finance'])
   } else if(slug==='events') {
     lead=t('这里收录已经结束的活动。想了解下一次安排，可以先与村里联系。','These events have ended. Contact the village about future dates.')
     body=intro(title,lead)+cards(activities)+festivalArchive({t,tr,href,icon,base})+collection(festivalLinks)+related(['nature-school','tamarind-festival','contact'])
@@ -265,7 +254,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=visitor11">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=agora6"><script defer src="${base}hall.js?rev=square4"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=visitor11"></script>`:''}
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=${slug==='announcements'?'notices12':'visitor11'}">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=agora6"><script defer src="${base}hall.js?rev=square4"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=visitor11"></script>`:''}
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 for (const slug of pageSlugs) for(const en of [false,true]) build(slug,en)
