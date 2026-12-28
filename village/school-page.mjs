@@ -3,6 +3,7 @@
 // of the vision in both languages. Team and programme copy stays in one place.
 import {schoolArchive as school} from './school-content.mjs'
 import {photos} from './photos.mjs'
+import {winterCamp} from './activity-list.mjs'
 import {vision} from './village-voices.mjs'
 
 const opening = [
@@ -38,6 +39,7 @@ export function schoolPage({t,tr,esc,link,href,img,activities,schoolLinks}) {
       <section class="school-intro" id="vision">
         <h1>${t('老市自然学校','Laoshi Nature School')}</h1>
         <p>${local(opening)}${local(vision)}${t(',因为您的到来, 让这个社区变得更美好。',' Your presence makes this community a better place.')}</p>
+        ${winterCamp.open?`<div><a href="${href('activities-at-nature-school')}#recruiting"><strong>${t('正在招募','Open for registration')}</strong> · ${local(winterCamp.name)}${t('｜足球与阅读冬令营',' · Football and Reading Winter Camp')} →</a></div>`:''}
       </section>
       <nav class="school-places" aria-label="${t('在村里学习','Learn in the village')}">
         ${link('library',t('平民书馆','Pingmin Library'))}

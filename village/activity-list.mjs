@@ -22,6 +22,37 @@ const paths={
 }
 const symbol=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="${paths[name]}"/></svg>`
 
+// Keep current recruitment separate from the date filter for past activities.
+export const winterCamp = {
+  open:true,
+  name:['酸豆树下的足球队','The Tamarind Tree Team'],
+  url:['https://www.footballbeyond.org/winter-camp','https://www.footballbeyond.org/en/winter-camp']
+}
+
+function campCard({t,tr,esc,img,icon}) {
+  return `<article class="al-camp" id="winter-camp" aria-labelledby="camp-title">
+    <figure>${img('football','text')}<figcaption>${t('海头足球队往期合影','A team photo from Haitou')}</figcaption></figure>
+    <div class="al-camp-info">
+      <p class="al-camp-place">${t('海南儋州 · 海头镇老市村','Laoshi Village · Haitou, Danzhou, Hainan')}</p>
+      <h3 id="camp-title">${esc(tr(winterCamp.name))}<span>${t('足球与阅读冬令营','Football and Reading Winter Camp')}</span></h3>
+      <div class="al-camp-facts">
+        <span>${symbol('calendar')} ${t('暂拟 2027 年 1 月 24–29 日','Proposed dates · Jan 24–29, 2027')}</span>
+        <span>${symbol('age')} ${t('9–14 岁，零基础也欢迎','Ages 9–14 · Beginners welcome')}</span>
+      </div>
+      <p>${t('上午，本地和外地的孩子组队练球，踢一场「酸豆杯」友谊赛。下午，跟老市姐妹在平民书馆读地图，带着图鉴巡村观鸟、认植物，到珠碧江湿地岸边认贝类。听听村里晒盐的故事，再为社区花园画草图，动手布置书馆或酸豆树下的一角。','Local and visiting children practise together in the mornings and play in the Tamarind Cup. In the afternoons, women from Laoshi guide them as they read maps at Pingmin Library, spot birds and plants in the village and identify shells from the banks of the Zhubi River. They hear stories of the salt fields and help improve a corner of the library or tamarind grove.')}</p>
+      <div class="al-camp-rates">
+        <span>${t('首届体验价','Inaugural rates')}</span>
+        <strong>${t('住宿 1,980 元/人','Overnight ¥1,980 per child')}</strong>
+        <strong>${t('走读 580 元/人','Day camp ¥580 per child')}</strong>
+      </div>
+      <div class="al-camp-join">
+        <a class="action" href="${esc(tr(winterCamp.url))}" rel="noopener noreferrer" target="_blank">${t('查看行程并登记意向','See itinerary and register interest')}${icon('out')}</a>
+        <small>${t('前往「带球前行」免费登记，不锁定名额。','Opens Football Beyond. Registering interest is free and does not reserve a place.')}</small>
+      </div>
+    </div>
+  </article>`
+}
+
 export function activityList({t,tr,esc,href,img,link,icon,activities}) {
   const items=activities.map(archivedCard).sort((a,b)=>b.dates[0].localeCompare(a.dates[0]))
   const card=({slug,image,data,dates,title})=>{
@@ -48,9 +79,11 @@ export function activityList({t,tr,esc,href,img,link,icon,activities}) {
     <div class="al-inner">
       <h1>${t('全部活动','All Activities')}</h1>
       <section id="recruiting">
-        <h2>${t('正在招募的活动','Open for registration')}</h2>
-        <p>${t('暂无公开招募的活动。','No activities are open for registration at present.')}
-          ${link('announcements',t('查看社区公告','View village notices'),'al-link',icon('arrow'))}</p>
+        <div class="al-recruit-heading">
+          <h2>${t('正在招募的活动','Open for registration')}</h2>
+          ${link('announcements',t('查看社区公告','View village notices'),'al-link',icon('arrow'))}
+        </div>
+        ${winterCamp.open?campCard({t,tr,esc,img,icon}):`<p>${t('暂无公开招募的活动。','No activities are open for registration at present.')}</p>`}
       </section>
       <section id="past">
         <h2>${t('往期活动','Past activities')}</h2>

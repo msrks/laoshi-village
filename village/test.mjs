@@ -1,4 +1,5 @@
 import {updates} from './engage.mjs'
+import {winterCamp} from './activity-list.mjs'
 // Run after build.mjs. No network or external dependencies required.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -224,6 +225,16 @@ for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
   assert(read(lang+'/donate/index.html').split('<main id="main">')[1].split('</main>')[0].includes(lang+'/finance/'))
   for(const anchor of ['#festival-archive','#recruiting','#past'])assert(nav.includes(anchor+'"')&&home.includes(anchor+'"'))
   phrases(lang+'/activities-at-nature-school','id="recruiting"','id="past"','2024-04-27','2024-05-18')
+  const current=read(lang+'/activities-at-nature-school/index.html').split('<section id="recruiting">')[1].split('</section>')[0]
+  const schoolIntro=read(lang+'/nature-school/index.html').split('id="vision">')[1].split('</section>')[0]
+  assert.equal(schoolIntro.includes('activities-at-nature-school/#recruiting'),winterCamp.open)
+  assert.equal(current.includes('id="winter-camp"'),winterCamp.open)
+  if(winterCamp.open){
+    const url='https://www.footballbeyond.org/'+(lang==='cn'?'':'en/')+'winter-camp'
+    assert(current.includes('href="'+url+'"')&&current.includes('images/football.webp'))
+    assert(current.includes('1,980')&&current.includes('580')&&current.includes('2027'))
+    assert(!/data-dates=|<form[ >]|暂无公开招募|No activities are open/.test(current))
+  }
 }
 console.log('Verified drop-down menus, activity archives and three homepage invitations in both languages.')
 
