@@ -6,7 +6,7 @@ import {communityPage,communityNames} from './community.mjs'
 import {navigation,homepage,participate} from './navigation.mjs'
 import {saltFields} from './salt-fields.mjs'
 import {schoolPage} from './school-page.mjs'
-import {activityList,lesson} from './activity-list.mjs'
+import {activityList,lesson,winterCamp} from './activity-list.mjs'
 import {publicHall as hall,hallName} from './council/entry.mjs'
 import {gardenPage,fieldGuides,gazetteer,localNotes} from './field-notes.mjs'
 import {recordNames,renderRecord} from './service/render.mjs'
@@ -105,8 +105,19 @@ function build(slug,en) {
   }
   const nav = navigation({slug,t,href,icon})
   const lang = `<a class="lang" lang="${langName(!en)}" href="${missing?root+'/en/':(base+paths(slug,!en)||'./')}">${icon('globe')}${t('English','中文')}</a>`
+  const campInvite = home && winterCamp.open ? `<a class="camp-invite" href="${esc(tr(winterCamp.url))}">
+    <svg class="camp-ball" aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <circle cx="16" cy="16" r="14.5"/>
+      <path d="m16 10 6 4-2.25 7.2h-7.5L10 14Z M16 2l4.6 1-4.6 3-4.6-3Z M4 8l2.5 4.7-4.8 4.1Q1 13 4 8Z M28 8l-2.5 4.7 4.8 4.1Q31 13 28 8Z M5.8 26l5.4-.5 1 4.1Z M26.2 26l-5.4-.5-1 4.1Z" fill="currentColor"/>
+      <path d="M16 6v4M6.5 12.7 10 14m12 0 3.5-1.3M11.2 25.5l1.05-4.3m8.55 4.3-1.05-4.3"/>
+    </svg>
+    <span class="camp-invite-copy"><strong>${esc(tr(winterCamp.name))}</strong>
+      <span>${t('足球与阅读冬令营 · 9–14 岁','Football and Reading Winter Camp · Ages 9–14')}</span>
+    </span>
+    <span class="camp-invite-action">${t('冬令营报名','Sign up')} ${icon('arrow')}</span>
+  </a>` : ''
   const header = `<a class="skip" href="#main">${t('跳到正文','Skip to content')}</a>
-  <header id="top"><div class="wrap top">${brand}<nav aria-label="${t('主导航','Main navigation')}">${nav}</nav>
+  ${campInvite}<header id="top"><div class="wrap top">${brand}<nav aria-label="${t('主导航','Main navigation')}">${nav}</nav>
     <div class="utilities">${lang}
       <details class="menu"><summary aria-label="${t('导航菜单','Menu')}">${icon('menu')}${icon('close')}</summary>
       <nav aria-label="${t('移动导航','Mobile navigation')}">${nav}</nav></details>
@@ -254,7 +265,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${share}"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">`}
 <link rel="icon" href="${base}mark.svg?rev=zhubi" type="image/svg+xml">
 <link rel="preload" href="${base}laoshi-ink.woff" as="font" type="font/woff" crossorigin>
-<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=${slug==='announcements'?'notices12':'visitor11'}">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=agora6"><script defer src="${base}hall.js?rev=square4"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=visitor11"></script>`:''}
+<meta name="theme-color" content="#164e42"><link rel="stylesheet" href="${base}site.css?rev=${home&&winterCamp.open?'camp1':slug==='announcements'?'notices12':'visitor11'}">${slug==='nature-school'?`<link rel="stylesheet" href="${base}school-page.css">`:(slug==='activities-at-nature-school'||activity&&!en)?`<link rel="stylesheet" href="${base}activity-list.css"><script defer src="${base}activity-list.js"></script>`:''}${slug==='forum'?`<link rel="stylesheet" href="${base}hall.css?rev=agora6"><script defer src="${base}hall.js?rev=square4"></script>`:''}${slug.startsWith('salt-154')?`<link rel="stylesheet" href="${base}voices.css?rev=1">`:''}<script defer src="${base}site.js?rev=garden7"></script>${home||slug==='contact'?`<script defer src="${base}contact.js?rev=visitor11"></script>`:''}
 </head><body class="${home?'home':'inner'}">${header}<main id="main">${body}</main>${footer}</body></html>`)
 }
 for (const slug of pageSlugs) for(const en of [false,true]) build(slug,en)

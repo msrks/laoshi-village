@@ -183,6 +183,13 @@ assert(read('cn/forum/index.html').includes('实名公开讨论')&&read('cn/foru
 for (const [lang,path] of [['cn','index.html'],['en','en/index.html']]) {
   const html=read(path)
   assert.equal((html.match(/<details class="navgroup/g)||[]).length,10,'Five menu groups on desktop and mobile')
+  const invite=html.match(/<a class="camp-invite"[^>]*>.*?<\/a>/s)?.[0]
+  assert.equal(!!invite,winterCamp.open)
+  if(invite){
+    assert(html.indexOf(invite)<html.indexOf('<header id="top">'))
+    assert(invite.includes('href="https://www.footballbeyond.org/'+(lang==='cn'?'':'en/')+'winter-camp"'))
+    assert(invite.includes(lang==='cn'?'冬令营报名':'Sign up'))
+  }
   const nav=html.split('<nav aria-label="')[1].split('</nav>')[0]
   const home=html.split('<div class="wrap directory">')[1].split('</main>')[0]
   const headings=[...home.matchAll(/<h2 id="home-[^"]+">([^<]+)<\/h2>/g)].map(m=>m[1])
