@@ -984,3 +984,34 @@ html[lang=en] .v-consent{margin-right:.35em}
   .v-send{width:100%}
 }
 @media print{.v-message,.v-topic,.v-top{display:none!important}}
+
+/* The invitation sits above the photo and navigation, outside the slideshow. */
+.home .camp-invite+header{top:auto;scroll-margin-top:80px}
+.camp-invite{display:flex;align-items:center;justify-content:center;gap:18px;background:#ffdc87;color:#103f34;padding:10px var(--space);line-height:1.4}
+.camp-invite:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.camp-ball{flex:none}
+.camp-invite-copy{display:flex;align-items:center;gap:16px;font-size:16px}
+.camp-invite-copy strong{font-size:19px;letter-spacing:.03em}
+.camp-invite-copy:lang(en){text-wrap:balance}
+.camp-invite-copy span{border-left:1px solid #103f3459;padding-left:16px}
+.camp-invite-action{display:flex;gap:9px;align-items:center;border-radius:24px;padding:9px 18px;background:#124738;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;margin-left:6px}
+.camp-invite-action .icon{transition:transform .2s}
+.camp-invite:is(:hover,:focus-visible) .camp-invite-action{background:#072e24}
+.camp-invite:is(:hover,:focus-visible) .icon{transform:translateX(3px)}
+@media(max-width:900px){
+  .camp-invite{gap:12px;padding:10px 5vw}
+  .camp-invite-copy{display:grid;gap:2px;font-size:14px}
+  .camp-invite-copy strong{font-size:17px}
+  .camp-invite-copy span{border:0;padding:0}
+  .camp-invite-action{font-size:14px;gap:5px;padding:9px 14px}
+}
+@media(max-width:560px){
+  .camp-invite{justify-content:space-between;padding-inline:4vw;gap:10px}
+  .camp-invite-copy{flex:1;font-size:13px}
+  .camp-invite-copy strong{font-size:16px}
+  .camp-invite-action{margin-left:0;padding:9px 12px}
+  .camp-ball{width:25px;height:25px}
+}
+@media(max-width:389px){.camp-invite-copy:lang(en) strong{font-size:14px;letter-spacing:0}}
+@media(max-width:355px){.camp-ball{display:none}.camp-invite-copy{font-size:12px}}
+@media print{.camp-invite{display:none}}
