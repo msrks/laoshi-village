@@ -46,7 +46,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
       <a class="agora-primary" href="${pilot}" target="_blank" rel="noopener noreferrer">${t('村民进入议事厅','Residents: enter the assembly')} ${icon('out')}</a>
       <a class="agora-secondary" href="#agora-values">${t('了解我们的约定','Our shared commitments')} ${icon('arrow')}</a>
     </div>
-    <p class="agora-note">${t('首次参加需邀请码、<span>本人手机验证及村民身份审核。</span>','First-time participation requires an invitation, phone verification and village membership review.')}</p>
+    <p class="agora-note">${t('用真实姓名和本人手机号登记。<span>谭喜云核实村民身份后即可进入。</span>','Register with your real name and verify your mainland Chinese mobile number. Tan Xiyun will check your village membership before you can enter.')}</p>
   </section>
   <section class="agora-values" id="agora-values" aria-labelledby="agora-values-title">
     <h2 id="agora-values-title">${t('参与公共生活，从三件事开始。','Public life begins with three commitments.')}</h2>
@@ -59,7 +59,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
   const body=`${agora}<section class="agora-enter" id="enter" aria-labelledby="agora-enter-title">
   <h2 id="agora-enter-title">${t('怎样参与','Take part')}</h2>
   <div class="agora-paths">
-    <a href="${pilot}" target="_blank" rel="noopener noreferrer"><strong>${t('参与讨论与查看回音','Join discussions and follow responses')} ${icon('arrow')}</strong><p>${t('已核验的村民可以表达意见、查看居民小组答复与公共问答档案。','Verified residents can share views and read responses and the public Q&A archive.')}</p></a>
+    <a href="${pilot}" target="_blank" rel="noopener noreferrer"><strong>${t('参与讨论与查看回音','Join discussions and follow responses')} ${icon('arrow')}</strong><p>${t('提意见、说诉求，可选村内实名讨论或私下反映。申请、举报只私下办理。进度和答复在「我的回音」查看。','Choose village discussion or private feedback for ideas and requests. Applications and reports stay private. Check My replies for updates.')}</p></a>
     <a href="#participation-guide"><strong>${t('阅读议事公约','Explore the ground rules')} ${icon('arrow')}</strong><p>${t('自由表达、相互尊重、程序公正，让不同意见都得到认真对待。','Freedom of expression, mutual respect, and a fair process for disagreement.')}</p></a>
   </div>
   <nav class="agora-shortcuts" aria-label="${t('村民快捷入口','Resident links')}">
@@ -73,7 +73,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
   <summary>${t('议事公约、登记说明和参考资料','Ground rules, registration and reference materials')} ${icon('expand')}</summary>
   <div class="he">
     <div class="he-top" hidden><h2>${t('参与其中','Take part')}</h2><span>${t('试用版','Pilot')}</span></div>
-    <p class="he-status" hidden>${t('首次登记需要邀请码。本页可写草稿，正式留言请登录议事厅。','New residents need an invitation. Draft here or sign in to submit a message.')}</p>
+    <p class="he-status" hidden>${t('首次登记请用真实姓名和本人手机号。本页可写草稿，正式留言请登录议事厅。','Register with your name and mobile number. Draft here or sign in to submit a message.')}</p>
     <div class="he-main" hidden>
       <div id="topics">
         <div class="he-switch" hidden>
@@ -105,19 +105,19 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
             <button id="clear-opinion" type="button">${t('清空全部草稿','Clear all drafts')}</button>
           </div>
         </div>
-        <div class="he-trial">${entry('','村民登录与邀请登记','Resident sign-in and registration')}${entry('public','进入实名公开讨论','Open village discussion')}${entry('private','进入私下反映','Open private feedback')}${entry('mine','我的回音','My replies')}${entry('archive','公共问答档案','Village Q&A archive')}</div>
+        <div class="he-trial">${entry('','村民手机注册与登录','Resident sign-in and registration')}${entry('public','进入实名公开讨论','Open village discussion')}${entry('private','进入私下反映','Open private feedback')}${entry('mine','我的回音','My replies')}${entry('archive','公共问答档案','Village Q&A archive')}</div>
       </section>
     </div>
     <div class="he-help">
       ${info('response',t('我的回音 · 小组怎么回复？','My records · How will the group respond?'),`
-        <p>${t('登录后，进入议事厅选议题。没有对应议题时，选“其他村务”。在“我的回音”看正式留言的进度、答复或退回理由。私下反映的答复只回给本人。这里的草稿没有提交，不会出现在记录里。','After signing in, choose a topic. Use Other village matters if no topic fits. Check My records for updates, replies or reasons for a return. Only the sender receives a private reply. Local drafts are not submitted and will not appear there.')}</p>
+        <p>${t('登录后点「提意见」「说诉求」「提申请」或「我要举报」。也可以点「选议题」参与讨论。在“我的回音”看正式留言的进度、答复或退回理由。私下反映的答复只回给本人。这里的草稿没有提交，不会出现在记录里。','Sign in to share an idea, make a request, submit an application or report a concern. You can also join an ongoing discussion. Check My records for updates, replies or reasons for a return. Only the sender receives a private reply. Local drafts are not submitted and will not appear there.')}</p>
         <p>${t('建议议题结束后 10 个工作日内，小组公布不同意见，包括少数人的意见。哪些采纳了？哪些没采纳，为什么？还要核实的事，由谁跟进，哪天再回话？只说事情，不透露谁家反映了什么。','Within ten working days of closing a topic, the group should summarise views, including minority opinions, what was adopted or declined and why. For unresolved matters, name a responsible role and the next update date. Do not identify households.')}</p>`)}
       ${info('privacy',t('怎么注册？谁能看见我的话？','How do I register? Who can read my words?'),`
-        <p>${t('试点使用境外托管。请先了解姓名、手机号和留言在境外处理和存储的安排，单独同意后再登记。用真实姓名和本人手机号注册，由管理员人工核对本村村民身份。通过后才能看村内留言、发言和查回复。','The pilot is hosted outside mainland China. Review and separately consent to overseas processing and storage of your name, mobile number and messages before registering. Use your real name and phone number. An administrator checks village membership before you can read discussions, comment or see replies.')}</p>
+        <p>${t('试点使用境外托管。请先了解姓名、手机号和留言在境外处理和存储的安排，单独同意后再登记。点「手机注册 / 登录」，填真实姓名和本人大陆手机号，输入短信验证码。由谭喜云核实本村身份。页面开着时会自动进入，离开后可以用同一姓名和手机登录。通过后才能看村内留言、发言和查回复。','The pilot is hosted outside mainland China. Review and separately consent to overseas processing and storage of your name, mobile number and messages before registering. Use your real name and mainland Chinese mobile number. Enter the text code. After Tan Xiyun verifies your membership, the waiting page opens the forum automatically. If you leave, return and sign in with the same name and number.')}</p>
         <p>${t('注册提醒邮件只含随机申请编号和登录审核入口，不含姓名、联系方式或留言。审核人在登录后核对资料。网站不收身份证照片、宅基地证件或家庭证明。','Email alerts contain only a random application number and a review link requiring sign-in. They omit names, contact details and comments. Do not send ID photos, property documents or family records.')}</p>
-        <p>${t('每条意见单独选。实名公开讨论要再确认署名，初审通过后仅向已核验村民显示姓名和原话。手机号不公开。别人仍可能截图。','Choose a readership for each message. Separately confirm your signature for each village discussion post. After review, only verified villagers see the name and words, never the phone number. Screenshots remain possible.')}</p>
+        <p>${t('意见和诉求可自行选择范围。实名公开讨论要再确认署名，初审通过后仅向已核验村民显示姓名和原话。手机号不公开。别人仍可能截图。','Choose who sees each suggestion or request. Separately confirm your signature for each village discussion post. After review, only verified villagers see the name and words, never the phone number. Screenshots remain possible.')}</p>
         <p>${t('本轮登记及一般意见从申请起保留 30 天。本人可另行同意将署名提问、小组答复和进展永久保存到村内公共问答档案，登记到期后仍可查。仅限已核验村民查阅，可撤回归档。','Registration and ordinary messages are kept for 30 days from registration. You may separately opt in to keeping your signed question, reply and updates indefinitely for verified residents. You may later withdraw this permission.')}</p>
-        <p>${t('私下反映也要实名。只有本人和指定经办人可见姓名与原话，首批只有 1 名经办人。不得擅自改成公开留言。','Private messages also require a real name. Only you and authorised handlers can read your name and original message. Initially there is one handler. A private message must not be turned into a public post.')}</p>`)}
+        <p>${t('申请和举报只私下办理。私下反映也需实名，姓名、原话和答复仅本人和经办人谭喜云可见。涉及谭喜云本人的事，请直接联系居民小组另派人员线下办理。需正式手续的申请按通知另办。','Applications and reports stay private. Only you and Tan Xiyun can see your name, private message and reply. For matters involving Tan, ask the residents’ group to appoint another person offline. Formal applications may require additional steps.')}</p>`)}
       ${info('covenant',t('发言公约 · 不同意见也要留下','Discussion rules · Protect disagreement'),`
         <p>${t('公约草案。可以质疑干部和账目，不能骂人、曝光隐私、威胁或报复。说清哪件事有问题，只提问也可以。','Draft rules. Question officials and accounts. No insults, exposure of private information, threats or retaliation. Say what concerns you. A question alone is enough.')}</p>
         <details><summary>${t('读完整的八条约定','Read all eight commitments')} ${icon('expand')}</summary>${list(terms)}</details>
