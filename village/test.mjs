@@ -152,6 +152,11 @@ for (const lang of ['cn','en']){
   assert(forum.includes(lang==='cn'?'让每个人都有声音':'A voice for everyone'),'Agora mission missing in '+lang)
   const welcome=forum.split('<details class="agora-guide"')[0]
   const home=read(lang==='cn'?'index.html':'en/index.html').split('id="home-forum"')[1].split('</section>')[0]
+  const forumCopy=[home,forum,read('hall.js')].join('\n')
+  assert(!/谭(?:喜云|熙云|村长|组长|先生)|\b(?:Tan\s+Xi\s*yun|Xi\s*yun\s+Tan|Mr\.?\s+Tan)\b/i.test(forumCopy),'Keep personal names out of the forum introduction, guide and homepage in '+lang)
+  for (const term of (lang==='cn'?['居民小组','指定经办人','涉及经办人本人']:['residents’ group','designated reviewer','involves the reviewer'])) {
+    assert(forum.includes(term),'Explain verification, private handling and recusal in '+lang+' ('+term+')')
+  }
   const opening=welcome.split('<section class="agora-hero"')[1].split('</section>')[0]
   const mission=lang==='cn'?'让每个人都有声音，<span>让村庄因参与而更有力量。</span>':'A voice for everyone. <span>A stronger village through participation.</span>'
   assert(opening.includes(mission),'Keep the two-line opening')
