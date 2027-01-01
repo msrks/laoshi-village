@@ -1,3 +1,5 @@
+import {serveResidents} from './residents/web.mjs'
+const residentViews={} // bundled by package.py
 // Expose only the public form identifier, never the encrypted inbox or activation URL.
 // Private messages go directly from the visitor's browser to the approved provider.
 const sites=new Set(['https://www.laoshivillage.org','https://laoshivillage.org'])
@@ -40,6 +42,7 @@ async function guests(request,url){
 export default {
   async fetch(request,env){
     const url=new URL(request.url)
+    if(url.pathname==='/yishi'||url.pathname.startsWith('/yishi/'))return serveResidents(request,url,residentViews)
     if(url.pathname==='/api/visitor-qa')return guests(request,url)
     if(url.pathname!=='/api/contact')return env.ASSETS.fetch(request)
     if(request.method!=='GET')return answer({sent:false},405)

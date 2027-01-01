@@ -1,7 +1,7 @@
 import {items,terms,levels,laws} from './agenda.mjs'
 
 export const hallName=['村民议事厅','Village forum']
-const pilot='https://laoshi-resident-trial.safarifang.chatgpt.site/'
+const pilot='/yishi/'
 const first='other'
 const examples={
   priority:['两户都符合条件。一户三代人挤住，一户的房子有安全隐患。你会怎么排？','Two families qualify. One shares a crowded home across three generations. The other home is unsafe.'],
@@ -22,7 +22,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
     <details><summary>${t('再想一想','More to consider')} ${icon('expand')}</summary><p>${esc(tr(prompt))}</p><p>${esc(tr(note))}</p></details>
   </section>`).join('')
   // Historical answers and receipts stay accessible in every draft mode.
-  const entry=(path,cn,en)=>`<a class="he-pilot" href="${pilot}${path?'#'+path:''}" rel="noopener noreferrer" target="_blank"${['mine','archive'].includes(path)?'':` data-pilot="${path}"${path?' hidden':''}`}>${t(cn,en)} ${icon('out')}</a>`
+  const entry=(path,cn,en)=>`<a class="he-pilot" href="${pilot}${path?'#'+path:''}"${['mine','archive'].includes(path)?'':` data-pilot="${path}"${path?' hidden':''}`}>${t(cn,en)} ${icon('arrow')}</a>`
   const info=(id,label,content)=>`<details class="he-info" id="${id}"><summary>${label} ${icon('expand')}</summary><div>${content}</div></details>`
   const list=rows=>`<dl>${rows.map(([name,text])=>`<dt>${esc(tr(name))}</dt><dd>${esc(tr(text))}</dd>`).join('')}</dl>`
   const route=(key,label,scope)=>`<button type="button" data-route="${key}" aria-controls="he-writer" aria-pressed="false">
@@ -43,7 +43,7 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
     <p>${t('我们相信，每个人都有参与公共事务的能力。一个村庄真正的力量，不来自少数人的决定，而来自每一个人的参与、彼此尊重和共同协作。','We believe everyone has the capacity to take part in public life. A village draws its strength not from the decisions of a few, but from everyone’s participation, mutual respect and cooperation.')}</p>
     <p class="agora-conviction">${t('从老市开始，让自治成为生活，<span>让参与成为习惯。</span>','Let self-governance become part of everyday life. Let participation become a habit—starting in Laoshi.')}</p>
     <div class="agora-actions">
-      <a class="agora-primary" href="${pilot}" target="_blank" rel="noopener noreferrer">${t('村民进入议事厅','Residents: enter the assembly')} ${icon('out')}</a>
+      <a class="agora-primary" href="${pilot}">${t('村民进入议事厅','Residents: enter the assembly')} ${icon('arrow')}</a>
       <a class="agora-secondary" href="#agora-values">${t('了解我们的约定','Our shared commitments')} ${icon('arrow')}</a>
     </div>
     <p class="agora-note">${t('用真实姓名和本人手机号登记。<span>经居民小组核实身份后即可进入。</span>','Register with your real name and verify your mainland Chinese mobile number. The residents’ group will verify your village membership before you can enter.')}</p>
@@ -59,14 +59,14 @@ export function publicHall({t,tr,esc,base,link,icon,img}){
   const body=`${agora}<section class="agora-enter" id="enter" aria-labelledby="agora-enter-title">
   <h2 id="agora-enter-title">${t('怎样参与','Take part')}</h2>
   <div class="agora-paths">
-    <a href="${pilot}" target="_blank" rel="noopener noreferrer"><strong>${t('参与讨论与查看回音','Join discussions and follow responses')} ${icon('arrow')}</strong><p>${t('提意见、说诉求，可选村内实名讨论或私下反映。申请、举报只私下办理。进度和答复在「我的回音」查看。','Choose village discussion or private feedback for ideas and requests. Applications and reports stay private. Check My replies for updates.')}</p></a>
+    <a href="${pilot}"><strong>${t('参与讨论与查看回音','Join discussions and follow responses')} ${icon('arrow')}</strong><p>${t('提意见、说诉求，可选村内实名讨论或私下反映。申请、举报只私下办理。进度和答复在「我的回音」查看。','Choose village discussion or private feedback for ideas and requests. Applications and reports stay private. Check My replies for updates.')}</p></a>
     <a href="#participation-guide"><strong>${t('阅读议事公约','Explore the ground rules')} ${icon('arrow')}</strong><p>${t('自由表达、相互尊重、程序公正，让不同意见都得到认真对待。','Freedom of expression, mutual respect, and a fair process for disagreement.')}</p></a>
   </div>
   <nav class="agora-shortcuts" aria-label="${t('村民快捷入口','Resident links')}">
-    <a href="${pilot}#public" target="_blank" rel="noopener noreferrer">${t('实名公开讨论','Public discussion')}</a>
-    <a href="${pilot}#private" target="_blank" rel="noopener noreferrer">${t('私下反映','Private feedback')}</a>
-    <a href="${pilot}#mine" target="_blank" rel="noopener noreferrer">${t('我的回音','My replies')}</a>
-    <a href="${pilot}#archive" target="_blank" rel="noopener noreferrer">${t('公共问答档案','Public Q&A archive')}</a>
+    <a href="${pilot}#public">${t('实名公开讨论','Public discussion')}</a>
+    <a href="${pilot}#private">${t('私下反映','Private feedback')}</a>
+    <a href="${pilot}#mine">${t('我的回音','My replies')}</a>
+    <a href="${pilot}#archive">${t('公共问答档案','Public Q&A archive')}</a>
   </nav>
 </section>
 <details class="agora-guide" id="participation-guide">

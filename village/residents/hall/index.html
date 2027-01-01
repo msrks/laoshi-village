@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7ef">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; media-src 'self'; font-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>老市议事厅 · 村民议事</title>
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="preload" href="/laoshi-ink.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/yishi/hall/style.css">
+<script defer src="/yishi/hall/app.js"></script>
+</head>
+
+<body class="home">
+<header>
+  <button id="logo" aria-label="返回议事厅首页" disabled><span class="brush logo">珠碧江</span><span>老市议事厅</span></button>
+  <div class="utilities">
+    <button id="zoom" aria-pressed="false">大字</button>
+    <button class="track" id="mine" disabled>我的回音</button>
+  </div>
+</header>
+<p id="demo" hidden>演练中 · 只填虚构内容，不发邮件，不真实收件。</p>
+<main>
+  <div class="photo"><img src="/images/aerial.webp" alt="珠碧江畔的老市村和鱼塘" fetchpriority="high"><div class="brush landscape" aria-hidden="true">海头老市</div><div class="caption">海南 · 儋州</div></div>
+  <div id="panel">
+    <nav class="strip" aria-label="议事厅">
+      <button id="board" disabled>留言板</button>
+      <button id="topics" disabled>选议题</button>
+      <button id="posts" disabled>村内讨论</button>
+      <button id="listen" hidden>朗读</button>
+    </nav>
+    <p id="notice" hidden role="alert" tabindex="-1"></p>
+    <div id="view"><noscript>请启用网页脚本后重新打开。</noscript></div>
+  </div>
+</main>
+<footer>
+  <button id="rules" disabled>发言公约与申诉</button>
+  <button id="exit">退出登录</button>
+</footer>
+<template id="icons">
+  <svg viewBox="0 0 64 60" class="art" aria-hidden="true" fill="none" stroke="#1e5549" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#a5dfad" d="M4 23c0-10 10-17 22-17s22 7 22 17-10 17-22 17l-6-.5L9 45l2-10C6 32 4 28 4 23Z"/><g fill="#154e40" stroke="none"><circle cx="19" cy="21" r="2.6"/><circle cx="32" cy="21" r="2.6"/></g><path fill="#f2fff6" d="M25 36c0-8 8-14 17-14s18 6 18 14c0 5-3 9-7 11l2 8-9-5h-4c-9 0-17-6-17-14Z"/><g fill="#154e40" stroke="none"><circle cx="37" cy="35" r="2.1"/><circle cx="48" cy="35" r="2.1"/></g></svg>
+  <svg viewBox="0 0 64 60" class="art" aria-hidden="true" fill="none" stroke="#1e5549" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34v20h5V34m30 0v20h5V34" fill="#c18d5e"/><path d="M7 13h50v31H7Z" fill="#f0cb89"/><path d="M3 14 8 6h48l5 8z" fill="#70b5a8"/><path d="M14 20h19v19H14z" fill="#fff"/><path d="M19 26h9m-9 6h6m16-7h9m-9 7h6"/></svg>
+  <svg viewBox="0 0 64 60" class="art" aria-hidden="true" fill="none" stroke="#1e5549" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#94cfe0" d="M10 10c3-3 6-3 9-1l8 11c2 3-1 6-5 9 4 6 8 10 14 13 4-5 6-7 9-5l11 8c3 2 0 8-4 11-7 4-20-2-33-14C5 28 2 16 10 10Z"/><path d="M37 7a22 22 0 0 1 20 21M37 16a13 13 0 0 1 11 12M36 24a5 5 0 0 1 4 4"/></svg>
+  <svg viewBox="0 0 64 60" class="art" aria-hidden="true" fill="none" stroke="#1e5549" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#f7daa0" d="M9 11h46c3 0 5 2 5 5v23q0 6-6 6H31L16 55V45H9q-5 0-5-5V16q0-5 5-5Z"/><g fill="#154e40" stroke="none"><circle cx="20" cy="28" r="3.1"/><circle cx="32" cy="28" r="3.1"/><circle cx="44" cy="28" r="3.1"/></g></svg>
+</template>
+</body>
+</html>

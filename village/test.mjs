@@ -20,6 +20,13 @@ let refs=0
 function check(url,from=root) {
   const target = new URL(url,from)
   if (!target.href.startsWith(root)) return
+  if(target.pathname==='/yishi/') {
+    assert(['','#public','#private','#mine','#archive'].includes(target.hash))
+    assert(!target.search)
+    assert(fs.existsSync(new URL('./residents/index.html',import.meta.url)))
+    refs++
+    return
+  }
   assert(!target.pathname.includes('//'),url)
   const path = target.pathname.slice(1)+(target.pathname.endsWith('/')?'index.html':'')
   assert(fs.existsSync(dist+path),from+' -> '+path)
@@ -150,6 +157,8 @@ for (const lang of ['cn','en']){
   const forum = read(lang+'/forum/index.html')
   assert(forum.includes('class="agora-hero"') && forum.includes('id="agora-values"'),'Agora introduction missing in '+lang)
   assert(forum.includes(lang==='cn'?'让每个人都有声音':'A voice for everyone'),'Agora mission missing in '+lang)
+  assert(!forum.includes('chatgpt.site') && forum.includes('class="agora-primary" href="/yishi/"'))
+  assert(!forum.match(/<a [^>]*href="\/yishi\/[^"]*"[^>]*target=/))
   const welcome=forum.split('<details class="agora-guide"')[0]
   const home=read(lang==='cn'?'index.html':'en/index.html').split('id="home-forum"')[1].split('</section>')[0]
   const forumCopy=[home,forum,read('hall.js')].join('\n')
@@ -176,7 +185,7 @@ for (const lang of ['cn','en']){
   for(const el of ['draft','appeal','covenant','response','privacy','topics']) assert(forum.includes('id="'+el+'"'))
   assert(forum.includes('pdf/council-guide.pdf') && forum.includes('hall.js'))
   for(const route of ['mine','archive']){
-    const anchor=forum.match(/<a [^>]+>/g).find(tag=>tag.includes('href="https://laoshi-resident-trial.safarifang.chatgpt.site/#'+route+'"'))
+    const anchor=forum.match(/<a [^>]+>/g).find(tag=>tag.includes('href="/yishi/#'+route+'"'))
     assert(anchor&&!/data-pilot| hidden/.test(anchor),'Keep '+route+' visible while switching drafts')
   }
   assert(!/<form[ >]|<input[ >]|member\.js|\/api\//.test(forum))
@@ -270,7 +279,7 @@ for (const lang of ['cn','en']){
     for(const end of ['.pdf','.jpg','-inside.jpg']) assert(guide.includes('field/'+key+end))
   }
   for(const route of ['public','private','mine','archive'])
-    assert(page('forum').includes('https://laoshi-resident-trial.safarifang.chatgpt.site/#'+route+'"'))
+    assert(page('forum').includes('/yishi/#'+route+'"'))
 }
 assert.deepEqual(fs.readdirSync(dist+'field').filter(f=>f.endsWith('.pdf')).sort(),['bee-eaters.pdf','birds.pdf','plants.pdf','shore.pdf','tamarind.pdf'])
 for(const key of ['cn/','en/'])for(const slug of ['ecology-diversity','community-garden','history']){

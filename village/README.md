@@ -12,7 +12,7 @@ node village/test.mjs
 python3 -m http.server --directory village/dist 8000
 ```
 
-访问 http://localhost:8000/ 。只发布 `village/dist` 内的文件。该目录由构建脚本重新生成，请勿直接编辑。
+访问 http://localhost:8000/ 可预览静态内容。`village/dist` 由构建脚本重新生成，请勿直接编辑。正式站需要下文的 Cloudflare 发布包，静态目录不含议事厅登记和访客留言接口。
 
 ## 内容维护
 
@@ -29,7 +29,7 @@ python3 -m http.server --directory village/dist 8000
 
 * 自然学校下的平民书馆沿用 `/cn/library/`。老市往事保留书馆的原话及入口、县志两页和封面。社区花园计划、自然观察折页、县志与访谈摘编由 `field-notes.mjs` 渲染。仅将可以公开的文件放入 `field/`。不要上传整份访谈笔记。
 * 五本折页完整 PDF 与封面、内页在 `field/`，手机上可直接左右滑动。原版的地图是往届节庆记录。
-* 公开议事页使用 `council/entry.mjs`、`entry.css`、`entry.js`，只在本页内存暂存草稿。登记、审批、提交、处理、申诉在独立试用服务中。链接仅传递 `#public`、`#private`、`#mine`。开放前应在核验工作台验证提醒收件、核验与回复权限，再同步更新首页与公开议事页的登记状态。
+* 公开议事页使用 `council/entry.mjs`、`entry.css`、`entry.js`，草稿只留在当前页面内存中。村民从中英文介绍页进入官网的 `/yishi/`。对外介绍和办理说明统一使用岗位称呼，保留涉及经办人本人时的线下复核渠道。
 
 
 * `navigation.mjs` 的同一份栏目清单用于桌面、手机导航和首页正文。`directory.mjs` 排版首页。
@@ -45,13 +45,19 @@ python3 -m http.server --directory village/dist 8000
 * 照片源自仓库 `public`。如替换照片，在当前子目录单独安装 sharp 后运行 `node prepare.cjs`，审核并提交生成的 `images` 和 `sizes.json`。常规文字更新无需此步骤。
 * 编辑完成后重新构建和运行检查。测试覆盖站内页面可达性、语言切换链接、站点地图、图片、影音、PDF 和旧地址。微信和地图等外部服务需另行抽查。
 
+## 老市议事厅
+
+* 村民分享地址为 https://laoshivillage.org/yishi/ 。可附 `#public`、`#private`、`#mine`、`#archive` 选择功能。网址中不放姓名、手机号、验证码、登记号或意见内容。旧的静态副本通过 `legacy.mjs` 指向官网。
+* 登记页和核验后的页面在 `residents/`，只向本站的 `/yishi/api/` 请求数据。`residents/web.mjs` 只调用既有议事服务的限定村民接口。登记、手机核验、审批、留言与问答仍由原服务处理。经办工作台单独使用，勿将其路由、密钥或村民资料加入官网发布包。
+* 修改时同步核对服务端支持的操作、授权版本和隐私说明。运行 `node village/residents/test.mjs` 离线检查。预览域名只能查看匿名登记状态，不能发短信、发言或读取村民资料。生产发布后从两个首页进入，检查手机登记、折叠说明、四个快捷入口和未登录时的身份核验提示。操作真实登记或留言会触发短信或邮件，请用模拟服务做自动化测试。
+
 ## 访客留言与公开答复
 
 * 首页和“联系我们”共用 `contact.mjs`、`contact.js`、`contact.css`。对接入口通过 `data-inquiry` 或 `?inquiry=study#contact` 预选主题。留言与村民议事厅相互独立。
 * 运行 `python3 village/package.py` 会构建网站、离线测试并把 `mail-worker.mjs` 作为 `_worker.js` 加进 Cloudflare 发布包。`/api/contact` 和 `/api/visitor-qa` 交给它。生产环境用 `LAOSHI_PUBLIC_FORM` 指定 FormSubmit 提供的公开表单标识。网页查询标识后直接向 FormSubmit 提交，网站的访客问答库不接收称呼、手机或邮箱字段。不要把激活链接、私人邮箱或 API 密钥当成公开标识。未配置时保留微信联系。旧的 `LAOSHI_INBOX` 不会自动用作公开标识。
 * 默认私下联系。访客另行勾选并确认公开后，`/api/visitor-qa` 将主题、正文、授权版本、空蜜罐字段和随机请求号送到独立的访客问答表。管理台的“网站访客留言”可核对原文、答复后发布或撤下。经办人须检查正文和答复是否含有隐私。待审申请 30 天后过期，已发布的问答保留至撤下。联系邮件包含回执，邮件服务异常不影响已经入库的公开申请。
 * 问答区仅在有已发布内容时显示，逐条翻阅，支持暂停和减少动态效果。村内档案不通过这个接口提供。先部署议事厅中的访客问答接口，确认它返回正确的 JSON，再部署官网。
-* 更新 Cloudflare 时解压发布包后部署。仅上传 `dist` 会漏掉发信接口。`gh-pages` 保持静态，访客可以点官网链接前往主站留言。更换转发服务须同时更新隐私说明。收件人变化时先验证邮箱归属并测试投递。
+* 更新 Cloudflare 时使用完整发布包。仅上传 `dist` 会漏掉发信接口。`gh-pages` 保持静态，访客可以点官网链接前往主站留言。更换转发服务须同时更新隐私说明。收件人变化时先验证邮箱归属并测试投递。
 * 运行 `node village/mail-test.mjs` 仅使用虚构信息和模拟邮件服务，不对外发信。生产部署后核对线上表单状态与收件结果。不要把访客信息写进测试、版本记录或日志。
 
 ## 发布与域名
@@ -63,7 +69,7 @@ python3 -m http.server --directory village/dist 8000
 ### 发布一次网站更新
 
 1. 在仓库根目录运行 `python3 village/package.py`。程序会重建、测试并打包。
-2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，点击 Create deployment。把 `village/laoshivillage-cloudflare.zip` 解压到空文件夹，确认打开文件夹就能看到 `index.html`、`_headers`、`_redirects` 和 `cn/`。点击 **folder**，选择这个文件夹。选择 **file** 时面板可能把压缩包当成一个超过 25 MiB 的文件而拒收。先在 Preview 检查首页、下拉菜单、自然学校、三个参与入口和口述录音，再用同一文件夹部署到 Production。日常更新不必改 DNS。
+2. 登录 Cloudflare，在 Workers & Pages 选择已有的 `laoshivillage` 项目，点击 Create deployment。用 **file** 上传 `village/laoshivillage-cloudflare.zip`，等面板完成解压，并核对上传数量与打包脚本报告的文件数一致。也可解压到空文件夹，用 **folder** 选择包含 `index.html`、`_headers`、`_redirects`、`_worker.js`、`_routes.json` 和 `cn/` 的目录。如有失败文件，请先处理。先在 Preview 检查议事厅、首页、下拉菜单、自然学校、三个参与入口和口述录音，再用同一发布包部署到 Production。日常更新不必改 DNS。
 3. 检查首页、英文版、公告、自然学校、音视频与资料下载。确认 `www` 和旧域名下的原有地址指向新站对应页面。
 4. 生产站使用 Direct Upload。仅向 GitHub 推送源码不会更新 Cloudflare。GitHub Pages 另用 `gh-pages` 分支保留发布副本，发布该副本前要在标准构建与测试之后运行 `node village/legacy.mjs` 以携带旧域名专用设置，更新前核对该分支的 HEAD，保留版本历史以便回滚。
 

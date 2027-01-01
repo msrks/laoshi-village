@@ -22,5 +22,5 @@ const redirect = `if (location.hostname === 'laoshi.msrks.dev' || location.hostn
 `
 if(!read('site.js').startsWith(redirect)) write('site.js',redirect+read('site.js'))
 for (const file of readdirSync(root,{recursive:true})) {
-  if (file.endsWith('.html')) write(file,read(file).replace('site.js"','site.js?rev=domain1"'))
+  if (file.endsWith('.html')) write(file,read(file).replaceAll('href="/yishi/','href="https://laoshivillage.org/yishi/').replace('site.js"','site.js?rev=domain1"'))
 }
